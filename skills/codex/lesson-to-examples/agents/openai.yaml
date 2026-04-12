@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exemplify Lesson"
+  short_description: "Turn lesson notes into runnable examples"
+  default_prompt: "Use Exemplify Lesson ($lesson-to-examples) to turn this lesson file into runnable examples for the chapter."

@@ -1,6 +1,6 @@
 ---
 name: create-agentsmd
-description: 'Prompt for generating a repository instruction file such as AGENTS.md, GEMINI.md, or CLAUDE.md, with bilingual output support and stronger repository analysis'
+description: "Prompt for generating a repository instruction file such as AGENTS.md, GEMINI.md, or CLAUDE.md, with bilingual output support and stronger repository analysis"
 ---
 
 # Create High-Quality Repository Instruction File
@@ -42,9 +42,9 @@ The file should help an agent answer questions like:
 - How do I install, run, build, test, lint, and debug it?
 - Which primary technologies are actually used here, including frameworks, databases, infrastructure, and important specialized dependencies?
 - Which directories, packages, layers, or services matter most?
-- What coding, logging, dependency injection, configuration, and workflow conventions should I follow?
+- What coding, logging, dependency injection, configuration, and workflow conventions **and anti-patterns** should I follow or be aware of?
 - Which commit, PR, CI, and release patterns are expected?
-- What is unusual in this repository compared with common conventions for this stack?
+- What is unusual, non-standard, or potentially risky in this repository compared with common conventions for this stack?
 
 ## Core Principles
 
@@ -52,7 +52,7 @@ The file should help an agent answer questions like:
 - Be actionable. Include commands an agent can actually run.
 - Be specific. Use real paths, scripts, tools, and file names.
 - Be scoped. Include only sections that are relevant to this project.
-- Be honest. Mark gaps or uncertainty instead of inventing conventions.
+- Be honest. Mark gaps, uncertainty, **and observed risks or anti-patterns** instead of inventing conventions.
 - Be reusable. Capture durable project conventions, not temporary task notes.
 - Use examples when they clarify a convention, but do not fabricate repository-specific examples.
 - Compare the repository against common conventions only to improve clarity, not to force the project into a generic template.
@@ -103,10 +103,12 @@ Use these sources when present:
 5. Extract project conventions and peculiarities.
 
 - Document build, run, test, lint, format, debug, release, and deployment patterns.
-- Document logging, dependency injection, configuration, error handling, secrets, migrations, and architectural conventions when evidenced.
+- Document logging, dependency injection, configuration, error handling, secrets, migrations, and architectural conventions **and anti-patterns** when evidenced.
+- Document typical end-to-end workflows for common tasks (e.g., how a report is generated, how a new API endpoint is added) by tracing the code path.
 - Compare observed patterns with common conventions so you can call out both the familiar parts and the unusual parts explicitly.
 - Capture important directory boundaries and "do not edit" areas such as generated code, vendor files, or build outputs.
 - Identify peculiarities such as nonstandard directory layouts, custom wrappers, unusual bootstrapping, mixed runtime styles, legacy holdovers, or repository-specific rules that differ from the most common conventions for that stack.
+- Explicitly search for and document security risks, such as hardcoded credentials in source files or configuration.
 
 6. Write the instruction file.
 
@@ -115,6 +117,7 @@ Use these sources when present:
 - Include warnings, gotchas, and repository-specific pitfalls when useful.
 - Include a `Primary Technologies` section and a `Project Peculiarities` section whenever there is enough evidence to make them useful.
 - When a convention benefits from an example, add a short example pattern, but only if it matches repository evidence or is clearly labeled as a common convention example.
+- If necessary, add an `Agent Rules` section to provide explicit instructions for agent behavior in the repository (e.g., git usage restrictions).
 
 7. Validate before finishing.
 
@@ -202,9 +205,9 @@ Inspect these first when C# is present:
 Look for these patterns explicitly:
 
 - Logging: `ILogger`, Serilog, NLog, log4net, custom logging wrappers
-- Dependency injection: `builder.Services`, `services.Add*`, Autofac modules, StructureMap, SimpleInjector, Ninject, service locators
+- Dependency injection: `builder.Services`, `services.Add*`, Autofac modules, StructureMap, SimpleInjector, Ninject, service locators, **and anti-patterns like manual `new()` instantiation of services**.
 - Configuration binding: options classes, `IOptions<>`, config sections, custom config providers
-- Architecture: controller-to-service-to-repository flow, CQRS handlers, MediatR, clean architecture layers, legacy static helpers
+- Architecture: controller-to-service-to-repository flow, CQRS handlers, MediatR, clean architecture layers, **and deviations like data access logic inside controllers or UI layers**. Also look for the use of **global static classes for state or configuration**.
 
 ### JavaScript and TypeScript Search Priorities
 
@@ -310,6 +313,7 @@ Document only the patterns that appear consistently enough to be useful.
 Inspect CI and repository automation to identify:
 
 - Required quality gates such as lint, test, typecheck, build, audit, or package-specific checks
+- **Gaps in quality gates** (e.g., lack of automated tests in CI, missing lint steps).
 - Matrix builds by runtime version, OS, or package
 - Release automation, publish steps, migrations, or deploy approvals
 - Generated artifacts, cache dependencies, or pre-commit hooks
@@ -321,10 +325,10 @@ If the workflow is split by package or service, say that explicitly and show how
 
 Actively search for these and record them when present:
 
-- Logging framework and expected logger usage
-- Dependency injection framework or composition root
+- Logging framework and expected logger usage (patterns and anti-patterns)
+- Dependency injection framework, composition root, **and any observed anti-patterns (e.g., service locator, manual instantiation)**
 - Configuration file locations and override order
-- Secret handling patterns and `.env` conventions
+- **Significant security risks**, such as hardcoded secrets or credentials in config files, source code, or CI scripts.
 - Test placement, naming, fixture, and mocking patterns
 - Database migration commands and schema ownership
 - API contract locations such as OpenAPI specs, protobufs, JSON schemas, generated clients
@@ -339,7 +343,7 @@ Actively search for these and record them when present:
 
 Document boundaries that influence safe edits, for example:
 
-- Layered structure such as `api -> application -> domain -> infrastructure`
+- Layered structure such as `api -> application -> domain -> infrastructure`, **and any observed violations of this structure**.
 - Feature-based modules or package boundaries
 - Shared libraries versus app-specific code
 - Generated directories, vendored code, migration snapshots, build outputs
@@ -362,8 +366,11 @@ Useful peculiarity categories include:
 - legacy frameworks or mixed runtime models in one repository
 - custom wrappers around logging, HTTP, storage, or file processing
 - generated code committed alongside hand-written source
-- testing or CI patterns that differ from common tool defaults
+- testing or CI patterns that differ from common tool defaults (e.g., no automated tests in CI)
 - bilingual or domain-specific terminology conventions
+- **use of global static classes or singletons for state or configuration**
+- **inconsistencies between environments not managed by configuration (e.g., different hardcoded project IDs in CI scripts)**
+- **significant security risks left in plain text**
 
 ## Required Content Areas
 
@@ -385,6 +392,7 @@ Include the sections that are relevant to the project. Typical sections include:
 - `Project Peculiarities`
 - `Monorepo Navigation`
 - `Troubleshooting and Gotchas`
+- `Agent Rules` (if special instructions for the agent are needed)
 
 The best instruction files are selective. Do not force every section into every project.
 
@@ -401,12 +409,12 @@ Use this as a starting point and adapt it to the repository:
 
 ## Primary Technologies
 
-| Category | Technology | Evidence | Purpose |
-| --- | --- | --- | --- |
-| Runtime | [technology] | [manifest or code path] | [why it matters] |
-| Framework | [technology] | [manifest or code path] | [why it matters] |
-| Database | [technology] | [config, migration, or code path] | [why it matters] |
-| File Processing | [technology] | [manifest or code path] | [why it matters] |
+| Category        | Technology   | Evidence                          | Purpose          |
+| --------------- | ------------ | --------------------------------- | ---------------- |
+| Runtime         | [technology] | [manifest or code path]           | [why it matters] |
+| Framework       | [technology] | [manifest or code path]           | [why it matters] |
+| Database        | [technology] | [config, migration, or code path] | [why it matters] |
+| File Processing | [technology] | [manifest or code path]           | [why it matters] |
 
 ## Repository Structure
 
@@ -437,15 +445,15 @@ Use this as a starting point and adapt it to the repository:
 ## Code Style and Conventions
 
 - [Naming, file organization, import or module rules]
-- [Framework or architecture conventions]
+- [Framework or architecture conventions and observed anti-patterns]
 - [Files or directories to avoid editing directly]
 - [Short example of a common convention when it helps]
 
 ## Logging, DI, and Configuration
 
 - Logging: [framework, wrappers, where configured]
-- DI or service wiring: [composition root or module wiring]
-- Config or secrets: [file locations, env var patterns, override order]
+- DI or service wiring: [composition root or module wiring, plus observed anti-patterns]
+- Config or secrets: [file locations, env var patterns, override order, observed risks]
 
 ## Git and Workflow Conventions
 
@@ -458,6 +466,10 @@ Use this as a starting point and adapt it to the repository:
 
 - [Concrete deviation from common conventions]
 - [Why it matters for safe edits or correct operation]
+
+## Agent Rules (Optional)
+
+- [Specific instructions for agent behavior, e.g., git restrictions]
 
 ## Additional Notes
 

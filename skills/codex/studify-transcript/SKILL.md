@@ -74,6 +74,40 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 - When the transcript contains lists scattered across different moments, consolidate them into one coherent list.
 - When producing Portuguese output, ensure correct grammar, accents, and `ç` usage.
 
+## Repository-Aware Notes
+
+- When the source material is tied to a repository, verify the current file and folder names before preserving commands, paths, or example references.
+- Do not assume the lesson source is named `lesson.md`, `lessons.md`, or any fixed filename. Use the actual `.md` or `.txt` file provided by the user or discovered in the target folder.
+- When a chapter follows a naming convention based on the folder name, prefer the canonical lesson filename derived from the folder name after removing a numeric prefix such as `1-`, `2-`, or `3-`.
+- If a transcript mentions an `examples/` folder that is absent in the current tree, state that explicitly and map the examples to their real current paths.
+- Separate stable theory from implementation-specific details. Keep stable concepts in the main study notes, but move stale commands, narrated sample outputs, and time-bound version claims to a history or legacy file.
+- When the code is a pedagogical simplification of the theory, label that simplification explicitly instead of presenting it as a full implementation.
+- Normalize encoding issues before rewriting Portuguese material. Fix mojibake rather than preserving corrupted text.
+- When updating lesson documentation for a folder, enforce this split:
+  - `README.md`: structure of the folder, how to use or navigate it, and why the chapter matters.
+  - `AGENTS.md`: brief operational instructions and constraints for future agents only.
+  - canonical lesson file: the in-depth explanation of concepts.
+  - `history.md` or another existing history file: removed details, legacy naming, stale commands, reorganizations, and information preserved for traceability.
+- Never move deep lesson content into `AGENTS.md`.
+- Never use `history.md` as a second lesson or as the primary chapter overview.
+- If `README.md`, `AGENTS.md`, lesson notes, and history overlap, keep them consistent but at clearly different levels of detail. Do not duplicate long passages verbatim.
+- When a chapter has parallel subfolders such as `examples/` and `generic/`, document the relationship explicitly:
+  - which folder is the canonical didactic path;
+  - which folder contains reusable or generalized variants;
+  - which utilities are shared across both.
+- If the provided source file is empty or materially insufficient, do not fabricate a lesson. Record that limitation explicitly and stop at folder/documentation alignment.
+- Before concluding that a lesson source is empty, check whether there is recoverable local history or editor backup for that exact file path, especially when the repository or editor state suggests recent accidental deletion.
+
+## Documentation Role Checks
+
+Before finalizing any repository-tied lesson rewrite, verify all of the following:
+
+- `README.md` does not carry the full lesson text.
+- `AGENTS.md` is shorter than the lesson and focused on agent behavior, constraints, and file roles.
+- the canonical lesson file remains the deepest explanation in the folder.
+- `history.md` stores removed or normalized material rather than competing with the lesson.
+- no new generic lesson filename such as `lesson.md` or `lessons.md` was introduced when the folder already had a canonical name.
+
 ## Diagram And Table Heuristics
 
 Use a table when the source compares items across common dimensions.

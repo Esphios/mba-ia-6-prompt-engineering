@@ -1,7 +1,6 @@
 ---
 name: agentic-eval
-description: |
-Patterns and techniques for evaluating and improving AI agent outputs. Use this skill when: 
+description: Patterns and techniques for evaluating and improving AI agent outputs. Use this skill when:
 ---
 
 # Agentic Evaluation Patterns
@@ -35,30 +34,32 @@ Generate → Evaluate → Critique → Refine → Output
 ## Workflow
 
 1. Sanitize the evaluation task first.
-Clarify what is being judged: final answer, summary, code artifact, tests, report, or another deliverable.
+   Clarify what is being judged: final answer, summary, code artifact, tests, report, or another deliverable.
 
 2. Choose the evaluation pattern that fits the task.
+
 - basic reflection for lightweight self-critique
 - evaluator-optimizer for explicit generation and judging roles
 - code-specific reflection for test-driven refinement
 - rubric-based judging when weighted criteria matter
 
 3. Define the evaluation surface.
-Make the criteria explicit before looping.
-Prefer dimensions that are observable and auditable.
+   Make the criteria explicit before looping.
+   Prefer dimensions that are observable and auditable.
 
 4. Set bounded loop controls.
-Define:
+   Define:
+
 - max iterations
 - good-enough threshold
 - convergence rule
 - stop condition when quality stops improving
 
 5. Run the loop.
-Generate, evaluate, critique, and refine until the threshold is met or the loop stops improving.
+   Generate, evaluate, critique, and refine until the threshold is met or the loop stops improving.
 
 6. Return a decision-ready result.
-Return the selected pattern, criteria, stopping policy, and the recommended loop shape.
+   Return the selected pattern, criteria, stopping policy, and the recommended loop shape.
 
 ---
 
@@ -70,7 +71,7 @@ Agent evaluates and improves its own output through self-critique.
 def reflect_and_refine(task: str, criteria: list[str], max_iterations: int = 3) -> str:
     """Generate with reflection loop."""
     output = llm(f"Complete this task:\n{task}")
-    
+
     for i in range(max_iterations):
         # Self-critique
         critique = llm(f"""
@@ -78,16 +79,16 @@ def reflect_and_refine(task: str, criteria: list[str], max_iterations: int = 3) 
         Output: {output}
         Rate each: PASS/FAIL with feedback as JSON.
         """)
-        
+
         critique_data = json.loads(critique)
         all_pass = all(c["status"] == "PASS" for c in critique_data.values())
         if all_pass:
             return output
-        
+
         # Refine based on critique
         failed = {k: v["feedback"] for k, v in critique_data.items() if v["status"] == "FAIL"}
         output = llm(f"Improve to address: {failed}\nOriginal: {output}")
-    
+
     return output
 ```
 
@@ -103,20 +104,20 @@ Separate generation and evaluation into distinct components for clearer responsi
 class EvaluatorOptimizer:
     def __init__(self, score_threshold: float = 0.8):
         self.score_threshold = score_threshold
-    
+
     def generate(self, task: str) -> str:
         return llm(f"Complete: {task}")
-    
+
     def evaluate(self, output: str, task: str) -> dict:
         return json.loads(llm(f"""
         Evaluate output for task: {task}
         Output: {output}
         Return JSON: {{"overall_score": 0-1, "dimensions": {{"accuracy": ..., "clarity": ...}}}}
         """))
-    
+
     def optimize(self, output: str, feedback: dict) -> str:
         return llm(f"Improve based on feedback: {feedback}\nOutput: {output}")
-    
+
     def run(self, task: str, max_iterations: int = 3) -> str:
         output = self.generate(task)
         for _ in range(max_iterations):
@@ -138,7 +139,7 @@ class CodeReflector:
     def reflect_and_fix(self, spec: str, max_iterations: int = 3) -> str:
         code = llm(f"Write Python code for: {spec}")
         tests = llm(f"Generate pytest tests for: {spec}\nCode: {code}")
-        
+
         for _ in range(max_iterations):
             result = run_tests(code, tests)
             if result["success"]:
@@ -152,6 +153,7 @@ class CodeReflector:
 ## Evaluation Strategies
 
 ### Outcome-Based
+
 Evaluate whether output achieves the expected result.
 
 ```python
@@ -160,6 +162,7 @@ def evaluate_outcome(task: str, output: str, expected: str) -> str:
 ```
 
 ### LLM-as-Judge
+
 Use LLM to compare and rank outputs.
 
 ```python
@@ -168,6 +171,7 @@ def llm_judge(output_a: str, output_b: str, criteria: str) -> str:
 ```
 
 ### Rubric-Based
+
 Score outputs against weighted dimensions.
 
 ```python
@@ -186,13 +190,13 @@ def evaluate_with_rubric(output: str, rubric: dict) -> float:
 
 ## Best Practices
 
-| Practice | Rationale |
-|----------|-----------|
-| **Clear criteria** | Define specific, measurable evaluation criteria upfront |
-| **Iteration limits** | Set max iterations (3-5) to prevent infinite loops |
+| Practice              | Rationale                                               |
+| --------------------- | ------------------------------------------------------- |
+| **Clear criteria**    | Define specific, measurable evaluation criteria upfront |
+| **Iteration limits**  | Set max iterations (3-5) to prevent infinite loops      |
 | **Convergence check** | Stop if output score isn't improving between iterations |
-| **Log history** | Keep full trajectory for debugging and analysis |
-| **Structured output** | Use JSON for reliable parsing of evaluation results |
+| **Log history**       | Keep full trajectory for debugging and analysis         |
+| **Structured output** | Use JSON for reliable parsing of evaluation results     |
 
 ---
 
@@ -202,17 +206,20 @@ def evaluate_with_rubric(output: str, rubric: dict) -> float:
 ## Evaluation Implementation Checklist
 
 ### Setup
+
 - [ ] Define evaluation criteria/rubric
 - [ ] Set score threshold for "good enough"
 - [ ] Configure max iterations (default: 3)
 
 ### Implementation
+
 - [ ] Implement generate() function
 - [ ] Implement evaluate() function with structured output
 - [ ] Implement optimize() function
 - [ ] Wire up the refinement loop
 
 ### Safety
+
 - [ ] Add convergence detection
 - [ ] Log all iterations for debugging
 - [ ] Handle evaluation parse failures gracefully
