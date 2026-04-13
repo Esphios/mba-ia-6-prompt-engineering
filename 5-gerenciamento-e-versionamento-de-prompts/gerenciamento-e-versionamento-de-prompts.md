@@ -73,6 +73,15 @@ Um fluxo prático para equipe é:
 5. Fazer review do prompt.
 6. Aprovar e promover a nova versão.
 
+Exemplo concreto:
+
+1. alguém melhora um prompt de code review para reduzir falsos positivos;
+2. versiona a mudança no repositório de prompts;
+3. abre PR com antes e depois do prompt;
+4. duas pessoas testam em pull requests reais do time;
+5. a equipe decide se a nova versão melhora utilidade sem aumentar ruído;
+6. só então o prompt vira padrão do time.
+
 ### Sobre testes e evaluation
 
 Nem todo prompt pode ser validado com métricas totalmente objetivas. Isso acontece especialmente com prompts voltados à produtividade, porque eles costumam envolver várias iterações e uso mais aberto.
@@ -109,6 +118,12 @@ Uma estratégia prática é:
 
 Essa abordagem reduz ruído e evita espalhar cópias do mesmo prompt em vários lugares.
 
+Exemplo:
+
+- o repositório central mantém prompts como `code-reviewer`, `bugfix-planner` e `pr-creator`;
+- um projeto backend pode linkar apenas `code-reviewer` e `pr-creator` em uma pasta local `.prompts`;
+- outro projeto de dados pode linkar `analysis-planner` e `sql-reviewer`, sem herdar o restante.
+
 ## Prompts Genéricos vs. Prompts Específicos de Projeto
 
 Essa separação é importante:
@@ -134,6 +149,13 @@ Além disso, cada prompt ou conjunto de prompts pode ter sua própria documenta�
 - pequeno changelog das últimas alterações.
 
 O changelog não é obrigatório, mas ajuda bastante quem está entrando no projeto ou tentando entender a evolução do prompt.
+
+Exemplo de registro útil em README:
+
+- `Prompt`: `agent-code-reviewer`
+- `Objetivo`: revisar mudanças com foco em bugs, risco e testes ausentes
+- `Modelos testados`: `gpt-4o-mini`, `gpt-4.1`
+- `Última mudança`: reduziu sugestões cosméticas fora de escopo
 
 ## Sugestão de Categorias para o Repositório de Prompts
 
@@ -170,6 +192,15 @@ A ideia é manter um índice central com os prompts usados pela aplicação. Ess
 - status ou metadados adicionais.
 
 No capítulo, esse conceito aparece de forma concreta no arquivo [`prompt_registry.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\prompt_registry.py), que carrega o registro central e resolve qual prompt está ativo.
+
+Exemplo:
+
+- `support_ticket_classifier` versão `v3`
+- arquivo associado: `prompts/support/classifier_v3.yaml`
+- modelo sugerido: `gpt-4o-mini`
+- status: `active`
+
+Com isso, a aplicação sabe exatamente qual prompt usar sem depender de strings soltas espalhadas no código.
 
 ### Exemplo de estrutura local
 
@@ -228,6 +259,13 @@ No material deste capítulo, esse fluxo aparece em:
 - [`langsmith_push.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\langsmith_push.py)
 - [`langsmith_client.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\langsmith_client.py)
 
+Exemplo de fluxo:
+
+1. o time ajusta um prompt de documentação;
+2. publica a nova versão no LangSmith;
+3. a aplicação passa a fazer pull do identificador publicado;
+4. um rollback pode apontar a aplicação de volta para a versão anterior se a mudança degradar a qualidade.
+
 ## Push de Prompt
 
 Ao fazer push de um prompt para uma plataforma externa, normalmente você envia:
@@ -238,6 +276,11 @@ Ao fazer push de um prompt para uma plataforma externa, normalmente você envia:
 - tags auxiliares.
 
 Uma ideia importante destacada no capítulo é que o sistema pode usar hash do conteúdo para identificar versões publicadas. Isso impede reenviar exatamente o mesmo conteúdo como se fosse uma nova revisão.
+
+Exemplo:
+
+- se alguém muda apenas o nome do arquivo local, mas o conteúdo do prompt é idêntico, o hash continua igual;
+- isso evita criar “versão nova” sem mudança real de comportamento.
 
 ## Prompt Tags vs. Commit Tags
 
@@ -262,6 +305,12 @@ Esse desacoplamento permite que o desenvolvedor integre o prompt pelo identifica
 ### Recomendação operacional
 
 Se você optar por buscar prompts de uma plataforma externa, vale considerar cache local. Isso evita chamadas remotas desnecessárias a cada execução.
+
+Exemplo:
+
+- a aplicação busca o prompt remoto no boot ou em intervalo controlado;
+- durante as requisições normais, usa a cópia em memória ou em disco;
+- isso reduz latência e evita depender da disponibilidade da plataforma a cada inferência.
 
 ## Relação Entre Conceito e Ferramenta
 

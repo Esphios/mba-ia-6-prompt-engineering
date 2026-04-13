@@ -42,6 +42,16 @@ Janela de contexto é a quantidade de tokens que o modelo consegue considerar de
 
 Se o volume total ultrapassa o limite do modelo, parte da informação deixa de caber. Isso afeta diretamente a qualidade da resposta e impõe restrições reais sobre como arquitetar prompts, conversas e pipelines com IA.
 
+Exemplo:
+
+- mensagem de sistema com regras longas;
+- histórico de 30 mensagens;
+- diff grande de código;
+- documentação anexada;
+- pedido final do usuário.
+
+Mesmo que cada parte isoladamente pareça pequena, a soma pode ultrapassar a janela disponível.
+
 ### Por que isso importa
 
 - Um prompt isolado pode ser pequeno, mas uma conversa longa pode estourar a janela.
@@ -61,6 +71,11 @@ Quanto mais tokens entram no processamento, maior tende a ser:
 Em termos práticos, mais contexto não é grátis. Mesmo quando o modelo consegue processar tudo, isso normalmente custa mais e demora mais.
 
 Por isso, um dos objetivos do Prompt Engineering é buscar o melhor resultado possível sem inflar desnecessariamente a quantidade de tokens. O problema não é usar contexto, e sim usar contexto sem intenção.
+
+Exemplo prático:
+
+- mandar um arquivo inteiro de 2.000 linhas para corrigir um bug localizado em uma função específica quase sempre custa mais e aumenta latência sem melhorar proporcionalmente a qualidade;
+- mandar apenas a função, o erro observado e o contrato esperado tende a ser mais barato e mais eficiente.
 
 ## 4. Janela de contexto não é a mesma coisa que parâmetros
 
@@ -97,6 +112,11 @@ Na prática, isso significa remover trechos de mensagem para fazer o conteúdo c
 
 Truncar resolve o problema de espaço, mas não preserva necessariamente o significado do que foi perdido.
 
+Exemplo:
+
+- em uma conversa longa de suporte técnico, o sistema pode manter só as últimas mensagens e descartar as primeiras;
+- se o bug original ou a restrição do ambiente estava lá no começo, a resposta pode começar a ficar incoerente.
+
 Veja também: `examples/2-context-management-strategies.py`.
 
 ## 6. Sumarização
@@ -117,6 +137,13 @@ Sumarização é uma alternativa ao truncamento puro. Em vez de simplesmente cor
 
 Na prática, a sumarização é muito útil, mas não elimina totalmente o risco de perda de nuance.
 
+Exemplo:
+
+- em vez de manter 50 mensagens antigas no contexto, o sistema cria um resumo como:
+  `Usuário já tentou limpar cache, reiniciar serviço e reproduzir em staging. Erro só ocorre em requests autenticadas.`
+
+Esse resumo preserva o estado geral, mas pode perder detalhes que depois façam falta.
+
 Veja também: `examples/2-context-management-strategies.py`.
 
 ## 7. Sliding Window
@@ -131,6 +158,11 @@ O que fica fora da janela pode:
 - ser armazenado para recuperação posterior.
 
 Essa estratégia é comum quando o histórico cresce continuamente e não faz sentido manter tudo ativo ao mesmo tempo.
+
+Exemplo:
+
+- um agente conversacional mantém sempre as últimas 8 mensagens completas;
+- mensagens mais antigas saem da janela ativa e podem ser resumidas ou arquivadas para recuperação futura.
 
 Veja também: `examples/2-context-management-strategies.py`.
 
@@ -155,6 +187,11 @@ Quando esse conteúdo pode ser reutilizado via cache, o sistema tende a:
 ### Observação importante
 
 Nem todo provedor trata cache da mesma forma. Alguns fazem isso automaticamente; outros exigem cache explícito. Em qualquer caso, a consequência para Prompt Engineering é a mesma: prompts recorrentes devem ser desenhados com intenção, e não montados de forma totalmente diferente a cada chamada.
+
+Exemplo:
+
+- um assistente jurídico usa sempre o mesmo bloco de políticas, tom e formato de saída;
+- se esse bloco for reaproveitado por cache, o sistema reduz custo e latência em chamadas repetidas.
 
 Veja também: `examples/3-cache-and-batch-patterns.py`.
 
@@ -184,6 +221,16 @@ Isso costuma fazer sentido quando:
 
 Se você mistura objetivos muito diferentes no mesmo lote, tende a aumentar ruído e ambiguidade.
 
+Exemplo bom:
+
+- classificar 100 comentários de usuários com o mesmo esquema de saída.
+
+Exemplo ruim:
+
+- misturar no mesmo lote um pedido de resumo, uma revisão de código, uma resposta comercial e uma extração de entidades.
+
+O segundo caso tende a produzir mais inconsistência do que ganho operacional.
+
 Veja também: `examples/3-cache-and-batch-patterns.py`.
 
 ## 10. Pensar em Prompt Engineering de forma estratégica
@@ -198,6 +245,11 @@ Esses conceitos mostram que Prompt Engineering também envolve decisões de arqu
 - quando processar em lote.
 
 Em outras palavras, prompt bem feito não é só bem escrito. Ele também é economicamente e operacionalmente coerente com o sistema em que está inserido.
+
+Exemplo de decisão arquitetural:
+
+- em um protótipo interno, pode valer a pena enviar mais contexto para maximizar qualidade;
+- em uma feature de alto volume em produção, talvez seja melhor resumir, cachear e usar um modelo menor para manter custo viável.
 
 Veja também: `examples/4-model-choice-tradeoffs.py`.
 

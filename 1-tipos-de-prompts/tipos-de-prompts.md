@@ -65,6 +65,13 @@ Limitações:
 - instruções posteriores podem sobrescrever a persona inicial;
 - em tarefas simples, o ganho pode não compensar o custo extra de tokens.
 
+Exemplo:
+
+- prompt genérico: `Explique este controller em Spring Boot.`
+- prompt com role: `Você é um arquiteto de software Java especializado em Spring Boot. Explique este controller para um desenvolvedor júnior, destacando responsabilidade, dependências e riscos de manutenção.`
+
+O segundo prompt não "ensina" o modelo a entender Spring Boot, mas melhora muito o enquadramento da resposta.
+
 ### Zero-shot
 
 Executa a tarefa sem exemplos, confiando apenas na instrução e no conhecimento prévio do modelo.
@@ -84,6 +91,16 @@ Limitações:
 - tende a oscilar mais em tarefas complexas;
 - pequenas mudanças no enunciado podem alterar bastante o resultado.
 
+Exemplo:
+
+- `Classifique este comentário de pull request como positivo, neutro ou negativo.`
+
+Esse tipo de tarefa tende a funcionar bem em zero-shot porque:
+
+- o objetivo é simples;
+- o formato esperado é curto;
+- o modelo já conhece o tipo de classificação pedida.
+
 ### One-shot / Few-shot
 
 Ensina o padrão esperado com um ou mais exemplos.
@@ -101,6 +118,14 @@ Limitações:
 - a qualidade depende fortemente da qualidade dos exemplos;
 - o custo em tokens cresce rápido;
 - exemplos excessivos ou conflitantes podem introduzir ambiguidade.
+
+Exemplo:
+
+- entrada: `Escreva findings de code review em JSON.`
+- one-shot: mostrar um único exemplo com campos como `type`, `severity`, `line` e `explanation`
+- few-shot: mostrar dois ou três exemplos cobrindo bugs reais, code smell e problema de performance
+
+Nesse caso, os exemplos ensinam não só o formato do JSON, mas também o nível de detalhe esperado.
 
 ## Técnicas baseadas em raciocínio explícito
 
@@ -122,6 +147,12 @@ Limitações:
 - o raciocínio pode parecer convincente e ainda assim estar errado;
 - em tarefas simples, o benefício costuma ser pequeno.
 
+Exemplo:
+
+- problema: `Analise este diff e diga se existe risco de regressão.`
+- sem CoT: o modelo pode responder só com uma opinião curta;
+- com CoT: ele pode passar por impacto em contrato, compatibilidade, testes, migração e efeitos colaterais antes de concluir.
+
 ### Self-Consistency
 
 Gera várias amostras de raciocínio e escolhe a resposta mais consistente.
@@ -139,6 +170,12 @@ Limitações:
 - multiplica custo e latência;
 - não garante correção;
 - exige um marcador ou critério claro para extrair a resposta final.
+
+Exemplo:
+
+- pergunta: `Qual a melhor ordem para migrar este módulo sem quebrar compatibilidade?`
+- o sistema gera três raciocínios independentes;
+- depois compara as conclusões finais e escolhe a ordem mais recorrente ou mais consistente com os critérios definidos.
 
 ## Técnicas baseadas em exploração estruturada
 
@@ -160,6 +197,12 @@ Limitações:
 - depende de critérios de avaliação bem definidos;
 - pode virar complexidade desnecessária em problemas pequenos.
 
+Exemplo:
+
+- tarefa: decidir entre `monólito modular`, `microserviço` ou `modularização interna com filas` para um sistema em crescimento;
+- cada ramo avalia custo de adoção, risco operacional, impacto no time e facilidade de rollback;
+- só depois o modelo escolhe a alternativa mais adequada.
+
 ### Skeleton of Thought
 
 Cria um esqueleto inicial da resposta e expande depois.
@@ -177,6 +220,14 @@ Limitações:
 - um esqueleto ruim leva a uma expansão ruim;
 - há mais custo e latência por envolver múltiplas etapas;
 - tópicos ambíguos podem degradar a expansão final.
+
+Exemplo:
+
+- objetivo: gerar um ADR;
+- primeiro o modelo cria o esqueleto com `Contexto`, `Problema`, `Opções`, `Decisão`, `Consequências`;
+- depois expande cada seção.
+
+Isso tende a produzir respostas mais organizadas do que pedir o ADR completo de uma vez.
 
 ## Técnicas baseadas em orquestração
 
@@ -198,6 +249,13 @@ Limitações:
 - pode gerar respostas verbosas;
 - sem controle adequado, o modelo pode simular ações ou observações inexistentes.
 
+Exemplo:
+
+- cenário: depurar um teste que falha em CI;
+- raciocínio: levantar hipótese sobre timeout ou fixture;
+- ação: ler log, abrir arquivo de configuração, comparar ambiente;
+- observação: ajustar a hipótese a partir do que foi realmente encontrado.
+
 ### Prompt Chaining
 
 Divide um problema em múltiplas etapas sequenciais, em que a saída de uma etapa alimenta a próxima.
@@ -216,6 +274,15 @@ Limitações:
 - erros podem se propagar pela cadeia;
 - parsing ruim entre etapas quebra o fluxo.
 
+Exemplo:
+
+1. extrair requisitos de um ticket;
+2. transformar requisitos em checklist técnico;
+3. gerar plano de implementação;
+4. gerar testes.
+
+Separar essas fases costuma funcionar melhor do que pedir tudo em uma única chamada.
+
 ### Least-to-Most
 
 Resolve o problema do mais simples para o mais complexo, acumulando contexto progressivamente.
@@ -233,6 +300,16 @@ Limitações:
 - a decomposição inicial pode sair ruim;
 - erros nas primeiras etapas contaminam as seguintes;
 - pode ser excessivo para tarefas pequenas.
+
+Exemplo:
+
+- tarefa complexa: documentar o fluxo completo de autenticação;
+- passo 1: identificar entradas e saídas;
+- passo 2: mapear dependências;
+- passo 3: descrever fluxo principal;
+- passo 4: listar exceções e riscos.
+
+Esse caminho progressivo reduz a chance de o modelo tentar "abraçar tudo" desde o início.
 
 ## Critérios práticos de comparação
 

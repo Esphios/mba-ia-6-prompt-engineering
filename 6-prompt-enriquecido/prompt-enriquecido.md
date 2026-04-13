@@ -42,6 +42,14 @@ O enriquecimento é útil principalmente nestes cenários:
 
 Em todos esses casos, a lógica é a mesma: transformar uma pergunta fraca em uma entrada mais densa, específica e útil para o sistema.
 
+Exemplos:
+
+- pergunta fraca: `Python e LangChain`
+- pergunta enriquecida: `Explique como usar LangChain em Python para construir um pipeline simples de RAG, incluindo loaders, splitters, embeddings e retrieval. Responda em Markdown para um desenvolvedor intermediário.`
+
+- pergunta fraca: `Review my PR`
+- pergunta enriquecida: `Revise o PR 184 do repositório payments-api na branch feature/refund-timeout, com foco em regressões, cobertura de testes, compatibilidade com o style guide do time e riscos de timeout em integrações externas.`
+
 ## Fluxo básico de enriquecimento
 
 Nem sempre a pergunta do usuário precisa ir diretamente para o modelo principal. Uma arquitetura comum insere uma camada intermediária responsável por enriquecer a solicitação antes da resposta final.
@@ -76,6 +84,13 @@ Ideia central:
 
 Esse material adicional deve ser informativo e neutro, porque serve como suporte para busca, não como resposta final.
 
+Exemplo:
+
+- pergunta original: `Como cachear prompt em aplicações com IA?`
+- mini-documento auxiliar: `Prompt caching é uma técnica para reutilizar partes recorrentes de instruções, como system prompts, documentos-base e formatos de saída, reduzindo custo e latência em aplicações com LLMs.`
+
+Esse texto extra aumenta o vocabulário útil para a busca sem precisar virar resposta final para o usuário.
+
 ### HyDE
 
 HyDE significa `Hypothetical Document Embedding`. A lógica é parecida com Query2Doc, mas o objetivo muda: em vez de gerar um texto neutro para enriquecer vocabulário, gera-se um documento hipotético parecido com uma resposta real para apoiar busca semântica.
@@ -85,6 +100,13 @@ Nesse caso:
 - o documento hipotético é usado para gerar embeddings;
 - a busca acontece em um banco vetorial;
 - a resposta final continua vindo da fonte de verdade recuperada, não do documento hipotético em si.
+
+Exemplo:
+
+- pergunta original: `Como funciona sliding window em agentes?`
+- documento hipotético gerado: `Sliding window mantém apenas a porção mais recente do histórico ativo de uma conversa, deslocando mensagens antigas para fora do contexto imediato e preservando o essencial por resumo ou recuperação posterior.`
+
+Esse documento serve para produzir um embedding mais rico para retrieval semântico.
 
 ### Query2Doc vs HyDE
 
@@ -149,6 +171,12 @@ O que ele faz:
 
 O valor pedagógico do arquivo está em mostrar o comportamento sem qualquer etapa de reformulação ou iteração.
 
+Leitura prática:
+
+- o usuário faz uma pergunta relativamente ampla;
+- o sistema envia essa pergunta quase crua ao modelo;
+- a resposta pode sair correta, mas tende a refletir exatamente o nível de vagueza da entrada.
+
 ## Exemplo 2: `1-ITER_RETGEN.py`
 
 Este é o exemplo mais importante para expansão iterativa de resposta.
@@ -187,6 +215,14 @@ Em outras palavras:
 - mas a recuperação está simulada por novas chamadas ao modelo.
 
 Isso não invalida o exemplo. Apenas mostra que ele é uma simplificação didática, e não uma implementação completa de retrieval externo.
+
+Exemplo conceitual de evolução:
+
+1. pergunta inicial: `Explique LangChain e LangGraph`
+2. draft inicial: texto curto com marcadores como `[MISSING: diferenças de responsabilidade]`
+3. nova rodada: o sistema gera perguntas a partir dessas lacunas
+4. preenchimento: a resposta volta maior e mais específica
+5. expansão final: o texto deixa de ser só introdutório e passa a cobrir comparação, casos de uso e limitações
 
 ### Observações úteis
 
@@ -242,6 +278,13 @@ O script ilustra bem a técnica, mas ainda é um exemplo local e autocontido:
 
 Outro detalhe prático: o prompt e as mensagens de terminal do script estão em inglês, mesmo que a explicação conceitual aqui esteja em pt-BR.
 
+Exemplo de transformação de consulta:
+
+- entrada inicial: `Review my PR`
+- após as rodadas de clarificação: `Review pull request 184 in repository payments-api on branch feature/refund-timeout. Focus on regression risk, missing tests, style-guide violations and timeout handling in outbound HTTP calls.`
+
+Esse é o tipo de salto de qualidade que justifica a etapa intermediária de enriquecimento.
+
 ## Comandos atuais do capítulo
 
 Os comandos que correspondem aos arquivos reais desta pasta são:
@@ -262,3 +305,9 @@ Para executar os exemplos, você precisa de `OPENAI_API_KEY` disponível no ambi
 - Query2Doc e HyDE aparecem como base conceitual para retrieval, mesmo sem script dedicado neste capítulo.
 - `1-ITER_RETGEN.py` mostra o loop de refinamento, mas sem retrieval externo real.
 - `2-query-enrichment.py` mostra como transformar uma solicitação vaga em uma pergunta operacionalizável.
+
+Regra prática:
+
+- se o problema principal é a pergunta ruim, enriqueça a entrada;
+- se o problema principal é a resposta curta ou rasa, itere sobre a saída;
+- se ambos acontecem juntos, provavelmente o sistema precisa das duas camadas.
