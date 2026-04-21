@@ -1,0 +1,47 @@
+{
+  "project": "legacy-crm-suite",
+  "created_at": "2026-04-21T06:12:41.576707+00:00",
+  "workflow": [
+    "architecture-report",
+    "dependency-report",
+    "component-reports",
+    "project-overview"
+  ],
+  "artifacts": [
+    {
+      "name": "architecture-report",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\architecture-report.md",
+      "status": "done"
+    },
+    {
+      "name": "dependency-report",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\dependency-report.md",
+      "status": "done"
+    },
+    {
+      "name": "Billing-component-report",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\components\\billing-component-report.md",
+      "status": "done"
+    },
+    {
+      "name": "CRM-component-report",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\components\\crm-component-report.md",
+      "status": "done"
+    },
+    {
+      "name": "Orders-component-report",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\components\\orders-component-report.md",
+      "status": "done"
+    },
+    {
+      "name": "Shared-component-report",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\components\\shared-component-report.md",
+      "status": "done"
+    },
+    {
+      "name": "project-overview",
+      "path": "D:\\Docs\\Workspace\\mba-ia-prompt-engineering\\4-prompts-e-workflow-de-agentes\\4.1-exploracao-e-workflow-para-modernizacao-de-legados\\examples\\generated\\project-state\\project-overview.md",
+      "status": "done"
+    }
+  ]
+}

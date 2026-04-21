@@ -1,0 +1,6 @@
+name,afferent,efferent,criticality,coverage,score,recommendation
+Billing,2,2,5,38,26.83,analisar em profundidade
+Shared,4,0,5,25,26.4,estabilizar contrato antes de extrair
+CRM,2,1,4,42,25.22,analisar em profundidade
+Orders,0,2,4,55,17.15,analisar em profundidade
+Reporting,0,3,2,70,10.75,reduzir dependências antes de migrar

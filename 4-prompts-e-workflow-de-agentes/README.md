@@ -7,6 +7,7 @@ Este capítulo mostra como transformar prompts em especificações de workflow m
 | Caminho | Papel |
 | --- | --- |
 | `prompts-e-workflow-de-agentes.md` | aula principal do capítulo |
+| `4.1-exploracao-e-workflow-para-modernizacao-de-legados/` | subseção aplicada sobre Project State e modernização de legados |
 | `history.md` | memória editorial, contexto removido e nomenclaturas antigas |
 | `agents/` | especificações dos agentes especialistas |
 | `commands/` | especificação do fluxo coordenador |
@@ -21,6 +22,7 @@ O capítulo aprofunda:
 - fases de um workflow multiagente;
 - uso de manifesto como fonte de verdade;
 - disciplina de caminhos, outputs e cobertura.
+- aplicação do workflow de Project State em modernização de sistemas legados, na subseção `4.1-exploracao-e-workflow-para-modernizacao-de-legados/`.
 
 Para a explicação completa, leia `prompts-e-workflow-de-agentes.md`.
 
@@ -33,6 +35,12 @@ O fluxo prático do capítulo passa por:
 1. `commands/run-project-state-full-report.md`
 2. arquivos em `agents/`
 3. regras cruzadas em `AGENTS.md`
+
+A subseção 4.1 contém estudo e exemplos executáveis:
+
+```powershell
+python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\1-architecture-report-prompt.py"
+```
 
 ## Importância do capítulo
 

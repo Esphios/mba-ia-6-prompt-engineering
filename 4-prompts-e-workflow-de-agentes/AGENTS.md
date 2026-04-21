@@ -13,3 +13,4 @@ Este diretório corresponde a um capítulo specification-driven sobre workflows 
 - Não trate a pasta como uma aplicação executável única.
 - Preserve a separação entre `commands/` e `agents/`.
 - Não invente diretórios, scripts ou fluxos que não estejam especificados no capítulo.
+- A pasta `4.1-exploracao-e-workflow-para-modernizacao-de-legados/` é uma subseção aplicada deste capítulo; siga também o `AGENTS.md` local dentro dela.

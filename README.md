@@ -17,6 +17,7 @@ Os nomes dos arquivos de aula variam por capítulo, por exemplo:
 - `2-conceitos-importantes/conceitos-importantes.md`
 - `3-estrutura-basica-dos-prompts/estrutura-basica-dos-prompts.md`
 - `4-prompts-e-workflow-de-agentes/prompts-e-workflow-de-agentes.md`
+- `4-prompts-e-workflow-de-agentes/4.1-exploracao-e-workflow-para-modernizacao-de-legados/exploracao-e-workflow-para-modernizacao-de-legados.md`
 - `5-gerenciamento-e-versionamento-de-prompts/gerenciamento-e-versionamento-de-prompts.md`
 - `6-prompt-enriquecido/prompt-enriquecido.md`
 
@@ -27,7 +28,7 @@ Os nomes dos arquivos de aula variam por capítulo, por exemplo:
 | `1-tipos-de-prompts/` | técnicas clássicas de prompting | `tipos-de-prompts.md` |
 | `2-conceitos-importantes/` | contexto, custo, latência, cache e batch | `conceitos-importantes.md` |
 | `3-estrutura-basica-dos-prompts/` | estruturação profissional de prompts | `estrutura-basica-dos-prompts.md` |
-| `4-prompts-e-workflow-de-agentes/` | prompts especificados como workflow multiagente | `prompts-e-workflow-de-agentes.md` |
+| `4-prompts-e-workflow-de-agentes/` | prompts especificados como workflow multiagente, incluindo a subseção 4.1 sobre Project State em legados | `prompts-e-workflow-de-agentes.md` |
 | `5-gerenciamento-e-versionamento-de-prompts/` | versionamento, registry, testes e LangSmith | `gerenciamento-e-versionamento-de-prompts.md` |
 | `6-prompt-enriquecido/` | query enrichment e expansão iterativa | `prompt-enriquecido.md` |
 | `7-evaluation/` | avaliação com LangSmith e Langfuse | material próprio do capítulo |

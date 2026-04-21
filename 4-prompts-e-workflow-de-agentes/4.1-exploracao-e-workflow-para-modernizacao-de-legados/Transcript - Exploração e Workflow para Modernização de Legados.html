@@ -1,0 +1,2255 @@
+00:00 || Fala aí, galera! Firme e forte aí com vocês. Vai ser bacana.
+00:05 || Eu tenho bastante coisa pra mostrar na realidade, principalmente em...
+00:08 || Bom, eu não vou dar spoiler e também não vou gerar...
+00:11 || Vai mostrar como é que a gente vai integrar
+00:13 || Aquele legado que só usa DLL nas integrações?
+00:16 || Não tem mais nada? Então, a gente vai parte a parte,
+00:19 || mas hoje eu acho que vocês já vão sair com algumas coisas interessantes aí.
+00:23 || Que é o passo inicial de modernização e coisas desse tipo.
+00:26 || Eu acho que é bom pegar alguns cases desse
+00:28 || Tipo para a gente conseguir ir aplicando IA.
+00:31 || Mas lembrando, galera,
+00:32 || O nosso foco principal aqui nesse nosso caso é prompt, tá?
+00:38 || Mas eu não vou ficar necessariamente somente mostrando texto e prompt.
+00:42 || Eu vou mostrar o que a gente é capaz de fazer com prompt.
+00:45 || E eu acho que é isso que é o ponto mais importante em relação a tudo isso,
+00:49 || Fechou? Hoje eu vou mostrar... Três estruturas,
+00:52 || Mas daí vocês vão acompanhar nas aulas onde a gente faz um zoom nisso.
+00:57 || Hoje eu quero dar uma visão geral aplicada
+00:59 || Com essa parte de modernização de sistema. Fechou? Maravilha, galera?
+01:06 || Show de bola? Então vamos começar oficialmente?
+01:11 || Então vamos lá, galera. Eu vou compartilhar minha tela aqui.
+01:15 || Galera, então é o seguinte. Tema de hoje,
+01:17 || Especificamente, a gente vai falar sobre...
+01:21 || Modernização de sistemas legados, aliado à parte de Prompt Engineer.
+01:26 || Eu não sei quem de vocês, em algum momento,
+01:31 || Já participou de processo de modernização de sistema.
+01:34 || Eu já participei de vários,
+01:36 || Mas o que eu acho que é mais interessante é não só eu participei.
+01:41 || Eu conheço muitas pessoas que participaram e que são especialistas nisso.
+01:49 || O que eu pude perceber ao longo do tempo é que regras muito claras,
+01:55 || Né? Não tem, existem milhares de formas para você realizar modernização de sistema.
+02:01 || Não existe fórmula, cada projeto é um projeto,
+02:04 || Se tivesse uma formulinha bonitinha, como é que moderniza,
+02:07 || Todos os sistemas hoje em dia estavam, tudo muda então, né?
+02:10 || Mas o que eu percebi aí ao longo do tempo, tá? É que existem alguns passos...
+02:18 || Semelhantes aos espaços que eu estou trazendo aqui para vocês.
+02:22 || Eu acho que quem de vocês já participou de processos de modernização de sistemas,
+02:27 || Provavelmente alguns desses passos você
+02:31 || Já deve ter se deparado.
+02:35 || Obviamente que eu estou dando uma visão de altíssimo nível, mas de forma geral,
+02:41 || O passo inicial, e esse é um grande problema na hora que...
+02:45 || As pessoas vão modernizar sistemas é que, às vezes,
+02:49 || As pessoas que vão modernizar os sistemas não
+02:52 || Fazem parte da equipe diretamente que desenvolveu esse sistema.
+02:57 || Esse é um problema. Um outro ponto é,
+03:00 || Mesmo quando você está participando da modernização de um sistema,
+03:03 || Às vezes, esse sistema é muito grande. E lembrando,
+03:07 || Pessoal, quase que tudo que eu quero sempre trazer
+03:10 || Aqui para vocês é sempre tentando focar em...
+03:15 || Em sistemas, de forma geral, que acabam sendo maiores,
+03:18 || Usando em empresas grandes, nos bancos e coisas desse tipo,
+03:21 || e não nos nossos CRUDs de 10 tabelas e coisas desse tipo, tá? Então,
+03:25 || todo mundo sabe o quão doloroso é fazer esses processos de modernização de sistema.
+03:32 || Primeira coisa que, assim, pra mim é muito claro,
+03:35 || e eu acredito que pra todo mundo que já participou e que participa...
+03:40 || Também tem essa clareza,
+03:41 || mas uma coisa é você saber, outra coisa é você ter, tá?
+03:46 || Que é o quê? Project State, ou seja, o raio-X do projeto, tá?
+03:53 || Uma das coisas mais complexas na hora de você conseguir modernizar qualquer
+03:57 || coisa é você realmente ter uma visão completa daquilo que você vai modernizar.
+04:02 || Tipo, você vai no médico, o médico quer ver como é que você tá, você faz um check-up,
+04:07 || onde você faz seu exame de sangue, você faz um monte de exame,
+04:09 || aí baseado naquilo o médico vai ver o que ele vai fazer com você,
+04:13 || tá? O grande problema é que na hora que a gente vai modernizar sistemas,
+04:17 || principalmente no passado... O que acontece?
+04:20 || A gente não tem esse raio-X.
+04:23 || E muitos desses raio-X, raio-X não existe isso, mas são baseados em documentações.
+04:29 || Muitas dessas documentações podem estar ultrapassadas,
+04:32 || muitas dessas documentações não existem.
+04:34 || E grande parte da documentação do estado do sistema está na cabeça do desenvolvedor.
+04:40 || E se naquele dia que você vai fazer uma
+04:43 || reunião de estratégia para modernizar seu sistema,
+04:45 || o desenvolvedor que está entendendo naquele componente faltou,
+04:48 || Cara, ferrou a sua estratégia inteira.
+04:50 || Entendeu? Então, esse aí é um ponto importante.
+04:55 || Antigamente, né? É interessante falar isso, né? Antigamente,
+04:58 || a gente não conseguia ter esse project state de
+05:02 || uma forma muito bem feita e detalhada, tá?
+05:04 || E hoje a gente consegue por conta de A. Ponto.
+05:08 || Uma vez que você tem esse project state,
+05:10 || você consegue ter esse raio-X e baseado nisso você formula uma estratégia de...
+05:16 || Por onde eu vou começar? Como que vai ser essa modernização?
+05:20 || O que eu vou utilizar? Eu vou dar um exemplo para você. Às vezes,
+05:23 || eu vou modernizar sistemas ligados e muitos desses sistemas
+05:27 || ligados vão começar a se tornar microserviços, por exemplo.
+05:31 || Não sei se vocês já passaram por alguma situação semelhante,
+05:36 || mas é muito complexo, por exemplo, você pegar um sistema monolítico muito grande...
+05:42 || e quebrar ele em microserviços. É muito complexo,
+05:45 || se esse sistema for muito grande, tem muitas tabelas de bancos de dados.
+05:48 || Então, muitas vezes o que a gente acaba fazendo no meio dessa história,
+05:53 || nessas estratégias, a gente pensa em diversos pontos.
+05:57 || Um ponto, por exemplo, que é muito claro, é tipo arquitetura de transição.
+06:02 || Alguém já ouviu falar em arquitetura de transição?
+06:05 || Arquitetura de transição, na realidade, é o seguinte, você sabe que, por exemplo,
+06:09 || Você tá desenvolvendo esse sistema, você quer decompor ele em microserviços,
+06:13 || mas pra ele ficar do jeito que você quer,
+06:16 || você não consegue ir do ponto A pro ponto B direito.
+06:20 || Entendeu? Você tem que fazer, tipo, algo mais ou menos nessa pegada.
+06:25 || Você tem um sistema aqui, você tem que criar um sistema,
+06:30 || vamos dizer, intermediário pra conseguir começar a rodar as coisas,
+06:36 || Pra daí você chegar... por exemplo, no seu objetivo principal.
+06:41 || Eu vou dar um exemplo muito bobo, somente para a gente tangibilizar.
+06:45 || Quando a gente está falando de arquitetura de microserviços, normalmente,
+06:47 || eu não estou falando que é regra,
+06:50 || mas normalmente a gente acaba tendo um banco de dados para cada microserviço.
+06:54 || E quando a gente está num sistema monolítico, a gente tem apenas um banco de dados.
+06:59 || Agora, é muito complexo você gerar esse microserviço aqui,
+07:03 || por exemplo, com um banco de dados dedicado para ele,
+07:09 || logo nessa modernização.
+07:11 || Entendeu? Porque esse banco de dados é exclusivo.
+07:14 || E para fazer isso, o que você precisa fazer?
+07:16 || Você tem que fazer migração dos dados desse banco de dados para outro.
+07:20 || E todo mundo sabe o quão complexo,
+07:22 || por exemplo, é migrar dados, reestruturar a base de dados. Então,
+07:26 || o que muitas vezes acontece é que eu faço um sistema intermediário aqui que,
+07:32 || temporariamente, ele vai ler do mesmo banco de dados,
+07:38 || e vai ser utilizado no que vai gerar esse resultado final. Até que,
+07:43 || quando eu consigo deixar essas coisas rodando bem, o que eu faço?
+07:47 || Essa arquitetura de transição, esse sistema de transição,
+07:49 || eu jogo fora e fico com o meu sistema final.
+07:52 || Então, quando eu estou falando em estratégia,
+07:54 || são esses tipos de coisa que eu estou querendo trazer aqui para vocês,
+07:58 || que são formas de como eu penso que
+08:01 || eu vou trabalhar para modernizar determinado sistema. E, às vezes,
+08:05 || eu não quero modernizar o sistema inteiro.
+08:07 || Eu quero modernizar apenas uma parte. Mas para eu modernizar uma parte,
+08:12 || eu tenho que ter ideia do sistema como um todo.
+08:14 || Uma vez que você entendeu e criou essa estratégia básica,
+08:19 || aí você começa com aqueles pontos de priorização. Por onde que eu vou começar?
+08:23 || Eu acho que não tem muito segredo conceitual falando
+08:27 || em alto nível em relação a isso. O difícil é fazer.
+08:29 || Uma vez que eu priorizo,
+08:30 || eu crio um plano de ação muito claro. Todo mundo vai desenvolver.
+08:35 || Desenvolveu, avalia. Deu certo,
+08:37 || não deu certo e vai seguindo nesse loop e até matando os sistemas.
+08:42 || Isso pode demorar anos,
+08:43 || dependendo da situação. Mas, normalmente,
+08:46 || esses seis passos acabam fazendo parte de um processo de modernização do sistema.
+08:52 || Então, isso aí é um ponto importante. Agora, novamente,
+08:57 || grande problema nos processos de modernização de sistemas está que,
+09:03 || na maioria das vezes...
+09:05 || As coisas dão ruim nessa parte da estratégia.
+09:08 || Na hora que você gera a ideia na sua cabeça,
+09:12 || é uma coisa. Na hora que você vai colocar em prática,
+09:15 || você vê que no primeiro dia já deu tudo errado o que você tinha planejado.
+09:18 || E normalmente isso acontece porque você não tinha esse aqui,
+09:23 || esse passo anterior aqui. Então, porque faltou,
+09:28 || você não se tocou disso,
+09:29 || você viu que tinha outras coisas gerando acoplamento e daí
+09:33 || você não vai conseguir desacoplar ou coisas desse tipo.
+09:36 || Então, isso aí é uma coisa.
+09:38 || Então, o que acontece é o seguinte, galera.
+09:42 || Hoje, eu quero falar para vocês aqui especificamente
+09:45 || sobre essa parte de Project State,
+09:47 || que é o primeiro passo que a gente dá...
+09:50 || quando a gente está pensando em modernização de sistema. Então,
+09:53 || o Project State é o passo para iniciar o
+09:55 || processo de modernização de qualquer tipo de sistema,
+09:58 || independente do tamanho.
+10:00 || E, no final das contas,
+10:02 || é para a gente conseguir ter um conjunto
+10:04 || de análises detalhadas em diversas perspectivas. Então,
+10:08 || sem ter o State atual do projeto, a gente não consegue priorizar,
+10:13 || a gente não consegue identificar risco.
+10:16 || a gente não consegue avaliar a arquitetura,
+10:18 || a gente não consegue entender componentes,
+10:19 || a gente não consegue entender acoplamento entre os componentes,
+10:23 || a gente não tem clareza de todas as regras de negócio,
+10:25 || a gente não sabe os pontos de integração,
+10:27 || a gente não sabe os pontos únicos de falha,
+10:30 || a gente não sabe as dependências de bibliotecas
+10:33 || e frameworks que estão sendo utilizados, as versões,
+10:36 || as vulnerabilidades, a parte de segurança,
+10:39 || a parte de infraestrutura e aqui eu vou longe. E aí...
+10:42 || a gente fica pensando, galera,
+10:43 || como é possível modernizar algo se você não sabe disso?
+10:48 || E na hora que você pensar racionalmente isso,
+10:52 || é muito claro que não dá para modernizar um sistema sem você saber isso.
+10:57 || O grande problema é que quando a gente não tem isso,
+11:01 || a gente tem isso ou na nossa cabeça ou parcialmente.
+11:04 || E quando a gente vai gerar essas estratégias,
+11:06 || essas priorizações...
+11:08 || O que dá erro exatamente é porque você tinha isso parcialmente.
+11:13 || Você não tinha uma clareza total disso aí. E, novamente,
+11:17 || é uma parte muito complexa de você ter esse Project State. E antes de você pensar,
+11:24 || agora com a IA ficou fácil gerar um Project State, novamente,
+11:28 || as coisas também estão bem longe de ser por aí que também são fáceis.
+11:35 || A gente vai falar sobre isso hoje.
+11:37 || Então, o que acontece é o seguinte, qual que é a influência da IA,
+11:41 || quando a gente está pensando, nesse Project State, tá?
+11:46 || O lance é o seguinte, nunca foi tão acessível, entre aspas,
+11:50 || poder explorar um projeto complexo para a gente conseguir levantar essas informações
+11:55 || que são necessárias para a gente fazer a geração de um Project State.
+11:59 || Eu estou chamando Project State, mas cada pessoa,
+12:02 || cada empresa chama isso diferente, entendeu? A gente chama de...
+12:07 || de bundle, de Project Package, tem diversos nomes, tá?
+12:13 || Mas o importante é a gente entender a ideia para isso. Agora,
+12:17 || a grande questão aqui que eu queria trazer para vocês é o seguinte,
+12:21 || apesar disso ser acessível por conta da IA,
+12:24 || o famoso saber o quê e como
+12:28 || Pedir para IA não é tão trivial,
+12:32 || Tá? Ou seja,
+12:33 || Não é porque a gente tem IA que é fácil gerar esses tipos de coisa.
+12:38 || É muito complexo se você tiver um sistema muito grande.
+12:42 || Tem sistemas assim que são muito grandes mesmo.
+12:45 || Hoje eu estava testando muitas das coisas que eu estava fazendo e
+12:51 || eu rodei isso em um sistema grande que a gente tem na empresa,
+12:55 || bem antigo, que o primeiro comitê dele foi em 2012.
+12:58 || Então, a gente está falando de um sistema de muito tempo,
+13:02 || com muitos arquivos, feito em PHP,
+13:05 || em uma versão de um framework legado e coisas desse tipo. Ou seja, é muita coisa.
+13:10 || Então, o que acontece é o seguinte,
+13:12 || Por que não é trivial a gente conseguir ter os estados de um sistema,
+13:18 || mesmo tendo a IA na nossa frente como aliada?
+13:23 || Porque saber o que pedir,
+13:25 || porque as barreiras são o seguinte, saber o que pedir. É difícil saber o que pedir,
+13:30 || mas mais difícil ainda é você conseguir definir o que você quer de resultado final.
+13:37 || E isso, de cara, já deve trazer para vocês lembranças de prompt,
+13:41 || que uma das coisas mais importantes que a gente tem em prompt é
+13:44 || você realmente conseguir definir o que você quer no final do dia naquele prompt.
+13:50 || Outra coisa que é barreira é janela de contexto limitada,
+13:54 || principalmente em projetos grandes. E daí... Tem outro ponto.
+13:59 || Mesmo com modelos com mais de um milhão de tokens,
+14:02 || geração de ambiguidades pela IA também aumenta.
+14:06 || O que eu estou querendo dizer é o seguinte, pessoal.
+14:08 || Se você pegar um projeto grande,
+14:10 || você pode pegar um Gemini da vida e usar um milhão
+14:14 || de tokens dele e nesse projeto grande ainda assim vai faltar token.
+14:19 || O ponto é esse. Então, esse aí é um ponto importante para a gente se ligar.
+14:25 || Ou seja, dependendo do projeto, você vai ler todos os arquivos,
+14:28 || na hora que você mandar ele pensar passo a passo,
+14:30 || vocês percebem que ele já usa muito, muito, muito mais tokens,
+14:35 || então a gente vai exceder essa janela de contexto.
+14:38 || Mas, mesmo que os tokens e a janela de contexto fossem infinita,
+14:45 || o que acontece é o seguinte.
+14:48 || Quanto mais informação você está lhe dando, mais ambiguidade você tem, tá?
+14:54 || E esse é um problema. Por isso que eu acho que tem um algo muito...
+15:00 || Eu não digo desavisado, tá?
+15:02 || Mas algo que a galera ainda não tem muita consciência,
+15:07 || tá? Que é o seguinte, tá?
+15:10 || Janela de contexto, tá?
+15:13 || É diferente de você ter resultado bom, tá?
+15:19 || O que eu estou querendo dizer?
+15:21 || Não é porque eu enfiei um milhão de tokens nessa janela
+15:24 || de contexto que o meu resultado vai ser bom. Por quê?
+15:29 || Pensa o seguinte. Imagina que a gente está falando aqui por uma hora.
+15:33 || Cada palavra que eu falo, cada discussão que a gente entra,
+15:37 || está sendo isso registrado por nós.
+15:40 || Se você perguntar para mim tudo o que eu falei,
+15:43 || eu posso até lembrar. Mas, às vezes, eu...
+15:50 || Sou ambíguo comigo mesmo. Por exemplo, eu falei aqui project state.
+15:56 || Em algum momento da minha fala, eu posso falar estado do projeto.
+16:00 || Ou em algum outro momento,
+16:01 || eu posso falar os relatórios do conteúdo do que tem no projeto.
+16:07 || Só de eu falar essas três palavras,
+16:10 || já gerou para a IA uma ambiguidade para ela conseguir entender que...
+16:16 || O project state é o estado do projeto,
+16:18 || que é o pacote do projeto, que é o dossiê do projeto.
+16:21 || Então, quanto mais... Isso porque eu estou falando de uma fala.
+16:25 || Agora, imagina você ter ali um milhão de tokens
+16:29 || com muito conteúdo que gera esse nível de ambiguidade. Então,
+16:35 || o que significa é que quanto mais ambiguidade a gente tem,
+16:38 || mais chances de dar ruim nos resultados que
+16:41 || a gente vai ter com inteligência artificial.
+16:43 || Por que que linguagem de programação é algo tão eficiente?
+16:47 || Porque ela diminui muito o nível de ambiguidade. Por quê? Porque eu tenho if,
+16:54 || eu tenho else, eu tenho for, eu tenho while,
+16:58 || eu tenho função. Ou seja,
+17:02 || isso aí é muito claro. Se um é maior que dois, faz isso. Então,
+17:07 || assim, é muito expressivo quando a gente trabalha com linguagem de programação.
+17:12 || Quando a gente está falando de AI, a gente está falando em linguagem natural.
+17:16 || Então, imagina que o IF pode ser C, pode ser C em espanhol, sei lá, não interessa.
+17:23 || Então, esse nível de ambiguidade que acaba gerando compromete completamente o final.
+17:29 || Então, não é porque eu tenho uma janela de contexto gigante,
+17:33 || de 10 milhões de tokens, que significa que o meu resultado vai ser bom.
+17:39 || Então, esse aí é um ponto importante.
+17:41 || Outra coisa que é importante a gente saber também,
+17:44 || claramente, é que, apesar de eu ter uma...
+17:47 || Toda vez que eu escrever CW, tá, pessoal?
+17:50 || Entenda que eu estou falando Context Window, tá?
+17:52 || Não é porque eu tenho uma janela de um me de tokens,
+17:57 || que esse um me é uma janela de entrada e saída.
+18:01 || Então, eu vou dar um exemplo para vocês.
+18:03 || Eu posso ter um modelo que ele tem uma janela de contexto.
+18:08 || De 250 mil tokens. Mas, para ele fazer a saída,
+18:12 || ele consegue sair somente 50 mil tokens.
+18:14 || Ou seja, ele consegue gerar como output 50 mil tokens.
+18:18 || Então, esse aí também é uma diferença. Ou seja,
+18:22 || eu não consigo fazer a IA e escrever um livro do tamanho da Bíblia. Por quê?
+18:27 || Porque ele não tem uma quantidade suficiente de output tokens
+18:31 || também para a gente acabar saindo também para a gente. Então,
+18:35 || uma coisa é a janela de contexto,
+18:37 || outra coisa é a quantidade de output que a gente vai ter.
+18:42 || E se a gente tem esse limite, o que vai acontecer?
+18:45 || Você não vai conseguir gerar as coisas numa tacada só.
+18:47 || Então, esse aí é um ponto importante.
+18:50 || Então, a gente tem esse processo onde a gente aumenta a ambiguidade,
+18:54 || o processo iterativo que mantém o estado. Isso é uma das coisas mais difíceis,
+18:59 || ou seja, da onde eu parei? Eu rodo um prompt para fazer algo num componente.
+19:04 || Depois disso, eu tenho que fazer o quê no próximo?
+19:08 || Eu preciso gerar diversos documentos. Um project state não é um arquivo só.
+19:13 || São vários documentos que analisam o sistema em diversas perspectivas.
+19:19 || E muitos desses documentos possuem dependência. Então,
+19:24 || se eu tenho um documento que faz a listagem de todos os componentes do meu projeto,
+19:30 || eu posso ter um documento por componente.
+19:33 || Mas para eu ter um documento por componente,
+19:35 || esse documento por componente depende de um documento que tem a listagem de todos.
+19:40 || Vocês conseguem perceber que a gente acaba caindo
+19:43 || também num nível de dependência entre documentos,
+19:46 || que é algo muito comum em qualquer coisa que a gente vai fazer.
+19:49 || Legal? Então, isso aí é uma barreira, geração de diversos documentos.
+19:54 || Outra coisa que é ali para a gente é o seguinte,
+19:56 || é a gente conseguir ter um workflow.
+20:01 || E era isso que eu queria deixar claro ao
+20:04 || que a gente estava falando inclusive no começo.
+20:07 || Independente do modelo de A e da ferramenta de A,
+20:10 || possuir um workflow definido garante consistência no resultado final.
+20:16 || O que eu estou querendo dizer?
+20:18 || Imagina que eu tenho um sistema legado que tem ali,
+20:22 || sei lá, 50 componentes, 200 mil linhas de código e etc.
+20:29 || Independente, Se eu vou fazer isso prompt
+20:34 || a prompt, dando um enter, sei lá, no chat GPT, copiando e colando isso num arquivo,
+20:39 || ou se eu vou rodar um sistema, um software,
+20:43 || que vai fazer isso de forma totalmente automática, independente disso,
+20:48 || eu tenho que ter a definição do workflow que eu
+20:51 || quero para que eu consiga seguir passo a passo.
+20:55 || E uma das coisas interessantes e que eu vejo nos dias de hoje é que...
+21:00 || Como a IA tá deixando a gente cada vez mais preguiçoso,
+21:03 || a primeira preguiça que a gente tem é de conseguir definir
+21:06 || o que a gente quer de formato de saída,
+21:08 || tá? E isso, por isso que é tão complexo muitas vezes fazer um prompt.
+21:12 || E o segundo ponto que a IA tá deixando a gente preguiçoso é que a IA,
+21:19 || pelo fato de ela ser inteligente,
+21:21 || o agente dela, ele toma as decisões sozinhas,
+21:26 || sozinhos, e...
+21:29 || e usa um workflow dele baseado no problema que ele recebeu.
+21:34 || Ok? O ponto é que esse workflow que ele
+21:37 || está rodando está valendo apenas para aquele chat, para aquela sessão.
+21:42 || E, se eu estou falando de um sistema muito grande,
+21:44 || eu vou ter que ter várias sessões.
+21:46 || Então, eu tenho que ter um workflow definido, muito claro,
+21:51 || o que eu vou fazer passo a passo para gerar esse project state.
+21:57 || Se você não conseguir ter esse passo a passo, já falhou o seu projeto no dia zero,
+22:03 || mesmo você estar trabalhando com o melhor modelo de A ali do mundo.
+22:07 || Então, ainda se for manual, você tem o passo claro,
+22:10 || você consegue chegar no resultado final.
+22:13 || Se você for utilizar agentes de A ou prompt específicos para cada tarefa,
+22:18 || você vai ter uma chance de sucesso muito maior.
+22:22 || Porque daí eu tenho um prompt específico para eu verificar a arquitetura.
+22:26 || Eu tenho um prompt para a segurança. Eu tenho um prompt para um componente.
+22:29 || Eu tenho um prompt para gerar diagrama C4.
+22:31 || Eu tenho um prompt para cada pedaço daquilo que eu quero.
+22:34 || Ou seja, quanto mais especializado é o seu prompt,
+22:36 || melhor você consegue ter o resultado.
+22:38 || E por isso que hoje em dia a gente
+22:40 || tem muito disso de aplicações e sistemas multiagentes.
+22:45 || Porque cada agente tem o seu objetivo muito claro e a sua especialidade.
+22:51 || A gente vai perceber que ao longo do tempo, eu
+22:58 || vou falar de uma forma bem grosseira, tá, gente?
+23:01 || Mas um agente, de forma geral, o que ele é?
+23:04 || Ele é um prompt com ferramenta. Sendo bem grosseiro. Ou seja,
+23:10 || ele sabe o que ele tem que fazer, o que ele tem,
+23:12 || e ferramentas para ele conseguir executar aquela tarefa. No final do dia,
+23:16 || é isso que a gente acaba tendo num agente,
+23:18 || tá? Então... Por mais que você tenha ferramentas multiagentes que fazem isso,
+23:23 || elas vão te ajudar a automatizar esse processo.
+23:27 || Mas ainda assim, esse workflow é de sua responsabilidade.
+23:31 || Obviamente que você pode usar IA para te ajudar a
+23:36 || pensar e a estruturar um workflow. Mas no final do dia,
+23:41 || quem bate o martelo é você. Então você vai criar o seu próprio workflow.
+23:46 || E uma das coisas importantes... eu quero sempre deixar claro aqui no nosso curso,
+23:50 || é que eu quero sempre dar a possibilidade para vocês,
+23:54 || dar fundamento muito forte para vocês,
+23:58 || para vocês terem essa independência de criar os seus próprios workflows,
+24:03 || organizar o fluxo de trabalho, gerar o estado do projeto,
+24:07 || fazer qualquer coisa com os seus próprios workflows. Porque cada empresa,
+24:11 || cada desenvolvedor trabalha de forma diferente, eu falo isso bastante.
+24:15 || Mas, obviamente, se você tem... e tem coisas desse tipo, isso te ajuda.
+24:20 || Então, o curso vai te ajudar bastante com isso.
+24:22 || Não vai fazer você partir do zero, tá?
+24:25 || Mas é importante dizer para vocês
+24:28 || que você é responsável pelo seu workflow.
+24:34 || Independente se você aprendeu num vídeo do YouTube,
+24:36 || que o cara está ensinando o prompt,
+24:38 || num vídeo onde você aprendeu uma hackzinha de não sei o quê,
+24:42 || que está ajudando. Cara, eu aprendo um monte com vídeos no YouTube.
+24:46 || Um monte de coisas,
+24:47 || com muita gente falando e etc.
+24:49 || O problema é você consolidar isso para gerar algo concreto e
+24:53 || que seja um processo que você consegue passar dentro da sua empresa.
+24:58 || É muito diferente de você aprender uma dica ali... e utilizar, aprender outra dica.
+25:04 || Cara, o que a gente tem que pensar é que
+25:06 || a gente está pensando sempre em sistemas grandes,
+25:08 || em coisas que vão virar processos na empresa.
+25:10 || Por isso que aprender de forma espalhada, vamos dizer assim,
+25:14 || sei lá, estou dando um exemplo do YouTube,
+25:16 || é importante porque você tem noção do que dá para fazer e você consegue pegar dicas,
+25:21 || mas no final do dia,
+25:22 || se você não compilar tudo isso num processo de trabalho,
+25:25 || isso aí vai apenas gerar mais ansiedade em você.
+25:29 || E vai fazer com que você não tenha o resultado que você tava querendo.
+25:33 || Porque no final é foco no resultado, tá?
+25:35 || Então isso aí é importante aí pra gente, tá?
+25:40 || Agora, vamos lá.
+25:42 || Como que a gente resolve esses tipos de coisa?
+25:45 || Prompt, prompt, prompt. É o que eu falei. Se você tem...
+25:49 || Prompts. E normalmente a gente vai falar sobre, ainda hoje,
+25:54 || sobre alguns estilos de prompt e durante as aulas do curso
+25:57 || vocês vão ter um zoom muito mais claro em cada tipo,
+26:03 || estilos de estrutura de prompts. A gente vai perceber que,
+26:09 || por exemplo, a gente tem prompts step-by-step based.
+26:12 || Ou seja, são prompts que vão ajudar a gente a guiar um workflow.
+26:17 || A gente vai ter prompts especializados em cada área, ou num relatório,
+26:23 || que vai garantir muito mais assertividade no resultado.
+26:26 || Então, o grande ponto é também que eu não consigo executar prompts
+26:31 || com foco em baixo nível antes de ter informações de alto nível.
+26:37 || Então, o que a gente vai perceber é que um prompt
+26:41 || vai precisar sempre utilizar o resultado de outra iteração como contexto.
+26:48 || Ou seja, input e output o tempo todo que acontece.
+26:52 || Mas o mais importante aqui é a gente se ligar
+26:56 || que eu posso ter prompts estruturados para trabalhar como um workflow.
+27:03 || Eu posso ter um prompt estruturado para trabalhar como um orquestrador.
+27:07 || Eu posso ter um prompt estruturado para trabalhar como um especialista.
+27:11 || E essas estruturas de prompt vão fazer com que você...
+27:15 || consiga criar essa árvore de dependências de agentes e
+27:19 || de prompts para você ter os seus resultados.
+27:23 || Galera, eu tenho que dar exemplos aqui para vocês hoje. E eu não queria, obviamente,
+27:30 || ficar aplicando prompt por prompt em um exemplo de um sistema ou coisas desse tipo.
+27:37 || Então, de uma forma geral, a gente sempre vai poder trabalhar com ferramentas.
+27:42 || Uma das ferramentas que eu estou usando bastante é o Cloud Code.
+27:45 || E o Cloud Code tem uma estrutura interessante
+27:50 || hoje para você conseguir trabalhar com agentes e comandos.
+27:54 || Mas, novamente,
+27:56 || eu estou falando de uma ferramenta que ajuda a gente a automatizar um processo.
+28:00 || Se eu fizer esse processo manual,
+28:02 || ele vai ter o mesmo resultado que eu fazê-lo de forma automática.
+28:07 || Por isso que a gente tem que tomar cuidado com automatizar as coisas,
+28:10 || porque às vezes a gente automatiza algo ruim,
+28:12 || a gente tem algo ruim automatizado, simplesmente isso como resultado.
+28:16 || Então, nem sempre automatizar as coisas é algo que vai resolver o seu problema.
+28:22 || A automatização, ela te ajuda e te poupa tempo,
+28:27 || mas não é ela que garante o resultado bom final.
+28:32 || E por que eu estou falando disso?
+28:37 || Falando especificamente hoje do Cloud Code,
+28:39 || pode ser que daqui seis meses ou você esteja vendo essa
+28:42 || aula aqui e não seja mais o Cloud Code.
+28:45 || Seja um outro nome que nem existia ainda,
+28:47 || nenhum outro player no mercado que trabalhe de outra forma.
+28:51 || Mas, de forma geral, hoje em dia,
+28:54 || esse formato que o Cloud Code trabalha é
+28:57 || Um formato muito parecido que a maioria dos agentes,
+29:02 || Aplicações multiagênticas de A funcionam.
+29:05 || Que, na realidade, funciona da seguinte forma. No caso do Cloud Code,
+29:09 || Ele é um agente de codificação, ele tem a context window dele.
+29:14 || O Cloud Code, você consegue criar agentes ou subagentes,
+29:17 || O nome que você queira chamar.
+29:19 || O que é esse subagente, no final das contas?
+29:23 || Ele é um cara especializado para resolver um problema específico.
+29:26 || E isso aqui é baseado em prompt. Esse é o grande ponto.
+29:31 || Agora, o ponto importante de você entender é que esse cara...
+29:35 || Ele tem a context window dele.
+29:37 || Esse outro agente tem a context window dele. Então, o que acontece?
+29:41 || O Cloud Code, ele não possui acesso à context window dos agentes.
+29:47 || E o agente também não tem a context window do Cloud Code.
+29:52 || Então, eles se comunicam por chamada, fazendo uma chamada,
+29:57 || E tem um output que sai daquela chamada. Então, é como se essa IA...
+30:03 || Pedisse algo e essa IA falasse, olha, acabei de terminar esse relatório para você,
+30:07 || Olha, o link está aqui. É tipo isso que a gente acaba trabalhando. Então,
+30:13 || Eu acho que esse tipo de coisa é
+30:18 || O mais comum que
+30:20 || Acontece em qualquer ferramenta multiagêntica.
+30:26 || Por exemplo, se você pegar o Google ADK, o Agent Development Kit do Google,
+30:31 || Você tem toda uma hierarquia,
+30:33 || E você vai perceber que cada subagente tem a sua
+30:36 || Janela de contexto isolada e quando ela executa o resultado final,
+30:41 || Ela gera a resposta para o agente que pediu para ela.
+30:45 || Então, esse é um ponto importante.
+30:48 || No Cloud Code, a gente tem algo chamado também de comandos. E esses comandos,
+30:54 || No final das contas, o que ele é? No final das contas, prompt.
+30:58 || Novamente. Também é um prompt.
+31:00 || Mas é um prompt que solicita qualquer coisa para o cloud.
+31:04 || Inclusive a invocação de agentes.
+31:07 || E uma coisa interessante é que os agentes podem ser executados em paralelo.
+31:12 || E isso aí acaba mudando bastante o jogo.
+31:16 || Então, isso aí é algo que muda muito o jogo mesmo.
+31:21 || Mas, novamente, o comando é a aplicação de um prompt.
+31:25 || O agente... Na realidade,
+31:28 || Ele vai receber um prompt que ele já tem
+31:32 || E vai fazer esse processamento usando a context window dele. Então,
+31:37 || A gente tem esse isolamento de context window. Agora,
+31:40 || Uma coisa que é importante a gente se ligar é que isso aqui é muito bom. Por quê?
+31:47 || Como eu tenho uma context window própria,
+31:49 || Isso faz com que eu não me contamine.
+31:54 || Com a context window dos outros agentes ou do próprio Cloud Code.
+31:58 || Lembra que eu falei para vocês em relação à parte de ambiguidade?
+32:03 || Quanto mais acesso a dados eu tenho, mais ambiguidade eu tenho. Então,
+32:09 || Eu quero tentar deixar isso da forma mais isolada possível.
+32:12 || Então, essa separação ajuda muito.
+32:18 || Ao a gente ter um foco extremamente específico e
+32:21 || Não ficar olhando para o resto das coisas.
+32:23 || Tá? Então, isso aí é um ponto importante. Agora,
+32:28 || Um ponto importante aí é que pra fazer esses tipos de coisa,
+32:33 || A gente tem uma dificuldade muito grande, que é o quê?
+32:38 || Gerenciamento de Estado, tá? Por que que eu tô dizendo isso?
+32:42 || Porque gerenciamento de Estado é algo que é complexo em qualquer... Tipo de sistema,
+32:50 || Né? Então, se eu tô falando em banco de dados,
+32:52 || Eu tenho que gerenciar o estado do banco de dados. Aí eu tenho as transações,
+32:56 || Né? Eu tenho os tipos de isolamento de banco de dados, porque tudo isso,
+33:01 || No final das contas, armazena estado. Se eu tô trabalhando com cache,
+33:05 || É armazenamento de estado. Se eu tô fazendo qualquer coisa,
+33:10 || Trabalhando com fila, a gente tá armazenando estado das coisas, tá?
+33:14 || E... Pra gente conseguir fazer coisas, com múltiplos agentes,
+33:20 || A gente precisa fazer gerenciamento de Estado.
+33:23 || E uma das coisas muito importantes, inclusive,
+33:27 || Que a gente vai ver no futuro,
+33:30 || Que é quando a gente vai desenvolver aplicações multiagentes,
+33:34 || É como os frameworks organizam o gerenciamento
+33:38 || De Estado em relação a cada agente.
+33:41 || E como que a gente consegue compartilhar partes...
+33:45 || Desse estado com outros agentes.
+33:47 || E você pode escolher compartilhar muita coisa ou pouca coisa,
+33:51 || Ou você pode gerar um artefato e dar pra outros caras, tá? Então,
+33:55 || Isso aí é um ponto importante pra gente conseguir se ligar.
+33:58 || Então, o lance é o seguinte.
+34:02 || Pra isso, normalmente você pode ter diversas estratégias.
+34:06 || Uma estratégia que eu tô trazendo hoje aqui pra vocês é a parte de orquestradores.
+34:12 || Que não é nenhuma ideia genial,
+34:14 || É o que acontece com qualquer coisa que a gente já trabalha com tecnologia,
+34:18 || Mas a única coisa é que a gente está aplicando isso para a
+34:22 || IA e não é uma invenção minha e também não é algo tão,
+34:28 || Não é uma novidade absurda o conceito. Então,
+34:32 || O que a gente tem que saber é que a gente tem janela de contexto limitada.
+34:37 || E os processos, eles podem ser interrompidos por qualquer motivo.
+34:40 || Imagina que eu comecei a rodar um negócio,
+34:42 || Tá uma hora executando, aí acabou a força.
+34:47 || Como que eu continuo de onde eu parei?
+34:50 || Já começa por aí. Ou seja, fechou a parada,
+34:54 || O que acontece? Morreu a janela de contexto.
+34:57 || Como é que a gente continua de onde parou? Então,
+35:00 || Como cada agente não possui acesso à janela de contexto do outro,
+35:03 || A utilização de um agente orquestrador vai ajudar a gente,
+35:08 || Porque ele vai manter o tracking do workflow que a gente está rodando.
+35:13 || Então, aqui eu vou dar um exemplo aqui para vocês.
+35:17 || Eu tenho o Cloud Code aqui, o CW, a Context Window.
+35:20 || Então, esse cara é o agente principal,
+35:23 || O Cloud Code, com a Context Window dele.
+35:27 || E ele tem aqui um agente orquestrador. Esse agente orquestrador,
+35:34 || O que ele faz no final das contas? O Cloud Code manda uma execução,
+35:39 || Por exemplo, para fazer uma execução do agente A e do agente B,
+35:45 || E fala também para ele gerar um agente.
+35:48 || Orquestrador que fique pegando
+35:51 || O resultado desses agentes.
+35:56 || E guardando esses resultados num arquivo de manifesto.
+36:00 || E isso aí vai fazer com que o quê?
+36:03 || Mesmo se a minha execução pare e quando eu for continuar de novo,
+36:07 || O que vai acontecer?
+36:08 || O sistema lê esse manifesto e ele consegue continuar de onde ele parou.
+36:14 || O ponto é que esse orquestrador tem que fazer o setup
+36:18 || daquela execução. Ou seja, ele tem que,
+36:24 || por exemplo... Poder criar pastas,
+36:26 || ele tem que criar um esboço de um manifesto pra ele...
+36:29 || Tipo assim, pra ele gerar o tracking de algo,
+36:31 || ele tem que saber o que ele tem que trackear. Concordam comigo?
+36:35 || Então, o agente orquestrador tem que ser capaz também
+36:38 || de pegar o que ele precisa trackear...
+36:42 || gerar essa lista e ficar escutando ali do Cloud Code,
+36:46 || por exemplo, toda vez que a gente terminar algo,
+36:49 || o Cloud Code recebe e o Cloud Code vai informar o orquestrador, o orquestrador pega,
+36:53 || dá baixa no negócio e guarda aqui nesse manifesto. Então,
+36:57 || isso aí é um ponto importante ali para a gente.
+37:02 || O que acontece é o seguinte,
+37:05 || uma vez que a gente entende essa ideia básica, é o seguinte,
+37:10 || um orquestrador... ele tem que ser capaz de se adaptar a qualquer tipo de workflow.
+37:16 || O que eu estou querendo dizer com isso? O que eu estou querendo dizer é que,
+37:20 || de forma geral, se você pegar um prompt de um orquestrador muito bem feito,
+37:24 || em tese, ele vai funcionar muito bem para qualquer workflow que vai servir.
+37:30 || Porque o papel dele é de orquestrar, independente do projeto.
+37:34 || Óbvio que dependendo do que você vai fazer, você vai dar uma
+37:37 || customizada pra reforçar algumas coisas que você quer pra IA,
+37:42 || mas de forma geral, um orquestrador no final do dia é conseguir
+37:48 || ter um bom prompt, então novamente,
+37:52 || vocês começam a perceber, galera, que não
+37:57 || é algo tão trivial você, por exemplo, gerar o estado de um projeto
+38:04 || grande pra gente poder fazer a modernização, porque são muitas coisas
+38:09 || que a gente vai fazer, e se a gente
+38:10 || for fazer isso com a IA, ainda assim, é um desafio
+38:13 || muito grande, e quando eu falo muito grande, é muito,
+38:17 || muito, muito grande mesmo,
+38:18 || não é fácil, mas cada vez tá ficando mais possível. Eu vou ao longo do tempo,
+38:27 || eu vou ficar disponibilizando para você repositórios de
+38:30 || prompts e agentes meus que eu utilizo.
+38:33 || E ao longo do tempo,
+38:34 || a gente vai estar cada vez com prompts e agentes mais completos,
+38:38 || gerando cada vez melhor esses estados,
+38:41 || por exemplo, dos sistemas para vocês. Então, isso aí é um ponto importante. Agora,
+38:49 || o negócio é o seguinte.
+38:52 || Project State Report Generator Architecture.
+38:57 || O lance é o seguinte, galera.
+38:58 || O que eu vou mostrar hoje para vocês é o que eu fiz, e eu vou mostrar o passo
+39:04 || a passo de um workflow que eu vou mostrar em funcionamento.
+39:07 || E vou mostrar o resultado final aqui para vocês.
+39:10 || Está um monte de linha, então eu vou tentar...
+39:13 || Eu escrevi meio que passo a passo o que a gente faz.
+39:17 || Então, a primeira coisa é o seguinte.
+39:19 || Esse cara aqui é um prompt de comando. É um comando. É um Project State.
+39:24 || Eu estou pedindo para ele rodar. Para mim,
+39:26 || um prompt para inicializar a geração do estado de um sistema.
+39:31 || Isso aqui vai bater no Cloud Code. O Cloud Code,
+39:35 || o que ele vai fazer? Ele vai usar esse workflow,
+39:37 || vai anotar as tarefas dele e ele vai começar a fazer o quê?
+39:41 || Vai invocar um orquestrador dele.
+39:44 || E aí... Vai ser o passo número 1. Você vai perceber que nesse comando aqui,
+39:48 || eu defino qual é o workflow. E aqui vai ter o passo número 1.
+39:52 || O passo número 1 é fazer o setup dos agentes,
+39:54 || das pastas e etc. E gerar um arquivo base de manifesto.
+39:58 || Legal? Lembrando que cada agente desse sempre tem a sua própria context window. Beleza?
+40:03 || Segundo ponto. O que eu vou pedir para ele fazer?
+40:06 || Eu vou pedir para ele executar um agente que
+40:10 || faz uma análise arquitetural do meu projeto.
+40:14 || E eu vou fazer também, pedir para ele fazer um...
+40:17 || Rodar um agente para fazer verificação de dependências do meu projeto, tá?
+40:23 || Então, isso aí é importante a gente ter. Tipo,
+40:29 || foi um critério que eu tive para criar esse meu Project State,
+40:32 || tá? Então, são dois agentes que eu acho que são bem importantes. Um,
+40:35 || porque eu sei o que eu tenho e eu sei como que as coisas estão arquitetadas, tá? De forma geral.
+40:42 || Então... O que acontece é o seguinte,
+40:44 || esse Architectural Analyzer vai gerar um arquivo de arquitetura, um Markdown,
+40:50 || onde inclusive ele vai trazer toda a arquitetura do sistema e
+40:54 || também quais são os componentes que esse sistema tem.
+40:57 || E aqui eu tenho um relatório de dependências onde
+41:01 || ele vai trazer as dependências do projeto.
+41:03 || Aí, olhando assim a alto nível, eu falo, ah, interessante, né?
+41:06 || Mas na hora que vocês olharem os relatórios, vocês vão entender o...
+41:10 || Como não é fácil, na realidade, fazer esses agentes fazendo esses prompts,
+41:14 || porque é bem complexo para fazer ele gerar da forma como você quer,
+41:19 || que gere um resultado, que gere valor realmente para você,
+41:22 || e ele não gerar um monte de gororoba e aí ainda alucinando, tá?
+41:26 || Bom, uma vez que ele gera essa execução em paralelo,
+41:29 || eu vou para um passo 3, tá? E o que acontece?
+41:34 || O passo 3 é um dos passos super importantes.
+41:40 || Aqui desse exemplo que eu vou mostrar para vocês. Por quê?
+41:43 || Porque ele é um agente que faz uma análise profunda de cada componente do projeto.
+41:50 || Legal? Mas a grande questão aqui é qual componente? O que ele vai fazer?
+41:57 || Ele vai... O orquestrador e o Cloud Code falando,
+42:03 || principalmente no comando,
+42:04 || no workflow que a gente pediu, a gente vai falar, baseado agora...
+42:09 || Nessa análise arquitetural, aqui eu tenho a lista dos meus componentes.
+42:13 || Então eu quero que você execute em paralelo agentes
+42:19 || de análise de componentes para cada componente do meu projeto.
+42:23 || Então, se eu tenho 20 componentes,
+42:26 || eu vou rodar 20 agentes simultâneo ou na medida que... Nesse caso,
+42:33 || o Claudio pode fazer. Eu já vi ele rodando com muitos agentes simultaneamente.
+42:38 || E eu já vi ele rodando, tipo, três, depois faz mais três.
+42:42 || Vai depender de como que ele tá trabalhando, tá? E aí,
+42:46 || o que ele vai fazer? Ele vai gerar um relatório pra cada componente.
+42:52 || Passo quatro, o que que é?
+42:55 || O orquestrador, ele vai fazer um map.
+42:59 || Manja MapReduce,
+43:00 || a gente vai fazer um mapping de todos os relatórios que foram gerados. Então,
+43:04 || ele vai carregar na memória dele e ele vai
+43:06 || sair olhando tudo que foi gerado até agora. Tá?
+43:10 || E aí, passo 5, o que a gente vai fazer? Nesse caso,
+43:15 || eu estou pedindo para o Cloud Code fazer,
+43:19 || mas o ideal seria ter um agente específico para isso.
+43:22 || E eu não fiz simplesmente porque...
+43:26 || Eu achava que não valia a pena no momento, inclusive, etc.,
+43:29 || mas eu posso vir a fazer. Mas eu estou pedindo agora para o Cloud Code, através de um prompt,
+43:34 || para ele entender todos esses relatórios e gerar uma visão geral do projeto.
+43:41 || E também, passo 6,
+43:44 || pedir finalmente para ele gerar um README como
+43:48 || se fosse um índice de todos os relatórios.
+43:52 || Pra eu poder clicar e poder ler como se fosse um readme,
+43:55 || pra eu botar no GitHub ou compartilhar com a minha equipe e coisas desse tipo,
+43:59 || tá? Então, se você perceber, galera,
+44:04 || é complexo, tá?
+44:10 || É complexo fazer isso.
+44:12 || Agora, o mais louco de tudo isso é que essa complexidade,
+44:17 || ela se baseia apenas em uma coisa, que é o quê? Prompts.
+44:25 || No final do dia, é prompt. E por isso que eu estou dizendo,
+44:30 || não é fácil gerar o estado do state de um projeto,
+44:35 || não é fácil criar prompt,
+44:37 || e não é fácil conseguir combinar prompts para você
+44:42 || conseguir fazer isso de uma forma cada vez mais automatizada.
+44:47 || Então, esse aí é o ponto. E um ponto importante.
+44:51 || Fazer tudo isso ainda não é a garantia 100
+44:54 || % que todos os relatórios vão estar impecáveis.
+44:57 || Provavelmente, você vai ter que colocar no meio
+44:59 || um agente revisor em cada report que vai
+45:04 || apontar as coisas erradas para pedir para aquele agente
+45:08 || refazer o report baseado naquelas coisas erradas.
+45:10 || Ainda tem um agente de revisão. E aí você pode pensar,
+45:14 || será que eu tenho um agente de revisão? que revisa qualquer coisa,
+45:17 || ou se eu vou ter um agente de
+45:19 || revisão específico só para revisar análise arquitetural.
+45:23 || Um agente de revisão apenas para
+45:25 || revisar dependências de auditoria de dependências.
+45:32 || Então, isso aí são os pontos importantes que a gente está... Entendendo? Então,
+45:39 || e tem o ponto que são a quantidade de interações em relação ao revisor. Por quê?
+45:44 || Toda vez que um agente termina de revisar, ele manda para o agente que fez a parada,
+45:50 || o agente que fez vai corrigir,
+45:52 || O agente que vai revisar vai revisar de novo e às vezes vai voltar.
+45:55 || E se você não souber também trabalhar com os prompts,
+45:59 || você vai fazer ele ficar num loop infinito.
+46:02 || Então, você pode colocar, né? Cara,
+46:05 || Revisa isso no máximo três vezes e depois Deus que ajude. Tipo isso. Entendeu?
+46:09 || Mais ou menos como a gente trabalha no dia a dia,
+46:12 || né? Sei lá, em algum momento a gente fala,
+46:15 || Cara, eu tô vendo o pelo do ovo aqui,
+46:17 || então eu não vou
+46:20 || ficar revisando isso infinitamente. Então,
+46:25 || são coisas que a gente já coloca no processo e
+46:28 || que ainda acabam mudando esse tipo de workflow, tá? Agora é o seguinte.
+46:36 || Como que eu consigo fazer algo desse tipo que
+46:39 || eu acabei mostrando para vocês apenas com prompts?
+46:42 || E aqui eu quero trazer para vocês três formatos
+46:48 || estruturais de prompts.
+46:51 || Esses formatos vocês vão assistir e ver
+46:55 || com mais detalhes nas aulas disponíveis na plataforma.
+46:59 || E aqui eu tentei ser um pouco mais tendencioso
+47:03 || para a gente conseguir fazer mais relação
+47:08 || com esse workflow que a gente está trabalhando aqui.
+47:11 || Então, é o seguinte.
+47:12 || São três formatos de prompts que a gente tem que se ligar.
+47:18 || Tem um formato que é estruturado com resultado específico.
+47:22 || Ou seja, são prompts que normalmente eles são prompts especializados.
+47:27 || Ou seja, ele resolve um problema de um especialista.
+47:31 || Por exemplo, fazer análise de dependência de uma aplicação.
+47:34 || Esse tipo de prompt... normalmente a gente tem sessões claras nele ali pra gente.
+47:39 || Que é o seguinte, persona e escopo. Ou seja,
+47:43 || você vai falar o que o cara faz e qual que é o escopo do projeto,
+47:49 || né? De forma geral,
+47:50 || qual que é o comportamento que eu espero dele.
+47:52 || O objetivo, entrada, saída, critério de qualidade.
+47:57 || Tratamento de ambiguidade e assumptions, né? Tipo,
+48:00 || encontrou uma ambiguidade, faça isso.
+48:01 || Se você não souber o que fazer, parta do princípio que isso vai acontecer.
+48:05 || Instruções negativas, o que ele nunca deve fazer e como que você trata erro, tá?
+48:10 || Isso aí vocês, inclusive, vão ver ali de uma forma bem com zoom assistindo às aulas.
+48:15 || Então, é importantíssimo que vocês assistam porque é um momento onde a
+48:18 || gente mergulha e olha passo a passo ali com vocês, tá?
+48:23 || Outra coisa é o workflow specification prompt. E nesse caso,
+48:28 || ele está mais a ver com o comando que a gente manda para o Cloud Code.
+48:33 || Que a gente vai ter a descrição daquilo que vai ser feito,
+48:36 || como que eu espero o resultado, ou seja,
+48:40 || um template de output, que isso seja utilizado,
+48:43 || quais são pontos críticos e restrições críticas que
+48:47 || têm que ser levadas em consideração,
+48:49 || qual que é a ordem de execução do workflow,
+48:53 || exemplos de utilização, instruções negativas, tá? A repetir aqui,
+49:00 || né? Deixa eu até arrumar já aqui.
+49:02 || Instruções negativas, tá? Para você conseguir fazer um workflow funcionar.
+49:09 || Normalmente, com essas opções, você já consegue ir bem longe.
+49:12 || Eu vou mostrar de forma geral os prompts aqui para vocês, tá?
+49:16 || E aqui a gente tem um role specification, tá? Que basicamente é o orquestrador.
+49:21 || Então, eu vou definir qual que é o papel do cara,
+49:23 || quais são as responsabilidades dele,
+49:25 || como que ele vai operar, ou seja, qual que é o framework dele,
+49:29 || qual que é a ideia, né? Como se fosse um workflow dele mesmo,
+49:32 || tá? Como que ele vai tomar decisões, tá?
+49:36 || Os princípios para ele se comportar na hora dele tomar as
+49:39 || decisões e como que ele vai se comunicar com outros caras.
+49:43 || Então, se vocês perceberem,
+49:47 || são estruturas de prompts que são bem diferentes e
+49:51 || que elas são usadas em casos de uso diferentes.
+49:55 || Está fazendo sentido isso para vocês, galera?
+49:57 || Até o momento, que a gente tem esses formatos de prompts. Então,
+<div class="css-zkz9d3"><span class="css-srttgs">50:01 || isso aqui é possível fazer porque eu
+    50:05 || tenho isso aqui de uma forma mais clara.
+    50:09 || E uma vez que eu tenho isso de uma forma mais clara,
+    50:11 || vai facilitar a minha vida.
+    50:13 || Na hora de eu conseguir ter os resultados que eu estou esperando. Então,
+    50:19 || essa que é a ideia principal para que a gente consiga, nesse nosso caso,
+    50:23 || falando em modernização de sistema, gerar o estado de um sistema atual.
+    50:28 || E é o que eu queria mostrar aqui hoje para vocês. Beleza?
+    50:36 || Antes de eu continuar, alguém tem... Pegar, sei lá, três pessoas.
+    50:43 || Tá, que querem levantar a mão e tirar alguma dúvida específica sobre isso,
+    50:47 || mas a dúvida é específica sobre esse assunto, tá, galera,
+    50:51 || para a gente não fugir muito do foco, tá, até agora.
+    50:54 || Eu sei que na hora que eu mostrar a parada funcionando,
+    50:56 || vai ficar mais tangível para vocês,
+    50:58 || mas eu acho que vale a pena a gente fazer uma pausa rápida aí,
+    51:00 || enquanto isso eu bebo uma água, enquanto vocês perguntam.
+    51:07 || Então, vai aí, Rafael, tá com a mão levantada?
+    51:10 || Opa, boa noite, tudo bem? Fala.
+    51:14 || Assim, a minha dúvida era mais nessa parte que eu estava mostrando aí,
+    51:19 || que mostrou muito do Cloud Code, né? Então,
+    51:23 || eu estava pensando se isso é possível fazer com outros...
+    51:26 || Porque eu utilizo, por exemplo, no trabalho o Amazon Q e o Copilot,
+    51:31 || que é o que está dentro do VS Code.
+    51:33 || E eu estava pensando se isso é possível ser feito criando, por exemplo,
+    51:38 || arquivos de... Como se fossem templates ali com os prompts para poder fazer esses...
+    51:44 || Para ter especialistas, por exemplo, orquestradores dentro.
+    51:49 || Inventando o que o Cloud Code faz. Eu não sei se é possível isso. Cara,
+    51:52 || isso é 100% possível em qualquer modelo de IA.
+    51:58 || O grande problema, o grande problema não,
+    52:01 || a grande questão em relação a isso é o quão manual
+    52:04 || você vai ter que fazer a coisa ou não.
+    52:06 || Por exemplo, o Cloud Code, ele tem os subagentes.
+    52:09 || Certo? Se você pegar o Gemini, por exemplo, não tem subagentes.
+    52:13 || Então, o que vai acontecer? Você vai rodar, vai dar a primeira rodada e vai acabar.
+    52:18 || Aí você vai fazer uma outra chamada e fala,
+    52:22 || agora faça a análise de dependência. Agora,
+    52:26 || com essa análise arquitetural,
+    52:29 || faça a análise desse componente.
+    52:33 || Você entendeu? Então,
+    52:35 || você consegue fazer com qualquer modelo de AI.
+    52:38 || Com qualquer modelo de AI. O nível, a grande questão aí,
+    52:42 || é o nível de quanto você consegue automatizar o processo.
+    52:45 || Entendeu? Então, honestamente,
+    52:49 || hoje eu não sei como é que tá o GitHub e o Copilot em relação a subagentes,
+    52:51 || mas eu acredito, tá? De uma forma bem clara,
+    52:55 || que todas essas ferramentas que a gente tá usando,
+    52:59 || em pouquíssimo tempo, eles vão trabalhar com agentes e subagentes, tá?
+    53:03 || Eu tava batendo um papo com o Fabrício,
+    53:07 || do DevOps Pro, e ele foi palestrar no KCD,
+    53:11 || no KCD não,
+    53:14 || no evento da Google agora que teve da CNCF.
+    53:18 || Eu ia palestrar, mas aí acabei viajando.
+    53:21 || E ele estava palestrando sobre o Gemini, sei lá.
+    53:25 || E na hora que ele estava palestrando,
+    53:27 || olha só que interessante, adivinha quem estava na frente dele,
+    53:29 || que ele ficou sabendo um minuto antes dele começar a dar palestra dele.
+    53:33 || O cara que está desenvolvendo o, sei lá, do Gemini.
+    53:37 || Daí imagina você ensinar e falar de uma ferramenta com o
+    53:39 || cara que está criando ali na sua frente da Google.
+    53:42 || Então... E uma das coisas que o cara falou depois da apresentação dele
+    53:46 || é que um próximo passo deles é estar trabalhando com agentes também.
+    53:49 || Então eu acredito que em pouco tempo a maioria
+    53:52 || das ferramentas que a gente conhece vai trabalhar,
+    53:54 || cara. Porque eu não consigo imaginar a gente não ter isso.
+    53:59 || Entendeu? Então acho que fica... Acaba ficando...
+    54:02 || Vai ficar cada vez mais claro. Tá, Rafael?
+    54:06 || Beleza. Fechou? É, fechou.
+    54:10 || Almir? Oi. Tá ouvindo, né? Tô ouvindo. Ah, beleza. Então tá. Rapidamente.
+    54:17 || Pelo que eu entendi, de qualquer maneira,
+    54:20 || você tem que entender o código legado, fazer um...
+    54:27 || um brainstorm de código legal para você montar os seus agentes,
+    54:31 || montar o seu orquestrador. Você não pode pegar, por exemplo,
+    54:33 || vou pegar o meu sistema que foi feito todo em WebSphere,
+    54:37 || Java 8 e dá uma olhada nesse
+    54:42 || código dessa funcionalidade e consegue escrever para mim.
+    54:46 || É isso? Não dá para fazer isso, né? Não dá. Por isso que eu estou dizendo,
+    54:49 || essa estrutura aqui que eu estou mostrando para
+    54:51 || vocês é a possibilidade de ele conseguir...
+    54:56 || analisar esse seu projeto com o WebSphere,
+    54:59 || gerar tudo quanto é documentação possível para você entender
+    55:03 || essa documentação e para você entender o projeto em si,
+    55:07 || para daí você ir para as estratégias de modernização,
+    55:12 || priorizar e começar a desenvolver. Essas estratégias,
+    55:16 || você pode usar um brainstorming usando IA, você pode priorizar usando IA,
+    55:19 || O plano de ação,
+    55:20 || Provavelmente hoje em dia a gente vai executar e também fazer usando IA.
+    55:24 || Entendeu? Mas o primeiro passo de tudo é ter esse estado, né?
+    55:30 || E é aquilo que acaba ficando muito na mente da gente.
+    55:36 || Agora com IA é fácil fazer isso. Cara,
+    55:38 || Deu pra vocês perceberem que não é fácil, né?
+    55:41 || Somente pelo que eu tô mostrando aqui pra vocês.
+    55:44 || Então não é porque tem IA, agora é fácil gerar documentação. Não é porque tem IA,
+    55:48 || que agora é fácil ver como é que tá um projeto. Cara,
+    55:50 || Não é. Não é qualquer um que consegue fazer isso.
+    55:53 || E se a pessoa não entende de prompt, ela não vai conseguir fazer. Entendeu?
+    55:58 || Mas o gestor pensa que é assim.
+    56:01 || É, o gestor pode pensar que é assim. Mas, cara,
+    56:03 || Na hora que você vai ver o buraco, ele é muito... É porque, tipo, em senso comum,
+    56:08 || é, né? Porque agora ele analisa e ela fala pra você. Mas, cara,
+    56:11 || É complexo. Ainda mais se o projeto for muito grande, tá?
+    56:17 || Fechou? Aí temos aí o Jackson. Fala aí, Jackson.
+    56:22 || Boa noite, Wesley. Tem como voltar lá na imagem do workflow estruturado?
+    56:29 || Aqui? Aham, aí.
+    56:32 || Pelo que eu entendi é assim, você montou um workflow hierárquico,
+    56:36 || onde cada parte da hierarquia vai olhar o sistema de um jeito, com uma ótica.
+    56:42 || Mas assim, todos eles, de alguma maneira,
+    56:45 || vão ter que olhar toda a codebase para sintetizar uma informação.
+    56:49 || Não. Não? Não necessariamente. Não necessariamente. Por quê?
+    56:55 || Porque se eu estou pedindo para ele gerar
+    56:57 || um relatório especificamente de um componente,
+    57:00 || eu não preciso fazer ele olhar 100% da
+    57:04 || codebase para falar especificamente daquele componente que está sendo desenvolvido.
+    57:08 || Ele pode olhar, por exemplo, um documento de arquitetura,
+    57:14 || que dá a ideia geral de como que o projeto funciona, como ele é arquitetado,
+    57:17 || os outros componentes que existem, mas eu não preciso que ele faça,
+    57:20 || ele ler 100% do codebase para falar como é que funciona, sei lá,
+    57:25 || a parte de billing da empresa, por exemplo, entendeu? Tudo bem, assim,
+    57:29 || vamos considerar que a gente está falando de um
+    57:31 || sistema legado que não tem esse artefato.
+    57:33 || Então, eu quero ver...
+    57:35 || Esse artefato vai ser gerado pela IA aqui, o Architecture Report.
+    57:40 || Tudo bem, mas assim, para começar, eu quero... Eu montei o assert flow,
+    57:45 || não tenho nada, e eu vou executar ele para chegar a um resultado,
+    57:48 || uma série de artefatos que vão me dar
+    57:50 || insights sobre uma estratégia de modernização possível.
+    57:53 || Então, assim, para mim chegar nesse resultado,
+    57:56 || eu vou pedir para fazer uma análise arquitetural do que existe,
+    57:59 || que é o componente ali de baixo.
+    58:03 || Nesse caso, ele vai ter que olhar para toda a competência.
+    58:07 || Esse cara vai olhar uma coisa de vez inteira. Beleza.
+    58:12 || A minha pergunta nesse caso é o seguinte.
+    58:13 || Nesse caso, não é muita coisa também para...
+    58:16 || Porque todo mundo vai ter que fazer isso, né? Então, esse que é o grande ponto,
+    58:20 || Jackson. Quando eu falo olhar todo o codebase,
+    58:23 || Não significa que ele tem que olhar arquivo por arquivo
+    58:26 || para você entender a arquitetura de um sistema.
+    58:28 || Entendeu? Você não precisa olhar arquivo por arquivo para
+    58:32 || entender como é que um sistema funciona.
+    58:35 || Se você tivesse que fazer isso...
+    58:37 || Cara, seria algo insano. A IA, e isso aí eu digo, cara,
+    58:43 || eu consegui rodar isso aqui em muitos sistemas, com muito código,
+    58:46 || eu baixei inclusive sistemas e repositórios do GitHub públicos,
+    58:51 || de sistemas muito grandes, com codebases muito,
+    58:53 || muito grandes, e o ponto é o seguinte, claramente, você não precisa, tá, olhar...
+    59:01 || 100% de 100 mil arquivos para conseguir definir como
+    59:04 || é que está a arquitetura de um projeto,
+    59:05 || quais são os componentes, quais são as principais dependências e coisas desse tipo,
+    59:09 || tá? Você não precisa.
+    59:11 || O ponto é que quando você dá essa base, essa visão geral,
+    59:16 || o que que acontece? Eu tenho essa visão geral,
+    59:21 || aí quando eu quero me especializar e ver um detalhe mais claro,
+    59:25 || o que que eu faço? Eu somo a minha visão geral,
+    59:28 || mais aquele detalhe. Aí, aquela visão geral, ela é um contexto que me ajuda,
+    59:33 || eu não partir do zero para ver aquele detalhe.
+    59:35 || E, obviamente, se a IA precisar, eu quero analisar um componente,
+    59:39 || esse componente tem uma dependência de outro,
+    59:41 || obviamente, ela vai analisar esse outro componente,
+    59:44 || mas ela também não vai precisar analisar 100%
+    59:46 || dos arquivos daquele outro componente,
+    59:48 || se não são todos que estão tendo essa dependência ali com ela. Fez sentido?
+    59:53 || Estou querendo dizer para você. Sim, eu como arquiteto consigo fazer essa distinção.
+    59:56 || Eu olho o padrão do projeto e chego à conclusão que é o MVC,
+    01:00:00 || que é uma arquitetura de um domínio específico,
+    01:00:02 || mas assim, eu olhando os padrões. Então,
+    01:00:06 || está me parecendo que a IA consegue sintetizar também dessa maneira.
+    01:00:10 || Eu vou mostrar para você e eu acho que vai ficar mais claro.
+    01:00:13 || De forma geral, seria uma coisa a se evitar.
+    01:00:17 || O que um agente tem é que fazer um... varrer tudo de um projeto muito grande,
+    01:00:22 || ele vai acabar tendo problemas de token, contexto, por mais que eu subdivida ele,
+    01:00:28 || né? Todos estariam fazendo a mesma coisa e seria um problema igual.
+    01:00:30 || Acho que é por aí que tu tá navegando, né?
+    01:00:33 || Por isso que a ideia é você ter uma análise
+    01:00:35 || de alto nível que ele entende a ideia geral.
+    01:00:38 || Aí, quando você baixa o nível,
+    01:00:40 || ele usa a ideia geral pra não precisar olhar tudo de novo e faz aquela ótica.
+    01:00:45 || Aí, se eu quero mais detalhe... Ele usa aquilo que foi gerado naquela ótica,
+    01:00:49 || mais o alto nível, para ele precisar trabalhar. Cara,
+    01:00:53 || muito do que é utilizado, inclusive, é tipo,
+    01:00:56 || se você pegar as ferramentas hoje mesmo,
+    01:00:58 || o Cloud, o Cursor, todos esses caras,
+    01:00:59 || eles não ficam analisando o codebase o 100% do tempo
+    01:01:03 || e eles não olham o codebase inteiro para desenvolver a sua aplicação,
+    01:01:07 || porque não é necessário.
+    01:01:09 || Mas como arquiteto, você tem que conseguir ter essa visão.
+    01:01:12 || Eu vou mostrar ali pra vocês, vai ficar mais claro agora aí, tá?
+    01:01:16 || Aí, eu vou mostrar agora e depois eu tiro
+    01:01:19 || Mais algumas dúvidas aí pra gente finalizar. Fechou?
+    01:01:22 || Vamos lá então, galera. Seguinte, eu vou abrir aqui o meu cursor e
+    01:01:29 || Eu fiz, tá? Aqui num projeto,
+    01:01:32 || Exemplo daquele meu projeto que faz verificação de agente pra eu
+    01:01:37 || Não ter que mostrar um projeto pessoal bem grande,
+    01:01:39 || Mas eu, eu peguei um report de um projeto nosso aqui da empresa
+    01:01:44 || Para vocês terem uma ideia do nível de detalhe que a gente consegue ter.
+    01:01:49 || Então, a primeira coisa que eu vou
+    01:01:51 || Tentar mostrar aqui é resultado final e depois...
+    01:01:57 || Resultado final e depois a gente vai para...
+    01:02:01 || Cara, o meu visualizador aqui de Markdown está ruim, cara.
+    01:02:04 || Às vezes o meu link não está funcionando.
+    01:02:07 || Seguinte, eu vou... Aqui, se vocês olharem,
+    01:02:10 || Eu pedi para ele ir gerando os relatórios
+    01:02:12 || Para mim dentro do nome de cada agente.
+    01:02:18 || Então, cada agente gera os seus próprios relatórios. Então,
+    01:02:21 || Eu tenho esse agente que gerou esse relatório aqui para mim.
+    01:02:24 || Eu gerei esse relatório um pouquinho antes hoje de começar a aula.
+    01:02:31 || Então, eu nem olhei com os detalhes nesse cara aqui hoje.
+    01:02:36 || Nesse momento, eu estou vendo junto com vocês.
+    01:02:38 || Pedir para eles gerarem tudo em inglês. Então, basicamente,
+    01:02:42 || Aqui, sumário executivo, ou seja, ele dá uma visão geral do que se trata o sistema,
+    01:02:46 || Os pontos principais de forma geral em relação ao sistema,
+    01:02:51 || Overview geral do sistema,
+    01:02:54 || E acredite, ele consegue fazer esse overview muito bem,
+    01:02:57 || Mesmo com um codebase muito grande.
+    01:03:01 || Eu consegui gerar muita coisa com...
+    01:03:05 || Um codebase muito grande, ficou muito bacana também.
+    01:03:09 || Padrões arquiteturais identificados, padrões de command pattern, change of responsibility,
+    01:03:15 || State machine, orchestration pattern, agent-based architecture.
+    01:03:19 || E aqui, são coisas, caras, que eu considero muito importante,
+    01:03:24 || E aí é muito mais questão de você entender de arquitetura de software mesmo,
+    01:03:30 || Do que necessariamente
+    01:03:34 || Você entender de arquitetura de software do que necessariamente você ter essa...
+    01:03:39 || Do que necessariamente é em relação à IA.
+    01:03:43 || E que é algo que eu sempre amei fazer e amo fazer e agora ficou muito mais fácil,
+    01:03:49 || Tá? Que é listagem dos componentes críticos do sistema,
+    01:03:54 || Tá? E um componente,
+    01:03:56 || Eu defino no prompt e depois eu falo pra vocês,
+    01:03:58 || Que pode ser algo que tá definido num subdomínio,
+    01:04:02 || Ou num pacote, num bundle e etc. Então,
+    01:04:07 || Eu criei um prompt de uma forma que se ele pega um projeto em Java e esse Java, esse cara,
+    01:04:13 || Ele separou em alguns namespaces onde tem
+    01:04:16 || Aqueles componentes importantes do sistema,
+    01:04:18 || Ele consegue identificar. Se ele pegou um projeto em Go, ele consegue entender.
+    01:04:21 || Se eu peguei um projeto feito em DDD e é separado com subdomínios,
+    01:04:25 || Ele consegue identificar. Então,
+    01:04:26 || A grande parte de tudo que eu testei...
+    01:04:30 || Funcionou muito bem para ele analisar esses componentes, tá? Mas, obviamente,
+    01:04:33 || galera, não tem nada perfeito e vocês vão ter
+    01:04:35 || acesso a todos esses prompts e vocês podem
+    01:04:37 || melhorar no projeto de vocês se não estiver sendo
+    01:04:41 || exato ou trazendo o resultado que vocês querem.
+    01:04:44 || Essa análise aqui, para mim, eu acho que ela é muito importante, tá?
+    01:04:48 || Que é a análise dos componentes do sistema. Essa análise de componentes,
+    01:04:53 || eu estou trazendo como que é o nome do componente. Então, aqui,
+    01:04:56 || como é um projeto de agentes, ele identificou um componente por agente, tá?
+    01:05:01 || ele criou, colocou pra mim o tipo daquele componente,
+    01:05:05 || colocou a localização do arquivo principal e aqui ele faz pra mim as contas de
+    01:05:10 || acoplamento aferente e eferente. Todo mundo já ouviu falar
+    01:05:15 || em acoplamento aferente e eferente alguma vez?
+    01:05:22 || Basicamente aqui eu pedi pra ele, inclusive, escrever
+    01:05:28 || o que é isso, caso alguém for olhar esse relatório e não entender do que se trata,
+    01:05:32 || tá? O acoplamento aferente, tá? Basicamente,
+    01:05:35 || são dependências de entrada no seu componente, tá?
+    01:05:40 || E o outro são dependências de saída.
+    01:05:41 || Ou seja, por exemplo, esse meu bug finder agent, né?
+    01:05:46 || Tem sete caras apontando pra ele, mas ele não tá apontando pra nenhum outro,
+    01:05:51 || ok? Esse cara aqui, ele aponta pra um,
+    01:05:54 || mas tem dois apontando pra ele. Isso aqui, pra gente,
+    01:05:57 || é muito importante quando você vai fazer qualquer
+    01:06:01 || critério de modernização de qualquer sistema. Por quê?
+    01:06:07 || Porque a grande questão no meio de toda essa história é quando
+    01:06:13 || você vê que um componente tem muita gente apontando pra ele,
+    01:06:17 || você vê o quão crítico que ele é.
+    01:06:19 || Porque se você quebrar ele, você vai quebrar o resto do sistema.
+    01:06:22 || Agora, se você tem um componente que usa um monte de cara,
+    01:06:28 || esse componente,
+    01:06:30 || ele tende a ser complexo,
+    01:06:31 || porque ele usa muita gente ao mesmo tempo. Entendeu? Então,
+    01:06:35 || ter essa clareza nos ajuda
+    01:06:39 || a entender o nível de criticidade
+    01:06:43 || de cada componente e como que estão os apontamentos para esses componentes, tá?
+    01:06:47 || Então, isso aí é uma coisa super importante.
+    01:06:50 || O que faz é que eu coloquei o ponto principal que esse componente tem aqui, tá?
+    01:06:57 || Mapeamentos de dependência.
+    01:06:58 || E aqui ele gera o mapeamento de dependências de alto nível, obviamente,
+    01:07:03 || tá? Então... Um agente chama o outro, chama o outro, chama o outro,
+    01:07:07 || chama o outro. As dependências externas. Está chamando um GitHub com MCP.
+    01:07:11 || Está chamando uma notificação. Os agentes estão usando esse cara, que está usando esse cara.
+    01:07:17 || O estado de como está sendo transmitido a análise dos caras.
+    01:07:22 || Nesse caso, é um projeto pequeno,
+    01:07:24 || mas eu vou provocar vocês, inclusive, para vocês rodarem projetos de vocês,
+    01:07:30 || obviamente, com a sua empresa permitindo...
+    01:07:34 || usando a IA por questões de confidencialidade, privacidade e tudo mais, tá?
+    01:07:39 || Mas se vocês puderem rodar isso, vocês vão perceber que,
+    01:07:42 || cara, gera muitos dados importantes e interessantes, e se tem
+    01:07:47 || dados que você acha importante e que não tem,
+    01:07:48 || você pode melhorar esse prompt para ele conseguir trazer ou fazer mais
+    01:07:51 || iterações ali com a IA em relação a tudo isso, tá?
+    01:07:55 || Aqui outra coisa que eu acho importante é integration points, ou seja,
+    01:07:59 || com quem que eu estou fazendo integração esse meu sistema,
+    01:08:02 || tá? Ou seja, eu estou fazendo chamadas de API,
+    01:08:06 || eu estou fazendo chamadas para um LLM,
+    01:08:08 || eu estou utilizando um framework importante, eu estou chamando algumas bibliotecas,
+    01:08:13 || eu estou trabalhando com Docker. Então, ele consegue trazer aqui para mim.
+    01:08:18 || Outra coisa aqui que eu peço para ele trazer, e novamente, galera,
+    01:08:23 || isso é um template e vocês podem modificar e trazer
+    01:08:27 || o que vocês acham que realmente é importante.
+    01:08:29 || Mas, basicamente, riscos de pontos únicos de falha. Ou seja,
+    01:08:34 || qual componente ou qual parte que se parar é um ponto
+    01:08:41 || único que pode quebrar a aplicação inteira ou grande parte da aplicação.
+    01:08:45 || Então, aqui ele traz para a gente esses pontos
+    01:08:49 || que são riscos fortes realmente de pontos de falha.
+    01:08:54 || Aqui, Stack Assessment,
+    01:08:57 || basicamente ele vai trazer a stack do que está sendo utilizado de forma geral.
+    01:09:03 || O nível grande de dependências e detalhes de
+    01:09:07 || dependências não está necessariamente nesse relatório,
+    01:09:10 || mas ele traz um resumo aqui para a gente.
+    01:09:13 || Riscos, de forma geral, de segurança, apenas um assessment básico,
+    01:09:18 || porque você vai precisar, com certeza,
+    01:09:21 || de um agente de segurança para gerar relatórios extremamente fortes,
+    01:09:25 || especificamente de segurança, obviamente.
+    01:09:28 || Então, ele traz... essas vulnerabilidades,
+    01:09:32 || o impacto e como que eu consigo mitigar esses processos,
+    01:09:35 || né? E aqui ele traz outros pontos aqui em relação à parte de segurança.
+    01:09:42 || Infraestrutura, né? Como é que isso está sendo utilizado e etc.
+    01:09:46 || Aí eu pedi para ele verificar se está trabalhando com Terraform,
+    01:09:50 || se você está utilizando com GitHub Actions,
+    01:09:52 || como é que está funcionando e coisas desse tipo.
+    01:09:56 || Depois a gente analisa de uma forma um pouco mais profunda aí no prompt. E aqui...
+    01:10:01 || É uma análise arquitetural básica desse sistema e
+    01:10:04 || você pode aumentar a quantidade desses dados,
+    01:10:07 || desses relatórios, da forma como vocês acharem melhor.
+    01:10:10 || Quanto maior o sistema, normalmente, somente com essas sessões,
+    01:10:13 || você vai perceber que o tamanho desse relatório aumenta bastante aí também.
+    01:10:18 || E outra coisa que você pode fazer sempre é,
+    01:10:22 || se o seu projeto for muito e muito e muito grande, você pode fazer...
+    01:10:28 || esses relatórios arquiteturais indo de um alto super
+    01:10:33 || nível e criando sub -relatórios indo mais baixo
+    01:10:37 || nível para evitar que você perca e exceda
+    01:10:41 || um limite de contexto ali na sua janela.
+    01:10:45 || Então, se você for criando layers de relatórios daquele mesmo assunto,
+    01:10:50 || você consegue evitar e trazer, inclusive, esse...
+    01:10:54 || ponto que a gente tava falando agora mesmo em relação a
+    01:10:56 || de ler o codebase inteiro e coisas desse tipo,
+    01:10:58 || tá? Então, esse aí é um ponto importante.
+    01:11:03 || Outro relatório aqui que é gerado e que, cara, esse cara, inclusive,
+    01:11:10 || Eu falo especificamente dele no curso, usando ele como prompt,
+    01:11:16 || Tá? Mas, basicamente, deixa eu fechar,
+    01:11:20 || Deixa eu fechar ele, cadê? É o cara de dependências, tá?
+    01:11:26 || Esse é o relatório de dependência. Então, ele fala que é um auditor de dependência,
+    01:11:32 || Ele encontrou que oito das nove dependências precisam de updates,
+    01:11:37 || Tem uma vulnerabilidade crítica, uma dependência alegada,
+    01:11:43 || E aí ele mete o pau aqui no projeto, a real é essa, tá?
+    01:11:48 || E aqui, ele traz aqui, ó. Problemas extremamente críticos.
+    01:11:51 || E ele trouxe aqui, o Pandas está nesse cara. Outra coisa,
+    01:11:55 || Dependência legada. O Google ADK está na versão 1.0.
+    01:11:59 || E hoje em dia ele já está na versão 1.13.
+    01:12:02 || Ou seja, tem um gap grande da parada.
+    01:12:06 || E aqui ele traz as dependências do projeto, a versão atual, a última versão.
+    01:12:12 || Quando ele não consegue identificar,
+    01:12:13 || Ele fala que não foi especificado
+    01:12:15 || E traz o status dessa dependência aqui.
+    01:12:21 || E aqui ele faz análise de risco
+    01:12:24 || E ele sai buscando para cada dependência naquele
+    01:12:28 || Banco de dados que tem as vulnerabilidades
+    01:12:30 || Das bibliotecas e principalmente das bibliotecas mais utilizadas.
+    01:12:38 || E ele traz ali quais são os relatórios e quais
+    01:12:41 || São as vulnerabilidades de segurança e o que você precisa,
+    01:12:45 || Qual versão que você precisa para ir para a próxima,
+    01:12:48 || Para sair dessa vulnerabilidade de segurança.
+    01:12:50 || Então, ele traz esse cara aqui e traz essa análise, basicamente,
+    01:12:55 || De risco das dependências. E aqui, eu também pedi para ele trazer,
+    01:12:59 || E aqui foi um número arbitrário,
+    01:13:01 || Eu pedi para ele trazer 10 arquivos.
+    01:13:07 || Que são críticos para a aplicação por conta daquelas dependências.
+    01:13:14 || Então, tipo, esse Bug Finder Agent, ele é crítico porque ele é um orquestrador core,
+    01:13:19 || Ele é um single point of failure e ele tem a
+    01:13:22 || Dependência do Google ADK e essa dependência aqui é um problema.
+    01:13:27 || Então, aqui basicamente eu trago análise de criticidade dos
+    01:13:31 || Arquivos principais baseado nas dependências que a gente está trabalhando.
+    01:13:35 || E eu tenho aqui também as notas de integração, que é o Google ADK,
+    01:13:39 || É o core framework, a integração dele é assim, o risco é assim,
+    01:13:43 || A recomendação é essa. Python .env, o Pydantic,
+    01:13:46 || O Pandas, o Test Independence, o LightLLM, o...
+    01:13:54 || View Unicorn aqui, dependências não verificadas,
+    01:13:58 || Ou seja, ele provavelmente olhou meu requirements.txt, ele não conseguiu verificar,
+    01:14:02 || Eu pedi para colocar toda vez que tiver algum erro,
+    01:14:04 || Algum problema, traga que você não conseguiu verificar,
+    01:14:07 || Eu prefiro que você diga que não conseguiu,
+    01:14:09 || Do que necessariamente você traga algo
+    01:14:15 || Que é errado. E por isso,
+    01:14:17 || Galera, que um agente de revisão é importante.
+    01:14:19 || Porque você pode pedir agora para ele pegar esse
+    01:14:22 || Cara e reanalisar e realmente reverificar as versões,
+    01:14:26 || Verificar se realmente, naquele momento que ele tentou verificar,
+    01:14:30 || Ele não conseguiu aquela informação.
+    01:14:32 || Mas naquele momento da revisão, agora ele consegue aquela informação.
+    01:14:36 || Com isso,
+    01:14:39 || Eu tenho alguns relatórios aqui que são baseados no componente em si.
+    01:14:46 || Então, por exemplo, eu tenho um cara de...
+    01:14:50 || O cara que cria...
+    01:14:53 || O agente que cria a issue no GitHub. Então, aqui,
+    01:14:58 || Issue creator, aqui. Então, esse relatório aqui,
+    01:15:01 || Ele é especificamente do componente. Então,
+    01:15:05 || Uma vez que eu tenho os componentes listados no meu documento arquitetural...
+    01:15:09 || Eu consigo ter o quê no final das contas?
+    01:15:12 || Saber quais são os componentes e eu consigo entender, então,
+    01:15:16 || Ter uma análise mais profunda especificamente daquele componente.
+    01:15:20 || Então, aqui ele pegou esse componente issue, creator, agent,
+    01:15:22 || Colocou os pontos principais que ele conseguiu encontrar,
+    01:15:26 || Aí ele pegou o fluxo de dados, ou seja,
+    01:15:29 || Como é que é a análise de como funciona o flow dessa dependência.
+    01:15:33 || Então, tem uma input,
+    01:15:35 || Passa para a inicialização do agente, o LLM processa,
+    01:15:38 || Tem o title extraction, tem a parte do critical level,
+    01:15:41 || Chama o GitHub MCP, usa o Docker, o MCP, usa o GitHub API,
+    01:15:48 || A chamada de API para o GitHub, e etc. Então,
+    01:15:52 || Aqui ele mostra o fluxo básico de como é que funciona.
+    01:15:56 || E aqui, tá? É a parte mais controlada.
+    01:16:02 || Conversa, tá? No final das contas. E aí realmente precisa de,
+    01:16:05 || Dependendo do tamanho do sistema,
+    01:16:06 || Você pode criar um documento para cada regra de negócio,
+    01:16:11 || Dependendo do tamanho do projeto.
+    01:16:13 || Porque tem projetos que têm regras de negócio extremamente complexas e grandes, tá?
+    01:16:17 || Então, aqui o que eu fiz é o seguinte, eu pedi para ele olhar naquele
+    01:16:20 || Componente, analisar quais são as principais regras de negócio, tá?
+    01:16:26 || Então, ele fala qual que é o tipo de regra de negócio,
+    01:16:28 || Qual que é a regra de negócio, o que ela faz.
+    01:16:31 || E onde essa regra de negócio está.
+    01:16:34 || Basicamente é isso. E aí, para cada regra de negócio dessa,
+    01:16:38 || O que eu peço para ele fazer? Para ele fazer um breakdown. Ou seja,
+    01:16:42 || Ele pega aquela regra que ele mostrou lá em cima que tem e
+    01:16:45 || Explica como é que é a regra de negócio daquela aplicação.
+    01:16:48 || Então, ele fala, olha, a parte do... A regra de repositório Constraint. Ele mostra,
+    01:16:54 || Explica a descrição, fala que isso aqui está hardcoded, mostra como está...
+    01:16:59 || O workflow desse cara. Então, aqui tem uma descrição dessa regra de negócio. E aí,
+    01:17:04 || Isso vai depender o quão baixo nível você quer entrar
+    01:17:09 || Para fazer a sua análise do estado do seu projeto.
+    01:17:13 || Você pode pegar e ter um resumo apenas das regras de negócio,
+    01:17:18 || Que nem eu coloquei aqui. Ou você, se quiser ir mais longe,
+    01:17:22 || Você pode pedir para ter um agente que apenas faz relatórios de regras de negócio.
+    01:17:28 || E aí você pode ter ali diversos relatórios para cada regra
+    01:17:32 || De negócio gerada de uma forma muito mais explícita. Então,
+    01:17:35 || Aqui basicamente ele pegou cada regra de negócio e explicou
+    01:17:40 || O que essa regra de negócio faz e
+    01:17:41 || Dá uma ideia do workflow de como funciona.
+    01:17:43 || essa regra de negócio aqui para a gente.
+    01:17:45 || Então, é basicamente isso que ele acaba gerando.
+    01:17:49 || Aí ele traz a estrutura do componente,
+    01:17:51 || de como que ele funciona. Os arquivos principais.
+    01:17:54 || Aí ele traz análise de dependências, como é que funciona.
+    01:17:59 || As dependências externas desse cara aqui.
+    01:18:01 || E aí ele traz também o acoplamento aferente
+    01:18:06 || e eferente dos componentes dentro do próprio componente.
+    01:18:11 || Eu não estou vendo a análise geral. Agora eu estou olhando a análise,
+    01:18:14 || o acoplamento aferente e eferente do componente.
+    01:18:19 || Os pontos de integração desse cara aqui.
+    01:18:23 || Os design patterns que são utilizados, eu pedi para ele trazer,
+    01:18:27 || inclusive, qual é o nome do arquivo,
+    01:18:30 || qual é a linha do arquivo e qual foi o objetivo desses patterns serem utilizados.
+    01:18:34 || E pedi também para ele trazer uma lista de riscos técnicos, né?
+    01:18:39 || De débito, dívida técnica e riscos em relação a esse componente específico.
+    01:18:45 || Também pedi para ele fazer um relatório de como que estão os...
+    01:18:49 || testes automatizados daquele componente e esse cara aqui não tem teste
+    01:18:53 || automatizado e aí ele fala que é um problema grave, tá?
+    01:18:57 || Recomendo também, tá, que dependendo da situação,
+    01:19:01 || possa ter um agente específico em análise de testes automatizados,
+    01:19:05 || tá? Ter uma ideia de cobertura de testes e coisas assim é uma coisa.
+    01:19:10 || Conseguir verificar se aqueles testes realmente importam e fazem sentido,
+    01:19:14 || porque não adianta eu ter mil testes e esses testes
+    01:19:17 || ficam testando se um é igual a um.
+    01:19:19 || entendeu? Então,
+    01:19:20 || se os meus testes eles pegam edge cases e coisas desse tipo,
+    01:19:23 || então você pode ter agentes especializados em fazer validação de testes,
+    01:19:30 || tá? Então, isso aí é um ponto importante pra gente colocar, tá?
+    01:19:35 || E por isso que é a beleza de a gente poder trabalhar com
+    01:19:38 || prompt e cada um poder adaptar essa parada com o tamanho da sua empresa,
+    01:19:43 || com o tamanho do projeto que você tá lidando.
+    01:19:46 || Provavelmente, se você está em uma pequena empresa,
+    01:19:49 || eventualmente esse formato de relatório já vai te ajudar muito.
+    01:19:52 || Dependendo se está em uma empresa grande,
+    01:19:54 || você precisa descer ainda mais os detalhes.
+    01:19:58 || A grande questão que eu quero trazer aqui para vocês é que vocês podem fazer isso.
+    01:20:05 || Então, eu acho que a grande sacada do nosso curso
+    01:20:09 || aqui é vocês terem repertório para conseguir fazer isso usanear. Então,
+    01:20:15 || acho que o meu ponto principal que eu quero trazer é que eu
+    01:20:19 || não quero que você necessariamente julgue especificamente
+    01:20:22 || esse relatório que eu estou colocando,
+    01:20:24 || mas que você saiba que você consegue gerar um melhor que o meu,
+    01:20:28 || ou pode aproveitar o meu,
+    01:20:30 || ou pode partir do meu como um template e criar
+    01:20:34 || o seu da forma como você está querendo.
+    01:20:37 || Aqui, galera, tem o Project Overview, que é uma visão geral do projeto. Ou seja,
+    01:20:45 || ele pegou todos os relatórios e meio que compilou de uma forma
+    01:20:48 || simples como é que é uma visão geral do projeto.
+    01:20:51 || Aqui eu gerei um relatório de exemplo de um componente de CRM de um sistema nosso.
+    01:20:57 || Esse sistema já é maior.
+    01:21:00 || Esse sistema já é maior e esse componente já é um pouquinho
+    01:21:03 || maior do que um exemplo simples de um agente de A simples aqui.
+    01:21:09 || Deixa eu pegar ele aqui.
+    01:21:10 || Que é um bundle.
+    01:21:12 || De uma aplicação nova assim, PHP, que faz integração com HubSpot e outro CRM,
+    01:21:18 || tá? Que é esse cara aqui. Então, ó, CRM Bundle,
+    01:21:22 || ele trabalha com a parte coisa, como é que funciona o fluxo da informação,
+    01:21:27 || como é que funciona as minhas, deixa eu tirar daqui,
+    01:21:31 || as regras de negócio.
+    01:21:34 || Lead scoring, deal statement, sincronização de contatos,
+    01:21:40 || lógicas de retry, tipos de pagamento,
+    01:21:42 || excluir a parte de B2B, são coisas internas aqui da empresa, entendeu?
+    01:21:49 || Desduplicação de contatos que a gente tem na parte de CRM,
+    01:21:52 || então a gente tem diversas regras de negócio que a gente acaba tendo. E aqui...
+    01:21:58 || tem a explicação de como é que funciona cada uma regra de negócio.
+    01:22:01 || Então, se o status estiver assim,
+    01:22:03 || vai acontecer isso, se não vai acontecer isso, e etc, e etc, tá?
+    01:22:07 || Então, ó, qual a plataforma que vai selecionar de CRM?
+    01:22:11 || Porque a gente pode ter mais CRMs que a gente trabalha junto.
+    01:22:14 || Então, a gente pode escolher qual CRM que a gente vai verificar.
+    01:22:18 || Como que eu faço o algoritmo de lead scoring? Então,
+    01:22:20 || tem o lead score que vai de um até tal,
+    01:22:22 || tem as funções, etc, e tudo mais. Então, ó, faz o contato do cara,
+    01:22:28 || vê a factory para ver qual é o lead score que ele vai utilizar,
+    01:22:32 || vai calcular o score,
+    01:22:34 || vai verificar e etc.,
+    01:22:35 || vai ver o final score e vai usar para priorização de leads. Aqui,
+    01:22:39 || deal state management, contact synchronization triggers, retry logics. Aqui,
+    01:22:45 || a arquitetura desse componente específico de como ele
+    01:22:50 || está organizado é um software em PHP,
+    01:22:52 || galera. PHP paga as contas nossas há muito tempo aqui.
+    01:22:59 || análise de dependências, como é que isso aqui funciona,
+    01:23:02 || as dependências externas que estão utilizando,
+    01:23:04 || os serviços externos que estão chamando.
+    01:23:08 || acoplamento aferente e eferente, os endpoints, eu pedi pra ele sempre também,
+    01:23:12 || ele trazer endpoints, caso esse componente tenha endpoints,
+    01:23:15 || e também pedir, se o endpoint não for REST, faça, mostre os endpoints de RPC,
+    01:23:20 || GraphQL ou qualquer outro protocolo que seja ponto de comunicação. Então, nesse caso aqui,
+    01:23:25 || ele trouxe pra mim como é que funciona os endpoints desse componente aqui pra mim.
+    01:23:30 || Basicamente, esses são esses endpoints. Os pontos de integração, então,
+    01:23:34 || a conexão com o HubSpot, o sistema de billing,
+    01:23:37 || que é a parte de nosso de pagamento, a parte de gerenciamento de usuário,
+    01:23:42 || gerenciamento de cursos, a parte de integração com envio de e -mail,
+    01:23:46 || com o MailGAN que a gente usa, banco de dados e etc.
+    01:23:50 || Patterns que foram utilizados nesse cara, riscos técnicos que a gente tem,
+    01:23:56 || análise de cobertura de código,
+    01:24:00 || desses principais componentes e eu também pedi,
+    01:24:04 || que eu tenho que pedir pra ele melhorar isso,
+    01:24:06 || é que às vezes o teste não está necessariamente na mesma
+    01:24:10 || Pasta do componente ou ele está em algumas outras pastas de sistema.
+    01:24:14 || Então eu tenho que pedir pra ele buscar um pouco melhor isso aqui pra mim, tá?
+    01:24:18 || Porque aqui nesse nosso sistema,
+    01:24:20 || ele é um sistema antigo e a gente mudou o padrão de teste dele faz um tempo.
+    01:24:25 || Então aqui ele não pegou todos os testes,
+    01:24:27 || tá? Então por isso que é...
+    01:24:29 || Sistema mais antigo é um ponto que a gente tem
+    01:24:31 || que pensar em modernização e coisas desse tipo, tá?
+    01:24:35 || Então, galera,
+    01:24:36 || isso aqui é uma análise somente pra vocês
+    01:24:41 || entenderem de um componente específico de um projeto.
+    01:24:44 || Aí, o quão você quer fazer o Zoom, aí vai depender aí de você, tá?
+    01:24:49 || Fez sentido isso pra vocês, galera?
+    01:24:52 || Então, isso aqui, de forma geral, é o resultado final.
+    01:24:56 || Ele gerou um índice com um índice com todos os relatórios,
+    01:24:58 || aí você pode botar o logo da sua empresa.
+    01:25:01 || Eu estou preparando um agente muito bacana para fazer os diagramas C4,
+    01:25:05 || onde ele vai entender e vai gerar já as imagens da ligação dos componentes,
+    01:25:10 || dos quatro pontos do diagrama, usando o PlantUML,
+    01:25:16 || e depois ele renderiza e gera a imagem para a gente.
+    01:25:18 || Então, vai ficar bacana. Agora, o lance é o seguinte.
+    01:25:22 || Galera, independente se alguém gostou ou não,
+    01:25:25 || ou melhoraria muito ou melhoraria pouco o que eu acabei de fazer,
+    01:25:28 || vocês concordam comigo que, de uma forma geral,
+    01:25:32 || é complexo você conseguir gerar essas informações.
+    01:25:35 || Por isso que eu digo pra vocês que trabalhar com
+    01:25:39 || IA para fazer essas coisas não é simples.
+    01:25:41 || E por isso que a parte de prompt é fundamental para a gente conseguir trabalhar.
+    01:25:46 || Então, é complexo. Então...
+    01:25:50 || Gerar isso é complexo, né?
+    01:25:54 || Definir esse resultado final é complexo. Na real é isso, né?
+    01:25:56 || O que a gente quer realmente como resultado final?
+    01:25:59 || Essa é uma parte mais difícil de um prompt.
+    01:26:01 || O que eu quero no final das contas, né?
+    01:26:04 || E aí como que eu consigo chegar até nesse ponto?
+    01:26:07 || Aqui eu quero mostrar pra vocês a estrutura que eu fiz na nuvem, tá?
+    01:26:11 || Então eu tenho um comando aqui, que esse é o comando principal,
+    01:26:14 || que é referente a esse cara aqui,
+    01:26:18 || ó. Prompt project state. É esse prompt aqui, tá? Esse cara que inicializa tudo.
+    01:26:24 || E esse cara, ele utiliza aqui de forma geral o quê?
+    01:26:33 || Essa estrutura de prompt, tá? Aqui.
+    01:26:39 || Workflow specification prompt, tá? Então, basicamente, eu falo do que é o processo.
+    01:26:46 || para ele criar um full report.
+    01:26:49 || Dou um exemplo de como que esse relatório tem que ser feito, como o link, ele estava gerando o link errado.
+    01:26:56 || Pedi para ele sempre validar se o link está correto na hora de gerar.
+    01:26:59 || Falei que eu quero que ele siga o seguinte template,
+    01:27:03 || nome do projeto, descrição curta do projeto,
+    01:27:06 || gerado na data e hora, visão geral, visão geral do projeto,
+    01:27:10 || arquitetura, os componentes, as dependências e a...
+    01:27:16 || e as dependências do relatório. Basicamente,
+    01:27:19 || Esse output do meu comando é o resultado final do que eu estou querendo.
+    01:27:24 || Mas esse resultado final engloba muitas outras coisas,
+    01:27:27 || porque esse output no final acabou gerando simplesmente esse
+    01:27:34 || README aqui.
+    01:27:37 || Se vocês olharem, é exatamente esse template que eu estou pedindo aqui. Não sei se vocês conseguem perceber.
+    01:27:43 || Esse cara é exatamente esse cara aqui. Tá,
+    01:27:48 || somente para vocês se ligarem e aqui eu sigo, né,
+    01:27:52 || com a critical constraints, a parte de execução, workflow e etc, tá,
+    01:27:58 || então o lance é o seguinte,
+    01:28:00 || tá, pessoal, o que que eu quero mostrar aqui de uma forma um pouco
+    01:28:04 || mais explícita, somente para a gente entender cada passo que eu mostrei aqui em cima, tá
+    01:28:11 || exatamente aqui, de como que eu coloquei
+    01:28:15 || como que ele deve trabalhar com a execução desse workflow.
+    01:28:20 || Então, basicamente, o que eu deixo claro aqui para ele é que quando eu falo 'you',
+    01:28:25 || eu estou falando do Cloud Code.
+    01:28:28 || Que ele é o coordenador, mas ele não é um agente de orquestração.
+    01:28:31 || Eu não quero que o Cloud pense que ele é o orquestrador.
+    01:28:35 || E aí eu coloquei, separando isso aqui por fases.
+    01:28:39 || Então, fase 1, setup do meu processo.
+    01:28:44 || E esse setup a gente vai ver no agente de orquestração.
+    01:28:48 || Aí fase 2, rodando em paralelo. Ou seja,
+    01:28:52 || fazer a especificação,
+    01:28:54 || fazer a auditoria de dependências usando o gerenciador de dependências,
+    01:29:01 || o auditor de dependências, o agente, e fazer também análise arquitetural.
+    01:29:08 || Fase 3 também rodando em paralelo. E aqui que a parte,
+    01:29:11 || entre aspas, que acaba sendo complexa,
+    01:29:13 || ficou um prompt extremamente repetitivo, mas quando eu não repeti ele desse jeito,
+    01:29:18 || ele não estava gerando do jeito que eu estava querendo.
+    01:29:21 || Então, é prompt. Basicamente,
+    01:29:24 || o que eu estou querendo falar aqui para ele é o seguinte,
+    01:29:27 || esse agente aqui, ele vai listar todos os meus componentes. Então,
+    01:29:33 || eu preciso que você entre no relatório gerado para esse cara, tá?
+    01:29:39 || E para cada componente que você entrar, você rode um agente para ver,
+    01:29:44 || para fazer análise profunda daquele componente,
+    01:29:48 || usando o componente Deep Analyzer. Então, analise o relatório
+    01:29:56 || completo de todos os componentes apresentados no arquiteto...
+    01:30:03 || O relatório de arquitetura gerado pelo Architectural Analyzer Agent.
+    01:30:08 || Ultrathing, isso aqui é uma palavra-chave extremamente importante que vai
+    01:30:13 || fazer com que ele pense passo a passo para ter
+    01:30:15 || certeza de que ele vai cobrir todos os componentes listados no relatório
+    01:30:18 || Critical Components Analysis e na sessão e outras partes do relatório.
+    01:30:24 || E aí eu tive que dar um exemplo, galera,
+    01:30:26 || porque ele não estava entendendo isso. Aí eu coloquei um exemplo.
+    01:30:30 || Se tiver 10 componentes listados no relatório,
+    01:30:33 || você precisa rodar 10 componentes Deep Analyzer
+    01:30:38 || Agents em paralelo para que você consiga,
+    01:30:41 || então, gerar 10 relatórios. Rode em paralelo os múltiplos componentes.
+    01:30:45 || Então, eu tive que dar um exemplo extremamente óbvio
+    01:30:49 || para mim. Para mim era muito óbvio que já tava escrito no prompt,
+    01:30:52 || mas ele não conseguia entender isso. Ele fazia, tipo, tinha 20 componentes,
+    01:30:55 || Eu peguei uma aplicação que tinha mais de 20. Tinha quantos?
+    01:30:58 || Se eu olhar aqui, depois eu até confirmo com vocês.
+    01:31:01 || Tinha uma pancada de componentes, ele trazia análise de 5 só.
+    01:31:04 || Aí eu tive que falar o óbvio. Se tiver 10 componentes,
+    01:31:08 || analisa os 10, chama 10 agentes, e desses 10 caras,
+    01:31:11 || gere os 10 relatórios. Ele não fazia, cara. Esse é o ponto.
+    01:31:16 || Aí, uma vez que ele gerou tudo, Fase 4,
+    01:31:19 || orquestrador. Faz o mapeamento de todos os relatórios,
+    01:31:24 || tá? E depois, fase 5, you. Quando eu tô falando you, eu tô falando quem?
+    01:31:30 || Eu tô falando o Cloud Code agora. Eu não tô falando de orquestrador.
+    01:31:35 || Gere o relatório de Project Overview, que é esse cara aqui, né?
+    01:31:42 || E a fase 5 é, gere o README ali pra mim, tá?
+    01:31:49 || indexando todos os relatórios gerados, tá?
+    01:31:52 || No agente, na parte de agente que foi feito pelo orquestrador,
+    01:31:57 || no folder do orquestrador.
+    01:31:59 || Leia o manifesto .md, tá?
+    01:32:02 || Para garantir que você tem todos os relatórios ali pra mim.
+    01:32:06 || E depois, quando a gente for olhar rapidamente o prompt do orquestrador,
+    01:32:10 || a gente vai ver que ele vai gerar esse manifesto, algo mais ou menos assim, ó.
+    01:32:17 || Então, Project Overview, Architecture, o Sumário, e aqui os reports gerados.
+    01:32:23 || Então, o relatório gerado, a localização do relatório, o que esse cara fez.
+    01:32:29 || A análise de dependência. Esse cara, esse cara. Então, basicamente, esse cara,
+    01:32:36 || ele mantém o track de tudo que foi feito no projeto.
+    01:32:39 || E esse manifesto,
+    01:32:41 || ele é atualizado o tempo todo a cada interação que o Cloud vai falando.
+    01:32:45 || Entendeu? Então, é interessante essas paradas aqui.
+    01:32:52 || Então, isso aqui, galera, é o que vocês estão vendo,
+    01:32:57 || é o comando. Ou seja, isso é um prompt. Ou seja,
+    01:33:01 || aqui eu estou mostrando aqui para a gente. Ou seja,
+    01:33:04 || o que ele tem que fazer para ele seguir os passos.
+    01:33:06 || E aí, eu explico em quais fases ele tem que usar,
+    01:33:11 || exemplos de utilização e como comando eu posso trazer argumentos.
+    01:33:16 || E aqui eu dei exemplos de como utilizar o comando aqui nesse caso. Por quê?
+    01:33:20 || Às vezes eu tenho um repositório muito grande e eu quero
+    01:33:25 || fazer análise de um projeto que está naquele repositório.
+    01:33:27 || Então, eu posso passar um parâmetro, o project folder,
+    01:33:29 || e ele vai analisar somente ali dentro.
+    01:33:31 || Ou eu posso falar o project folder e o output
+    01:33:34 || folder para ele não gerar dentro dessa pasta de agents.
+    01:33:39 || Eu posso mudar a pasta de output que ele quer gerar.
+    01:33:42 || Ou eu quero pedir para ele ignorar arquivos ou pastas para ele não analisar.
+    01:33:49 || Então, por exemplo,
+    01:33:55 || uma pancada de assets, de JavaScript compilado no projeto. Um monte,
+    01:34:00 || uma pancada dessas coisas que é gerado automaticamente no projeto. Então, o que eu fazia?
+    01:34:04 || Pedia para ele ignorar. Aqui, por exemplo, eu pedi para ele ignorar o ADK repo,
+    01:34:08 || que é o repositório oficial do GitHub do ADK, que ele não precisa ler.
+    01:34:13 || Então, eu mostrei aqui como que essas paradas...
+    01:34:17 || Como que ele deve se comportar em relação a esse comando. E aqui,
+    01:34:21 || a UltraThink e as instruções negativas.
+    01:34:25 || Se você olhar isso e olhar essa estrutura aqui,
+    01:34:29 || É exatamente isso que foi utilizado aqui nesse prompt.
+    01:34:34 || Agora, isso aqui é o comando.
+    01:34:38 || E daí a gente vai para o agente orquestrador.
+    01:34:42 || O agente orquestrador, eu separei. Research, Exploration, Implementation.
+    01:34:49 || O agente orquestrador, basicamente, eu falo o que ele é.
+    01:34:54 || Inclusive, eu usei como base desse orquestrador,
+    01:34:59 || inclusive de um vídeo de YouTube que um cara fez um orquestrador.
+    01:35:02 || O meu estava funcionando bem,
+    01:35:04 || mas eu juntei o meu com o orquestrador que esse cara fez. E daí ficou bom.
+    01:35:12 || Então, basicamente...
+    01:35:16 || O orquestrador, role definition, core responsibilities, operational framework,
+    01:35:21 || decision making principles, communication standards. Então,
+    01:35:24 || estratégia de composição, a forma que ele vai analisar os requisitos de cada agente,
+    01:35:31 || o progresso de cada tarefa, ou seja,
+    01:35:34 || esse cara é muito mais para traquear as tarefas.
+    01:35:38 || Trabalhar de forma paralela,
+    01:35:39 || para ele sempre tentar trabalhar para conseguir fazer com
+    01:35:42 || que o projeto rode de forma paralela. Em relação a isso.
+    01:35:46 || Aqui eu fui mais específico para como que ele
+    01:35:48 || vai arquitetar as tarefas no final do dia,
+    01:35:52 || como é que ele vai trabalhar, que são os meus principais reports.
+    01:35:55 || Como que esse agente vai coordenar,
+    01:35:57 || então ele vai ser bem específico, ele vai acionar os objetivos,
+    01:36:01 || porque ele tem que mandar a informação toda hora para o
+    01:36:05 || cloud e receber do cloud o que está sendo feito.
+    01:36:08 || A parte de qualidade...
+    01:36:11 || como que deve ser o output desse cara, e aí novamente dá um baita trabalho.
+    01:36:15 || Vai ter que gravar aqui, vai ter que gerar um único arquivo de manifesto,
+    01:36:19 || não vai ter que ter duplicação,
+    01:36:20 || não incluir sessões de manifesto que não precisam ser traqueadas e etc.
+    01:36:25 || Decision making principles, parallel first, depois especialista optimization,
+    01:36:29 || adaptive management. Galera, assim,
+    01:36:32 || é um prompt complexo e a nossa aula aqui
+    01:36:35 || não é para falar especificamente sobre esse prompt.
+    01:36:38 || A gente vai olhar no curso, né?
+    01:36:41 || Especificamente esses prompts com calma.
+    01:36:44 || Para que vocês consigam entender cada um desses itens.
+    01:36:46 || Mas isso aqui é um prompt de um orquestrador, tá?
+    01:36:50 || Aqui é o prompt do
+    01:36:52 || agente de análise de arquitetura,
+    01:36:58 || que é aquele que gerou aquele documento de arquitetura ali para a gente.
+    01:37:01 || Se você olhar aqui, eu estou usando exatamente esse formato de prompt.
+    01:37:08 || Que então eu falo, Persona e Scope, você é um expert em...
+    01:37:14 || arquitetura de software, análise de sistemas, etc, etc.
+    01:37:17 || A sua regra é sempre ler, você nunca vai modificar nada.
+    01:37:21 || O seu objetivo é fazer isso, isso, isso, isso, isso, isso, isso, isso.
+    01:37:28 || Quais são os seus inputs?
+    01:37:30 || Todo o código fonte, os arquivos de configuração,
+    01:37:33 || os arquivos de CI/CD, as documentações,
+    01:37:37 || os gerenciadores de pacotes, os esquemas de banco de dados.
+    01:37:40 || Instruções opcionais e coisas desse tipo.
+    01:37:43 || Se nenhum código fonte não foi detectado, fale explicitamente qual que ocorreu,
+    01:37:49 || pergunte qual que é o path do projeto, caso ele não encontre. E aqui é o output. Sacou?
+    01:37:58 || E o que que acontece?
+    01:38:01 || No output eu falo, retorne um relatório em Markdown com esse título,
+    01:38:06 || com as seguintes sessões. E aí, galera, novamente, que é a parte difícil de prompt,
+    01:38:11 || que é você definir o que você quer. Então,
+    01:38:14 || eu falei para ele trazer o sumário executivo,
+    01:38:16 || pedir para ele trazer a visão geral do sistema e perceba,
+    01:38:19 || sempre dando exemplos, os componentes críticos. Então,
+    01:38:22 || eu criei a tabela em Markdown,
+    01:38:23 || como eu queria esses componentes sendo mostrados,
+    01:38:26 || com acoplamento aferente, eferente,
+    01:38:28 || a forma de como que ele consegue mapear as dependências, os pontos de integração,
+    01:38:35 || os riscos, a parte de tecnologia, a parte de segurança, de infraestrutura.
+    01:38:41 || Infraestrutura, eu falei, olha,
+    01:38:42 || você somente coloque essa sessão se existir arquivos de documentação presentes, caso isso,
+    01:38:48 || não coloque essa sessão, por exemplo. Então,
+    01:38:50 || eu falo isso várias vezes, caso não se aplique, tá? E aqui,
+    01:38:55 || salvar o relatório, final step,
+    01:38:58 || informar o orquestrador e também o principal agente, que é o Cloud Code,
+    01:39:04 || qual que é o caminho desse relatório. E aí, o critério é...
+    01:39:08 || Faz isso, isso, isso.
+    01:39:10 || É o critério que eu estou utilizando para ele fazer essa análise.
+    01:39:17 || Quebrar a ambiguidade para tentar deixar mais claro
+    01:39:20 || para a IA entender e tirar pontos de contradição.
+    01:39:26 || Instruções negativas, o que ela não deve fazer,
+    01:39:29 || como que ela deve tratar erro caso aconteça e qual é o workflow.
+    01:39:33 || E esse workflow basicamente é quase que como um resumo.
+    01:39:37 || do que vai ser feito em cada parte do relatório.
+    01:39:40 || Porque daí, quando ele segue o workflow,
+    01:39:43 || ele consegue ir entendendo passo a passo de como
+    01:39:46 || que ele vai iniciar essa ideia de análise.
+    01:39:48 || E isso aqui muda completamente a janela de contexto,
+    01:39:52 || a quantidade de tokens que você usa.
+    01:39:54 || Porque se você começar, analise 100% do código, não sei o quê, blá, blá,
+    01:39:58 || blá, cara, você já estourou e acabou. A brincadeira. Então,
+    01:40:02 || esse workflow você tem que tomar muito cuidado na
+    01:40:04 || forma como você pede ali para a gente.
+    01:40:06 || Então, isso aqui é o prompt de análise arquitetural.
+    01:40:13 || E aqui tem o prompt de análise do componente específico.
+    01:40:19 || Então, se você perceber, é um prompt diferente,
+    01:40:22 || mas o objetivo dele é conseguir entender uma análise de...
+    01:40:32 || E component level, né? Então, mapear de forma completa a estrutura,
+    01:40:37 || a organização, extrair os documentos,
+    01:40:38 || business rules, logic, analisar a implementação,
+    01:40:40 || identificar as dependências, documentar os design patterns, avaliar os componentes.
+    01:40:44 || Daí tem as inputs. Eu vou falar quais são as inputs.
+    01:40:48 || Eu vou explicar exatamente quais são as inputs que ele recebeu do outro relatório.
+    01:40:51 || Output. Aqui é como que eu quero o resultado daquele relatório. E aí,
+    01:40:55 || Toda aquela parada que vocês viram daquele relatório.
+    01:40:59 || Uso grandão que eu mostrei pra vocês,
+    01:41:00 || Eu trouxe, ó, endpoints. Se for REST, utilize o formato tal.
+    01:41:06 || Endpoints, design patterns, technical debt,
+    01:41:09 || Gerenciamento de cobertura, pra ele salvar.
+    01:41:13 || Critérios, esses.
+    01:41:15 || Ambiguidades e assumptions, essas.
+    01:41:17 || Instruções negativas, essas. Tratamento de erro, esse. Workflow,
+    01:41:22 || e aí o workflow é diferente até mesmo para ele criar o arquivo,
+    01:41:25 || a pasta que ele tem que criar e coisas desse tipo.
+    01:41:28 || Galera, pontos importantes aqui para vocês conseguirem se ligar
+    01:41:34 || com esses tipos de prompt e coisas desse tipo. Eu
+    01:41:40 || acho que vocês já perceberam que uma vez que vocês têm essa estrutura de
+    01:41:47 || prompt, entender como é que ele funciona,
+    01:41:50 || já fica mais fácil você duplicar, tá?
+    01:41:56 || Fica mais fácil você pedir para ele,
+    01:41:59 || para você duplicar os templates e não partir do zero, tá? Então,
+    01:42:04 || eu acho que essa disciplina de prompt para vocês
+    01:42:08 || vai ser muito importante para vocês entenderem os prompts.
+    01:42:13 || Entender as estruturas e vocês terem esses caras como
+    01:42:16 || templates para vocês não saírem do zero,
+    01:42:18 || tá? Então, isso aí é um ponto importante, tá?
+    01:42:24 || Eu vi o Yuri falando que é bom desligar MCP do Cloud para ele não deixar a coisa.
+    01:42:30 || Exatamente, Yuri. Para cada agente seu,
+    01:42:34 || você fala quais são as ferramentas que você quer que ele utilize.
+    01:42:37 || Por exemplo, no agente de dependências, eu falo para ele usar...
+    01:42:41 || tais MCPs e eu deixo esses MCPs ligados. Então,
+    01:42:44 || você escolhe quais ferramentas que ele vai poder usar pra ele
+    01:42:48 || não sair fazendo a loucura aí da forma como ele coloca.
+    01:42:53 || E o prompt muda muito também a forma de como que ele vai trabalhar.
+    01:42:56 || O prompt é tudo, galera. Então,
+    01:42:58 || isso aqui é o prompt que eu queria trazer aqui pra vocês.
+    01:43:02 || E aí, eu tenho absoluta certeza, tá?
+    01:43:06 || Eu tenho absoluta certeza que uma coisa que eu acho que
+    01:43:10 || vocês iriam querer ver é como é que funciona esse cara rodando.
+    01:43:14 || Vocês querem que eu bote esse cara para rodar esse workflow para vocês verem?
+    01:43:22 || Quem estava querendo, estava esperando. Eu estava falando,
+    01:43:24 || quem estava esperando isso, né?
+    01:43:27 || Tenho certeza que a maior galera estava esperando. Tinha certeza disso, tá?
+    01:43:31 || Então, vai ser o lance o seguinte, pessoal. Eu vou abrir o Cloud Code aqui.
+    01:43:36 || Somente para a gente... Eu acho que eu não vou deixar ele rodar tudo.
+    01:43:41 || Porque senão a gente não vai sair daqui.
+    01:43:42 || Mas somente para ele não gerar nenhuma confusão, eu vou apagar essa pasta aqui,
+    01:43:46 || Agents, com toda a documentação que ele gerou dessa análise anterior.
+    01:43:51 || E aqui eu tenho o Cloud aqui para mim.
+    01:43:53 || E aí, o que eu vou fazer? Eu vou fazer aqui, eu vou dar um /Run,
+    01:43:58 || Project Stateful Report. E como eu sei que eu tenho o ADK repositório,
+    01:44:03 || eu vou colocar Ignore
+    01:44:06 || Folders é igual a ADK. E
+    01:44:13 || agora, o que eu vou fazer? Eu vou dar um Enter.
+    01:44:16 || E galera, é isso. O negócio roda. Para vocês terem uma ideia,
+    01:44:22 || de um sistema que eu fiz o teste,
+    01:44:24 || demorou quase 45 minutos para ele fazer todo esse processo.
+    01:44:30 || E quanto maior é o seu codebase e o tamanho do sistema,
+    01:44:36 || mais tempo vai demorar.
+    01:44:37 || Agora, a graça de tudo isso... É que como está num workflow automatizado,
+    01:44:43 || cara, a sua IA, quem aí consegue fazer a sua IA ficar trabalhando por horas, de forma geral? Né?
+    01:44:51 || Então, esse que é o negócio.
+    01:44:55 || Então, eu consigo deixar ela trabalhando por horas aqui, de forma geral,
+    01:44:58 || sem parar. Estão perguntando de custo, tá? O custo disso,
+    01:45:03 || no meu caso, usando o Cloud Code, eu tenho assinatura do Cloud Code,
+    01:45:06 || que eu pago 100 dólares por mês.
+    01:45:09 || E eu não pago por token, né? Então eu pago por utilização e quando eu utilizo muito,
+    01:45:13 || ele me taca num rate limiting, ficando mais lento e depois me volta, entendeu?
+    01:45:19 || Se você pagar o plano de 200 dólares por mês,
+    01:45:22 || aí você tem um uso quase ilimitado e principalmente você tem muito mais,
+    01:45:26 || você pode usar mais o modelo Opus dele,
+    01:45:32 || que é muito bom, entendeu?
+    01:45:35 || Então, essa diferença, eu pago o plano de 100 dólares por mês. Cara,
+    01:45:39 || rodei essa parada hoje o dia inteiro, eu tô dias e dias rodando isso, tá? E,
+    01:45:44 || cara, eu não fui barrado pelo rate limiting do Cloud Code. Ou seja, cara,
+    01:45:49 || dá pra usar pra caramba com o plano de 100 dólares por mês, tá?
+    01:45:53 || Então, é basicamente isso.
+    01:45:56 || Eu pago 100 dólares por mês, mas muito melhor do que pagar por token,
+    01:46:00 || tá? Então, esse é o grande ponto aí pra gente.
+    01:46:05 || O Yuri falou aqui, ó.
+    01:46:06 || Tem um indicador de que o GPT-5 consegue
+    01:46:08 || trabalhar duas horas e meia sem perder qualidade,
+    01:46:11 || no cloud. Cara, então,
+    01:46:12 || esse que é o negócio. Eu não tô preocupado com o GPT-5 ou as duas horas e meia,
+    01:46:19 || porque quem roda pra mim são subagentes, entendeu?
+    01:46:24 || E esses subagentes,
+    01:46:26 || eles têm a janela de contexto deles e eles vão rodar somente naquela especificação.
+    01:46:30 || O que que significa? Que quando ele executar um outro subagente,
+    01:46:34 || é como se fosse um novo chat naquele momento, entendeu?
+    01:46:38 || Então não há perda de qualidade e pra mim a quantidade de tempo agora é indiferente.
+    01:46:43 || Porque se eu tiver 50 componentes,
+    01:46:46 || ele vai rodar 50 subagentes com 50 janelas de contexto
+    01:46:50 || separadas e vai ficar rodando isso até ele terminar as 50.
+    01:46:55 || Pode demorar uma hora ou pode demorar 10 horas. Entendeu? Porque
+    01:47:00 || Porque ele não vai perder a qualidade,
+    01:47:02 || porque cada gente tem a sua parte específica que ele vai olhar. Sacou?
+    01:47:11 || Então, é basicamente isso. Galera,
+    01:47:13 || somente para eu conseguir mostrar aqui melhor para vocês o
+    01:47:21 || Cloud funcionando, basicamente eu iniciei executando um comando, certo?
+    01:47:27 || Aí ele começou a pensar, perceba que ele...
+    01:47:31 || organizou as fases que ele vai trabalhar,
+    01:47:34 || pegou os principais pontos, falou que vai ignorar esse folder,
+    01:47:38 || e agora ele falou que ele vai iniciar a geração do processo do report.
+    01:47:45 || E aí ele analisou os meus agentes, analisou o meu orquestrador,
+    01:47:50 || Analisou os agentes que ele vai precisar,
+    01:47:53 || E aqui ele falou, ok, agora deixa eu iniciar a fase 1.
+    01:47:57 || E ele subiu o primeiro agente orquestrador aqui pra
+    01:48:01 || gente e mostrou que esse agente usou aqui,
+    01:48:03 || Ó, 21 mil tokens, galera. Olha isso, a quantidade de tokens que esse cara usou.
+    01:48:08 || Aí, esse orquestrador, nesse caso aqui, pegou e falou o seguinte,
+    01:48:14 || Agora, na minha fase 2,
+    01:48:15 || Eu vou precisar rodar dois agentes em paralelo, tá?
+    01:48:20 || De acordo com a output do agente orquestrador. Então,
+    01:48:24 || Eu vou fazer esse cara aqui. E aí ele lançou esses dois agentes aqui.
+    01:48:30 || O cara que tá analisando as dependências aqui pra mim
+    01:48:32 || E o cara que tá fazendo análise arquitetural.
+    01:48:37 || Assim que ele termina esses dois caras aqui, o que que acontece?
+    01:48:45 || O que
+    01:48:48 || que acontece é o seguinte.
+    01:48:51 || Ele vai inicializar os outros. Se você olhar aqui,
+    01:48:54 || A parte de arquitetura já está pronta, está vendo?
+    01:48:57 || Mas ele está esperando o auditor de dependência. Esse cara demora mais,
+    01:49:03 || Percebe que ele fica fazendo análise de vulnerabilidade, acessa a internet, usa MCP,
+    01:49:08 || O Caramba 4 para fazer esse cara aqui. Então,
+    01:49:12 || Eu estou aguardando esses caras aqui para serem gerados.
+    01:49:16 || Mas se eu for olhar aqui nos agentes, eu já tenho aqui,
+    01:49:20 || Por exemplo, a análise arquitetural, que ele já gerou aqui pra mim.
+    01:49:25 || Tá vendo? Então, aqui esse cara, esse relatório aqui eu já tenho.
+    01:49:29 || Outra coisa aqui, quer ver? Daqui a pouco ele vai começar a gerar,
+    01:49:33 || É o manifesto dele para o orquestrador.
+    01:49:37 || E vamos lá.
+    01:49:43 || Eu só quero aguardar ele iniciar os outros agentes,
+    01:49:46 || Para daí eu meio que encerrar a aula e tirar algumas dúvidas agora aqui no final.
+    01:49:50 || Porque eu só quero mostrar o workflow dele inteiro funcionando, de forma geral.
+    01:49:59 || Perguntaram aqui também pra mim se eu rodei esse
+    01:50:01 || Comando em fase de planejamento ou normal.
+    01:50:03 || Na realidade, se você roda um comando direto,
+    01:50:06 || Sem especificar a fase, nada disso,
+    01:50:09 || Ele já vai fazendo exatamente o que você tá pedindo,
+    01:50:11 || Tá? Então não é em fase de planejamento.
+    01:50:17 || Perguntaram se esse CLI não aceita imagem, cara. Ele aceita,
+    01:50:20 || Mas na realidade o que você faz, você passa o path da imagem, né?
+    01:50:24 || Então é bem comum isso no CLI. Mas você pode arrastar a imagem.
+    01:50:28 || Ele já joga o path ali para você, de forma geral, tá?
+    01:50:35 || O que mais que temos?
+    01:50:38 || O Danger Skip Permissions. Cara, na realidade,
+    01:50:41 || Eu tenho no meu cloud
+    01:50:44 || Algumas configurações padrão dos componentes e
+    01:50:49 || Dos comandos que eu posso deixar ele executar sem ficar me perguntando.
+    01:50:53 || Os outros ele me pergunta e ele vai botando no contexto, tá?
+    01:50:56 || Então, isso é uma das coisas que eu faço também no Cloud pra ele não ficar parando,
+    01:51:02 || Mas também pra ele não rodar nada que seja crítico ali pra mim.
+    01:51:06 || Agora, galera, perceba que ele terminou de rodar esses dois caras.
+    01:51:11 || Consegue verificar? Então, agora, ele falou, ok, terminei essa fase, né?
+    01:51:18 || Tô lendo agora o relatório arquitetural e baseado nesse arqu...
+    01:51:24 || A relatório arquitetural, ele identificou esses componentes.
+    01:51:29 || E agora, o que ele vai fazer?
+    01:51:31 || Deixa eu lançar múltiplos agentes analisando cada um dos componentes. Ok?
+    01:51:40 || E aí, é o que está rolando agora aqui, galera.
+    01:51:43 || Percebe? Olha que coisa bacana. Ou seja,
+    01:51:45 || eu tenho múltiplos agentes trabalhando em conjunto,
+    01:51:47 || fazendo análise de cada componente da minha aplicação.
+    01:51:52 || Entendeu? E daí, às vezes ele lança cinco agentes de uma vez,
+    01:51:57 || às vezes ele lança três, às vezes ele lança oito.
+    01:51:59 || Aí vai depender do humor do Cloud, de qual é a conta que ele fez aqui.
+    01:52:03 || Mas ele começa a rodar isso em paralelo.
+    01:52:05 || Olha aqui, ele tá pedindo se eu quero deixar ele fazer esse comando.
+    01:52:08 || Aí eu posso botar essas coisas na lista de comandos pra ele não ficar me perguntando.
+    01:52:12 || Ou quando for comando perigoso, eu já deixo ele...
+    01:52:15 || Não deixo ele fazer de forma nenhuma, tá?
+    01:52:18 || Então, galera, de forma geral, tá?
+    01:52:22 || É isso que eu
+    01:52:25 || queria trazer na aula de hoje.
+    01:52:29 || Um dos pontos mais importantes quando a gente quer modernizar
+    01:52:33 || qualquer tipo de sistema é ter o estado.
+    01:52:36 || E é aquela história. Muita gente fala que com IA agora é fácil ter essas coisas.
+    01:52:41 || E eu acredito que vocês já devam ter percebido que não é fácil.
+    01:52:47 || E se você não entender de prompt, você não consegue fazer.
+    01:52:52 || Independente da ferramenta. Você pode estar usando o Copilot, você pode estar usando o Cloud,
+    01:52:56 || você pode estar usando o Codec, você pode estar usando o Devin,
+    01:52:59 || você pode estar usando o que for. Tudo isso funciona através de prompt.
+    01:53:03 || Se você não entender essas paradas,
+    01:53:05 || você jamais vai conseguir ter um resultado assim.
+    01:53:08 || Então, espero que... Eu fico repetindo,
+    01:53:14 || eu sou repetitivo de...
+    01:53:15 || Prompt é importante? Prompt é isso? Não sei o quê, etc.
+    01:53:19 || Mas eu acho que conforme a gente vai evoluindo e andando com o curso,
+    01:53:23 || vocês mesmos vão aumentando esse nível de consciência em relação a isso,
+    01:53:27 || né? Então, dá pra perceber o quão complexo as coisas conseguem ficar,
+    01:53:33 || mas o quão lindo acaba ficando pra você conseguir fazer
+    01:53:38 || coisas que realmente manualmente também seriam difíceis às vezes de fazer.
+    01:53:44 || Então, workflows, essas coisas acabam funcionando bacana. Beleza?
+    01:53:51 || Galera, eu queria... Vou abrir aí,
+    01:53:53 || vamos passar mais uns 15 minutinhos aí tirando dúvidas,
+    01:53:57 || e daí quem tiver mais dúvida pode anotar,
+    01:53:59 || mandar pra gente, perguntar no fórum, ou a gente retoma numa próxima aula,
+    01:54:03 || numa próxima oportunidade, porque a gente tem muito curso pra rolar,
+    01:54:07 || muita coisa ainda pra gente aprender, e essa parte de prompt tem...
+    01:54:12 || Cara, tem muita coisa além de só escrever prompt,
+    01:54:16 || porque tem a parte de engenharia, né? Como que você gerencia os prompts também.
+    01:54:20 || Tem essa parte também aí também.
+    01:54:23 || Então, vamos lá. Rogério, fala aí, meu amigo.
+    01:54:31 || Boa noite, Wesley. Tudo bom? Boa noite, pessoal. Uma dúvida meio rápida,
+    01:54:36 || Wesley. Assim, experiência que eu tive com relação às instruções negativas.
+    01:54:41 || Acho que você consegue ter
+    01:54:45 || uma ideia mais clara,
+    01:54:46 || quando você vai rodando e você vai vendo os erros dos outputs.
+    01:54:51 || Então, assim, pelo prompt, por definição,
+    01:54:53 || você já está passando algumas instruções, né? Como que você diferencia
+    01:54:58 || as instruções positivas das instruções negativas antes de ter os
+    01:55:02 || resultados para você começar realmente a alimentar as instruções negativas?
+    01:55:06 || Ou isso é um ciclo, assim, como que é? É,
+    01:55:08 || porque a experiência que eu tive é mais ou menos assim,
+    01:55:10 || você vai vendo o output e vai colocando o negativo. Cara, é exatamente assim.
+    01:55:14 || A única coisa que eu percebi é o seguinte,
+    01:55:17 || Tem muitos prompts que eu faço que são parecidos.
+    01:55:20 || Entendeu? Então, eu já tenho algumas instruções negativas que eu sei que funcionam.
+    01:55:25 || Entendeu? Porque daí eu não fico batendo a cabeça. Mas ainda assim,
+    01:55:29 || vira e mexe, dependendo do tipo de prompt,
+    01:55:31 || ainda eu tenho que incluir mais algumas outras instruções negativas. Então,
+    01:55:35 || esse prompt que você viu tem aquelas instruções negativas.
+    01:55:39 || Muitas delas eu utilizei em outra experiência no passado.
+    01:55:44 || E aí vai colocando. Então, não existe nenhuma mágica. Aí,
+    01:55:48 || pelo menos que eu conheça, que, tipo, é inter...
+    01:55:51 || Prompt é teste, cara. Galera, assim, vocês viram eu fazendo essa parada.
+    01:55:55 || Agora, vocês têm noção de quanto tempo e
+    01:55:58 || quantas vezes eu rodei isso aqui?
+    01:56:01 || E quanto tempo demorou para essa parada rodar?
+    01:56:04 || E no final o índice saiu zoado, tipo isso, entendeu?
+    01:56:07 || Então, prompt é muito teste. Não tem o que fazer.
+    01:56:13 || Não tem mágica.
+    01:56:15 || E é o que é. Não tem muito para onde correr, não.
+    01:56:19 || Tá bom. Obrigado, viu? Valeu.
+    01:56:23 || Fala aí, Anderson. Compartilha a sua câmera aí, cara.
+    01:56:25 || Você é um cara bonito. Eu quero ver a sua cara, velho.
+    01:56:32 || Opa. Tô sem can aqui.
+    01:56:34 || Pela máquina. Não, é verdade. Não tenho can na máquina, não. Boa noite.
+    01:56:40 || Eu tô com um pouco de dificuldade em entender sobre a gente e sobre a gente,
+    01:56:46 || né? Pelo que eu entendo como a gente, por exemplo, é o Copilot, né? Numa IDE.
+    01:56:51 || Anderson, posso te cortar de cara? Que eu já vou te falar agora a diferença. Nenhuma.
+    01:56:56 || A diferença é como cada ferramenta fala o que é um agente e o que é um subagente.
+    01:57:03 || Por exemplo, o Cloud agora chama de agente.
+    01:57:06 || Mas o próprio Cloud Code é um agente.
+    01:57:09 || E se você cria um agente dentro de um agente,
+    01:57:12 || tem muita gente que chama de subagente.
+    01:57:14 || Se você for usar, eu acho que o Lengraph...
+    01:57:17 || Cara, se você for usar o ADK, o Google ADK,
+    01:57:21 || você pode criar o seu agente e se ele estiver embaixo
+    01:57:26 || da sua estrutura e você queira isolar a janela de contexto,
+    01:57:31 || você cria um subagente.
+    01:57:33 || Normalmente, a ideia é que o subagente, ele, normalmente,
+    01:57:38 || ele é invocado por alguém que está em cima dele.
+    01:57:41 || Mas no final do dia, é tudo a mesma coisa em relação a que...
+    01:57:46 || Cada um tem sua própria janela de contexto e vai fazer aquilo que foi pedido.
+    01:57:50 || De forma geral, cara, não fica muito nessa neura porque é muito de semântica.
+    01:57:54 || Vai ter um framework que vai chamar de subagente,
+    01:57:56 || vai ter framework que vai chamar de agente,
+    01:57:58 || e aí, cara, tanto faz.
+    01:58:01 || O importante é você entender como que aquela ferramenta chama,
+    01:58:04 || tá? O Cloud, ele chama de agente, tá?
+    01:58:07 || Se você for lá no Cloud e colocar barra agente,
+    01:58:10 || ele vai criar um novo agente pra você, tá?
+    01:58:14 || Às vezes, para facilitar, e às vezes eu acabo gerando,
+    01:58:17 || inclusive, essa dúvida que você tem,
+    01:58:19 || eu acabo chamando de subagente para não confundir com o agente principal,
+    01:58:24 || que é o próprio Cloud, entendeu?
+    01:58:26 || Então... Mas, cara, é a mesma... Mas, assim, o subagente, pelo que eu entendi,
+    01:58:33 || são prompts, né? Você cria em .md, certo? E o...
+    01:58:40 || O modo agente ali, por exemplo, do Copilot,
+    01:58:43 || executa alguma ação? Cara, não, não. Não,
+    01:58:47 || porque é o seguinte. O Copilot em si, ele é um agente de IA.
+    01:58:52 || Esse agente de IA, ele tem um monte de coisa em volta dele.
+    01:58:57 || Beleza? E você manda ele fazer alguma coisa,
+    01:58:59 || esse agente de IA, ele tem a janela de contexto dele.
+    01:59:04 || Quando, no caso do Cloud, você pede, por exemplo, para ele rodar um outro agente,
+    01:59:09 || O que ele vai fazer no final das contas é fazer o seguinte,
+    01:59:13 || eu vou criar uma nova instância, vamos dizer assim, da minha janela de contexto,
+    01:59:19 || vou aplicar esse prompt e vou mandar ver, e vou rodar.
+    01:59:23 || Ah, agora entendi, ficou claro. É porque, por exemplo, eu uso mais na empresa,
+    01:59:27 || assim, a gente tem um Copilot com o IntelliJ.
+    01:59:30 || Cara, não tem esse de agente. É só uma janela de contexto e...
+    01:59:35 || É, então, é porque daí é o seguinte,
+    01:59:37 || esse modo agente não significa que é um agente.
+    01:59:41 || O modo agente, ou o modo agêntico, que eu tenho...
+    01:59:46 || Por enquanto eu tenho meio vergonha de falar aplicações agênticas, o modo agêntico,
+    01:59:50 || eu acho meio fancy, não é uma coisa muito natural.
+    01:59:53 || É que nem endpoint, né? Quando eu comecei, sei lá, em 2003,
+    01:59:58 || 2004... Cara, era caminho HTTP.
+    02:00:03 || Quando comecei a falar endpoint, eu me sentia meio...
+    02:00:05 || Cara, endpoint é um negócio muito...
+    02:00:07 || Hoje em dia, endpoint é normal. Mas quando você fala em modo agente,
+    02:00:11 || tá? Ou Copilot coloca, ou coisas desse tipo, significa o quê?
+    02:00:16 || Que a parada vai fazer por você. Ela vai entrar e modificar os seus arquivos, tá?
+    02:00:21 || Tipo, é o comportamento, tá? Mas não o agente em si. Então, tem... o modo agente,
+    02:00:28 || que é a forma de como ele vai operar, no caso do Copilot,
+    02:00:32 || do Cursor, mas existe o agente de IA mesmo,
+    02:00:35 || que não tem a ver com o modo. O modo é um recurso da ferramenta, entendeu?
+    02:00:41 || Entendi, agora ficou claro. Obrigadão. Valeu.
+    02:00:46 || Fala aí, Roger. Cadê o Roger? Oi?
+    02:01:05 || Cara, eu não estou ouvindo o Roger. Desmuta aí o Roger.
+    02:01:14 || Acho que ele passou a vez, cara.
+    02:01:18 || Não, passei não. Consegue me ouvir?
+    02:01:21 || Falou e passou como falou na hora. Cara,
+    02:01:24 || eu fui clicar aqui e acabou a bateria do mouse.
+    02:01:29 || Então, eu tenho uma dúvida. Não sei se eu estou viajando,
+    02:01:34 || não sei se faz sentido ou não, mas, por exemplo,
+    02:01:39 || esse da aula de hoje. Esses relatórios de componentes, essas coisas. Isso deixa,
+    02:01:45 || por exemplo, uma ferramenta como, sei lá, o SonarQube defasado?
+    02:01:50 || Não. Na minha opinião, de forma geral, não.
+    02:01:55 || Inclusive... Era uma coisa que eu tô... Só pra vocês saberem,
+    02:01:59 || tá, galera? Eu tô trabalhando num projeto meio que paralelo,
+    02:02:02 || especificamente de coisas de modernização e coisas desse tipo.
+    02:02:06 || Então eu tô criando muitos desses agentes,
+    02:02:08 || tá? E um dos pontos ali de discussão foi exatamente esse.
+    02:02:13 || Você vai pedir pra gente fazer análise estática de código
+    02:02:16 || ou fazer algumas coisas que um SonarQube tem,
+    02:02:18 || por exemplo? E, cara, na minha opinião,
+    02:02:21 || nem a pau. Na realidade, muito pelo contrário.
+    02:02:24 || O que você pode fazer é fazer o seu agente executar o SonarQube.
+    02:02:28 || Pegar o relatório dele, por exemplo, e utilizar.
+    02:02:31 || Entendeu? Você pode fazer ele fazer a execução.
+    02:02:34 || Mas aí você joga o SonarQube no pipeline do
+    02:02:38 || CSD ou como é que funciona esse negócio?
+    02:02:41 || Cara, daí depende de como que você tem o Sonar rodando na sua empresa, né?
+    02:02:47 || Porque tem a parte de cloud, tem o Sonar que você consegue rodar local.
+    02:02:51 || Tem o SonarQube que você pode rodar na esteira,
+    02:02:53 || depende de onde você quer rodar, mas você pode baixar o SonarQube,
+    02:02:56 || configurar a...
+    02:02:58 || Você pode configurar os gates e tudo mais e pedir pra ir a rodar, entendeu?
+    02:03:04 || Ou dependendo da situação de como é o seu sistema de integração,
+    02:03:07 || talvez você... Cara,
+    02:03:08 || já deve até existir, inclusive,
+    02:03:10 || servidor MCP pra fazer esse tipo de execução, inclusive, entendeu?
+    02:03:14 || Mas, na minha opinião, não substitui...
+    02:03:18 || principalmente nessas análises minuciosas de código. Porque eu acho,
+    02:03:23 || inclusive, que não é nem o intuito, entende? De uma análise,
+    02:03:29 || como se diz, para um projeto de modernização. Porque eu não quero também saber,
+    02:03:34 || entendeu? Se naquele arquivo eu fiz um monte de if encadeado, entendeu?
+    02:03:41 || O que o agente vai trazer, cara, velho,
+    02:03:43 || tem código ali que tem código que tá mal feito, tipo,
+    02:03:47 || ele vai falar, o SonarQube não, ele já fala, meu amigo,
+    02:03:49 || nessa linha aqui, ó, tá feia a coisa, entendeu?
+    02:03:52 || Então é um nível de detalhamento muito grande. Eu acho, honestamente,
+    02:03:56 || que dependendo do que você precisa de um relatório de estado do seu projeto,
+    02:04:01 || dependendo da situação, detalhamento tão forte quanto as coisas do SonarQube,
+    02:04:06 || às vezes, seja demais.
+    02:04:08 || ou de... Cara, depende do projeto, entendeu? Por isso que eu digo,
+    02:04:12 || cada projeto é um projeto, então...
+    02:04:14 || Mas uma coisa extremamente viável é você fazer a IA
+    02:04:17 || executar o SonarQube e não tentar reinventar o SonarQube usando prompt,
+    02:04:22 || entendeu? Você não vai ficar tão bom. Não vai ficar bom.
+    02:04:26 || Não vai ficar tão bom quanto um SonarQube da vida. Entendi.
+    02:04:29 || Beleza. Fechou? Obrigado, viu?
+    02:04:32 || Maravilha. E temos um modelo aqui, cara. Que cara bonito, né, meu amigo?
+    02:04:36 || Olha, a foto ainda ajudou ainda mais ainda. Fala aí, Gabriel. Mostra, cara,
+    02:04:41 || faz uma expectativa e realidade. Mostra a câmera aí pra gente. Ah, o cara é bonito mesmo.
+    02:04:53 || Fala aí, desmuta o microfone. Opa,
+    02:05:00 || agora sim. Não tava conseguindo desmutar. Boa noite, pessoal.
+    02:05:04 || Essa é a dúvida.
+    02:05:07 || Cara, de antemão, até peço desculpas logo antecipadamente,
+    02:05:11 || caso eu pergunte algo que tenha sido falado anteriormente,
+    02:05:15 || porque eu estava me deslocando durante a aula, posso ter perdido alguma coisa.
+    02:05:19 || Wesley, a minha dúvida é a seguinte.
+    02:05:22 || Eu já tentei usar subagentes para fazer análise de dependências de componentes,
+    02:05:27 || de quem o componente depende e quem depende dele, etc.
+    02:05:32 || e assim, pega esses componentes de um módulo específico e faz essa análise e cada,
+    02:05:39 || invoca um subagente para cada componente,
+    02:05:42 || etc e no caso basicamente eu tive um gargalo, vamos dizer assim, não consegui rodar
+    02:05:50 || subagentes pra todos os componentes de uma vez, né?
+    02:05:52 || Então eu queria entender melhor essa parte, assim,
+    02:05:54 || se isso é um gargalo, por exemplo, de memória, de o que que é, o que pode acontecer,
+    02:05:59 || e aí basicamente não rodou tudo de uma vez,
+    02:06:01 || eu tive que ir fazendo uns batchs, sabe? Tipo assim,
+    02:06:03 || ah, faz de 5 em 5, coisas do tipo, sabe? Como é que você lida com isso?
+    02:06:07 || Eu tô falando assim, de módulo que é grande, legado, com centenas de componentes,
+    02:06:11 || sabe? No Cloud Code, falando em Cloud Code,
+    02:06:16 || cara, eu acho quase que...
+    02:06:19 || Eu acho muito difícil você ter esse problema. Porque,
+    02:06:22 || no final das contas, o que ele vai ter?
+    02:06:23 || Você vai ter o orquestrador, que tem o tracking de tudo que ele tem que fazer.
+    02:06:27 || O Cloud tem o gerenciamento dele.
+    02:06:29 || Como as informações e os dados do contexto não ficam no agente principal,
+    02:06:34 || você não vai ter problema do contexto encher e ele perder informação.
+    02:06:37 || Então, o que ele sabe é que ele tem que rodar 50 análises de módulos.
+    02:06:43 || E daí... no prompt você vai pedir pra ele executar os 50.
+    02:06:46 || Na minha máquina, não sei se você chegou a ver,
+    02:06:48 || ele tava rodando não sei quantos de cada vez,
+    02:06:51 || entendeu? Mas assim que ele termina alguns,
+    02:06:53 || ele já inicia o outro, porque ele tem ali na lista todos que ele tem que fazer.
+    02:06:58 || E eu já fiz isso, cara, rodando com muitos componentes,
+    02:07:01 || cara. Muito componente mesmo, e eu não tive esse problema de memória.
+    02:07:05 || Por quê? Porque cada agente, no caso, tem a sua janela de contexto.
+    02:07:09 || E o orquestrador que gerencia,
+    02:07:12 || ele não fica pegando detalhes do que foi feito na análise.
+    02:07:16 || Ele só pega o resultado do... O link do relatório. Entendeu?
+    02:07:22 || Então, você não enche as janelas de contextos nos agentes de cima. Então, cara,
+    02:07:27 || eu não tive esse problema e, cara, eu rodei, cara, pra caramba.
+    02:07:31 || Depois... Cara, vocês vão ter acesso a todos esses prompts e coisas aí,
+    02:07:35 || daí vocês rodam, você faz o seu teste e me fala.
+    02:07:38 || Às vezes eu posso estar ou eu com muita sorte ou você com muito azar, entendeu?
+    02:07:43 || Ou alguma coisa desse tipo. Cheio de bola, cheio de bola.
+    02:07:46 || Ansioso pra testar isso aí. Valeu, obrigado. Valeu. Fala aí, Felipe.
+    02:07:53 || Opa, beleza? Beleza.
+    02:07:56 || Bom, minha dúvida aqui, mais uma ideia, seria...
+    02:08:02 || Pensar se a gente poderia fazer algum ajuste nesse
+    02:08:06 || tipo de prompt e dessa arquitetura de agentes subagentes,
+    02:08:11 || de orquestradores,
+    02:08:13 || para realizar essa documentação de forma incremental,
+    02:08:18 || à medida que a gente vai desenvolvendo
+    02:08:20 || o software e também utilizar até de forma...
+    02:08:29 || com agentes que estejam desenvolvendo o código. Então,
+    02:08:32 || tem um agente que está ali escrevendo o código dentro das
+    02:08:35 || minhas especificações e um outro
+    02:08:38 || agente que vai atualizar essa documentação, por exemplo.
+    02:08:44 || Então, cara, é totalmente possível, mas, novamente,
+    02:08:50 || eu não acho que é uma questão só de ajustar o prompt.
+    02:08:55 || Esse fato, ele é um... um pouco mais complexo. Por quê?
+    02:09:00 || Porque tem quando a IA programa pra você,
+    02:09:03 || você programando junto com a IA, até você, tipo, comitar.
+    02:09:08 || Entendeu? Então, o ideal de tudo isso é o seguinte,
+    02:09:14 || é você realmente criar um prompt muito bem feito
+    02:09:18 || pra ele fazer esse update do estado da documentação.
+    02:09:24 || Entendeu? E...
+    02:09:26 || Uma das coisas, a dica que eu vou dar aí pra você é o seguinte,
+    02:09:31 || uma das melhores formas de você fazer isso é pedir pro agente fazer um git diff, porque
+    02:09:38 || daí ele dá os diffs e ele consegue ver as diferenças,
+    02:09:42 || porque senão ele vai ter que ler tudo de
+    02:09:43 || novo e daí atualizar a documentação inteira, entendeu?
+    02:09:47 || Então, com os git diffs ele consegue fazer isso.
+    02:09:49 || Uma outra coisa que eu recomendo pra caramba também é o seguinte,
+    02:09:53 || toda vez que a IA terminar algo pra você,
+    02:09:58 || pede para ela já fazer o commit e
+    02:10:00 || pede sempre para que o commit seja extremamente detalhado. Entendeu?
+    02:10:08 || E o que eu estou fazendo também no meu dia a dia é, quando eu vou fazer o commit,
+    02:10:13 || mesmo que a IA tenha trabalhado um pouco e eu tenha feito grande parte do código,
+    02:10:19 || eu peço para a IA fazer o commit para mim,
+    02:10:22 || detalhando essas principais mudanças, porque é muito mais rápido.
+    02:10:27 || Eu peço para ela usar o padrão de Conventional Commits, e aí o que vai acontecer?
+    02:10:33 || Ele vai lá e vai conseguir fazer ali o commit para mim.
+    02:10:36 || Se você estiver usando o Cloud ou algum outro,
+    02:10:38 || você pode até ter um prompt, um comando, e falar assim, faça commit, entendeu?
+    02:10:41 || Aí ele vai fazer o git checkout, vai ver as diferenças e vai conseguir colocar.
+    02:10:46 || Outra coisa também é a análise de pull request.
+    02:10:49 || Então, se ele conseguir pegar as suas pull requests
+    02:10:52 || e as suas pull requests forem bem decentes,
+    02:10:54 || vai ajudar muito com a documentação. A parte mais complexa,
+    02:10:59 || além desse workflow que eu falei pra você,
+    02:11:02 || é você ter o padrão da sua documentação,
+    02:11:06 || fazer o prompt, entender o padrão. Tipo assim, qual que é o output, entendeu?
+    02:11:11 || Que no final das contas é a bunda na cadeira e ficar ali no prompt,
+    02:11:16 || testando, rodando, testando, rodando, testando, rodando. Ah, gostei.
+    02:11:20 || Beleza, a partir de agora, trabalhar.
+    02:11:22 || E, muitas vezes, o que vale a pena é se você já tem uma documentação,
+    02:11:27 || já tem um padrão de documentação, pede,
+    02:11:30 || cria um prompt para ele analisar o padrão da sua documentação e te
+    02:11:33 || ajudar a gerar um prompt de saída toda vez que ele tiver que incrementar.
+    02:11:38 || Porque daí você usa um prompt. Chama de meta prompt, né?
+    02:11:40 || O prompt que gera prompt. Daí consegue te ajudar bastante ali com isso, tá?
+    02:11:45 || Mas a dica que eu dou aí pra você é dá pra fazer,
+    02:11:48 || capricha nos commits e pede pra ele sempre usar o git diff pra rolar,
+    02:11:54 || cara. Mas assim, roda, dá pra rodar liso isso. Dá pra ficar bem bonito, viu, cara? Bacana, valeu.
+    02:12:03 || Show. Fala aí, doutor Alan. Alan, né?
+    02:12:08 || Isso. Boa noite, Wesley.
+    02:12:10 || Então, tô aqui meio pra representar a galera low budget aí,
+    02:12:14 || que tá no frito da vida do Gemini.
+    02:12:17 || Então, assim, a gente vai ter que se virar com o que tem, né?
+    02:12:21 || Mas na ideia da estrutura de agentes, se poderia a gente utilizar,
+    02:12:27 || sei lá, vários MCP utilizando os agentes em cada...
+    02:12:31 || Cada um faz o seu trabalho e a gente roda lá o pai,
+    02:12:36 || né? E ele vai chamando eles e...
+    02:12:39 || alimentando através do código. I'm so sorry. Cara, não dá. Ele vai usar...
+    02:12:43 || A única coisa que você tem que pensar é o seguinte.
+    02:12:46 || Qual a diferença de agente com subagentes ou com o nome que a gente queira dar?
+    02:12:51 || Janela de contexto. Ponto. No Gemini, no CLI,
+    02:12:55 || você só tem uma janela de contexto, que é do agente principal.
+    02:13:00 || Então... Você pode chamar MCP, você pode chamar o que quiser. Tudo que ele chamar,
+    02:13:04 || ele vai trazer pra janela de contexto atual. Ele vai zerar a informação.
+    02:13:07 || E vai zerar, entendeu? Não vai dar continuidade. Então,
+    02:13:11 || o que você pode fazer é fazer de uma forma um pouco mais manual.
+    02:13:16 || Entendeu? Mas ainda assim dá, cara. Porque no final é prompt.
+    02:13:19 || É aquilo que eu falei pra vocês. O que não vai ser é rodar um comando,
+    02:13:22 || né? Eu gosto muito quando você roda um comando na
+    02:13:25 || frente de todo mundo e o negócio fica fazendo. Você fala, ó,
+    02:13:27 || você viu? Rodaram um comando. É muito bom. A gente gosta de automatizar as coisas.
+    02:13:31 || Mas nem tudo nessa vida dá pra automatizar.
+    02:13:33 || E acho muito difícil, inclusive,
+    02:13:35 || com um único comando num sistema muito complexo ainda,
+    02:13:37 || numa única interação, eu conseguir gerar esse estado todo do projeto. Entendeu?
+    02:13:44 || Entendeu? Então... Pra galera de Gemini e CLI, cara,
+    02:13:48 || trabalhe de uma forma mais organizada e manda ver.
+    02:13:57 || Ainda, tá? Porque o Gemini vai ter essa parada e aí vai mudar o jogo também.
+    02:14:05 || Fala aí, Martin.
+    02:14:09 || Fala, Wesley. Tá me ouvindo bem? Tô ouvindo bem. Show de bola.
+    02:14:15 || Primeiro prazer falar contigo, mano, que acompanho aí desde a época do Spoof Net.
+    02:14:21 || Show de bola, cara. Bom tempo aí. E, cara,
+    02:14:25 || a gente está puxando a frente de AI aqui e eu estou responsável por essa iniciativa. O que acontece?
+    02:14:32 || A gente tem uma frente de produto que usa todo o stack em Google ali,
+    02:14:36 || Agile Space, Vertex AI, Paribas AirDogs, etc.
+    02:14:40 || E temos uma outra frente que usa GitHub Compile de curso.
+    02:14:45 || O que acontece? A gente está focando muito na parte de metrificação,
+    02:14:50 || como avaliar o retorno de um LRM.
+    02:14:53 || E aí a gente está vendo alguns modelos como GEVAL, DIPEVAL, DAG, etc.
+    02:14:58 || E queria saber se você tem usado isso,
+    02:15:04 || sobre essa métrica de como avaliar um retorno. Porque, tipo,
+    02:15:08 || A gente usa muito. Cara, eu já vou te responder aqui para você.
+    02:15:11 || Aguarde algumas próximas aulas, tá?
+    02:15:16 || Que a gente vai ter a parte de avaliação.
+    02:15:21 || Uma coisa só que eu quero adiantar para alinhar a expectativa é,
+    02:15:24 || a gente tá numa disciplina de prompt,
+    02:15:25 || então a gente vai ter a parte de avaliar e fazer avaliação baseada, focado,
+    02:15:31 || por exemplo, no prompt, tá? Na parte de arquitetura, a gente vai ter uma...
+    02:15:37 || Na disciplina de arquitetura,
+    02:15:39 || a gente vai voltar para avaliação o tempo inteiro também,
+    02:15:42 || mas vai olhar para o outro prisma.
+    02:15:44 || Aí quando tiver, por exemplo, sei lá, mostrando um Google SDK, vai para avaliação,
+    02:15:49 || mas usando a parte do SDK, entendeu?
+    02:15:52 || Mas a gente vai falar sobre avaliação. Mas de forma geral,
+    02:15:55 || cara, é o resumo da história. É rodar seu prompt e ver o resultado.
+    02:16:02 || Rodar seu prompt e ver o resultado.
+    02:16:04 || E você conseguir gerenciar e rastrear as versões do seu prompt
+    02:16:07 || e gerar resultado com o seu prompt por modelo.
+    02:16:11 || E ali, no final das contas,
+    02:16:13 || você vai ter. E daí tem algumas métricas claras ali,
+    02:16:16 || né? A quantidade de acerto, tem métricas mais binárias,
+    02:16:20 || 0, 1, se ele conseguiu ou não, quando é coisa exata e coisas desse tipo.
+    02:16:23 || Mas, assim... Hoje em dia já tem bastante ferramentas que fazem essas análises,
+    02:16:29 || grande parte do resultado na análise,
+    02:16:31 || no final das contas, é avaliação baseada no prompt.
+    02:16:34 || Então, cara, tipo, pega uma ferramenta, tipo um Langsmith da vida, por exemplo,
+    02:16:41 || um prompt layer faz isso também,
+    02:16:44 || ou, cara, tem o JSpy,
+    02:16:49 || não sei se você já viu também, que ele consegue fazer essas análises, então... Cara,
+    02:16:53 || tem bastante ferramenta e eu acho que vai cada vez surgir mais ainda.
+    02:16:57 || Mas no final das contas é entender como funciona,
+    02:17:00 || quais são as métricas e bunda na cadeira e ficar rodando prompt.
+    02:17:07 || É a vida de A, cara. Antes a gente ficava debugando,
+    02:17:10 || dando F5 para ver se o código quebrava,
+    02:17:12 || agora a gente fica vendo se o prompt quebrava. É isso. O prompt é o novo código.
+    02:17:17 || Show de bola? Valeu.
+    02:17:20 || Maravilha. Fala, Yuri, cara. Você vai perguntar do Codex para mim.
+    02:17:23 || Fala a verdade. Vou, vou.
+    02:17:25 || Principalmente porque, assim, eu não quero ser chato,
+    02:17:27 || mas a gente não sabe os próximos meses,
+    02:17:29 || quanto tempo que a gente vai ficar ainda.
+    02:17:31 || Logo deve surgir uma concorrente,
+    02:17:32 || mas eu acho que ela é a única que está chegando perto de bater no Cloud Code. E eu gostaria de,
+    02:17:37 || como tu é um cara que testa bastante,
+    02:17:39 || eu considero bastante tua opinião nesse sentido.
+    02:17:40 || Eu queria, se tu tem já alguma opinião formada sobre o Codex. Cara, eu testei ele.
+    02:17:46 || Usei, mas eu não usei muito, tá? O que eu percebo hoje é que o Cloud,
+    02:17:51 || em relação a funcionalidades,
+    02:17:53 || ele é muito superior a qualquer outro CLI do mercado, tá?
+    02:17:59 || O Codex, ele teve uma baita, uma baita,
+    02:18:02 || uma baita melhora, entendeu? Uma baita melhora.
+    02:18:06 || Mas, e obviamente, com o GPT-5, também ficou muito bom. Entendeu? Então,
+    02:18:12 || os resultados realmente que eu uso... Cara,
+    02:18:14 || eu nem cogitava usar Codex antes, entendeu?
+    02:18:17 || Porque eu não gostava realmente do resultado. Hoje em dia,
+    02:18:20 || eu já percebo que os resultados dele já são muito bons e etc e tudo mais.
+    02:18:25 || Mas, cara, esses recursos, muitos deles agora que a gente viu,
+    02:18:30 || ele ainda não tem. Multi-agents é muito diferenciado,
+    02:18:33 || né? Isso aí, cara, assim, pra mim,
+    02:18:35 || virou um baita diferencial, entendeu?
+    02:18:40 || Um baita diferencial. Agora, eu
+    02:18:44 || comparando o Codex com o Gemini, cara, eu achei eles muito similares.
+    02:18:51 || A única coisa que eu percebi é que o Gemini tem bugs em alguns momentos.
+    02:18:58 || Simplesmente você está pedindo para ele fazer uma parada e está rodando e etc.
+    02:19:02 || Está indo tudo bem, chega uma hora e ele trava. E teve um bug mesmo.
+    02:19:06 || Dá para perceber que é a maturidade da ferramenta. Mas, na minha opinião...
+    02:19:12 || Ele tá pau a pau com... O Codex tá pau a pau ali com o Gemini.
+    02:19:17 || Melhorou muito, mas ainda o Cloud Code,
+    02:19:20 || ele é... Pra mim, na minha opinião, hoje,
+    02:19:24 || em relação a features e os resultados que eu tô tendo, o Cloud Code...
+    02:19:28 || tá sendo a principal ferramenta. Eu tenho o cursor, mas, cara,
+    02:19:32 || eu tô vendo que eu não tô usando quase os recursos do cursor. Eu tô usando muito,
+    02:19:36 || tipo, Command K e resolve essa linha,
+    02:19:39 || ou quando eu quero fazer uma modificação muito rápida,
+    02:19:42 || tipo, melhora esse prompt, não sei o que pra mim. Cara,
+    02:19:44 || às vezes eu tô fazendo prompt no cursor, porque o Cloud demora, ele analisa,
+    02:19:49 || faz um monte de coisa. O cursor, ele já faz rapidão, entendeu?
+    02:19:52 || Então, eu tô usando o cursor muito mais como auxiliar,
+    02:19:56 || do que necessariamente a IDE principal.
+    02:20:00 || Agora, a extensão do VSCode,
+    02:20:04 || do Codex, que você chegou a instalar,
+    02:20:08 || entendeu? Eu achei que ela está legal, e ela está funcionando bacana, e,
+    02:20:13 || cara, novamente, Cursor e etc.,
+    02:20:16 || eles vão começar a sentir cada vez mais uma pressão maior das outras caras,
+    02:20:21 || entendeu? Mas, é difícil falar, mas é incrível como um CLI,
+    02:20:27 || tá performando melhor que essas ferramentas, cara. Entendeu?
+    02:20:34 || Show? E, galera, uma coisa importante, tá?
+    02:20:37 || Não tô aqui pra fazer propaganda do Cloud Code.
+    02:20:42 || Não tô querendo que ninguém assine, não tô ganhando nada com isso.
+    02:20:46 || Teve até alguém que falou aqui, cara,
+    02:20:49 || o Cloud Code tem um plano de 20 dólares que você consegue testar,
+    02:20:52 || dá pra usar bastante ele, entendeu?
+    02:20:54 || Como eu uso extensivamente, eu pago 100 dólares e acho barato.
+    02:20:59 || E no momento que eu começar a bater em problemas
+    02:21:01 || muito complexos que eu vou começar a enfrentar,
+    02:21:03 || eu vou pagar o de 200 dólares por conta do Opus. Porém,
+    02:21:07 || eu estou trabalhando extremamente com isso,
+    02:21:10 || o dia inteiro com isso, etc. E tudo mais.
+    02:21:14 || Mas nem sempre a empresa que vocês estão vai
+    02:21:16 || querer pagar e nem sempre você vai querer, sei lá,
+    02:21:19 || gastar 200 dólares, sei lá, tipo, não sei quantos tantos do seu...
+    02:21:24 || Do seu salário sai na ferramenta de ar,
+    02:21:27 || Tipo assim, entendeu? Então, depende da realidade de cada um aí, tá? Mas,
+    02:21:33 || De forma geral, apesar dessa parada do Cloud Code, a minha dica geral, cara,
+    02:21:38 || E é o que a gente tá testando aqui na Full Cycle, na real, é o Gemini, cara.
+    02:21:43 || Entendeu? Porque ele tá muito bom.
+    02:21:46 || Tirando esses recursos de coisa, pra programar no dia a dia,
+    02:21:50 || Utilizar as coisas e etc,
+    02:21:51 || O resultado dele tá muito bom. Entendeu? Então, é essa a pegada.
+    02:21:55 || Ok. Wesley, o seguinte, a questão do cloud, eu concordo plenamente,
+    02:22:00 || A questão de qualidade de código do cloud, eu acho que nenhuma outra chega perto.
+    02:22:06 || O Gemini eu acho muito bom também, estou usando aquela versão Pro lá para estudante.
+    02:22:11 || Mas eu achei interessante de cada gente um prompt bacana pra caramba.
+    02:22:16 || E será que a gente conseguiria usar o N8n para orquestrar isso aí?
+    02:22:22 || Cara, então,
+    02:22:24 || Eu não sou um cara especialista no N8N, tá?
+    02:22:30 || Eu acho que o
+    02:22:33 || Grande ponto é, o N8N, ele é um ótimo,
+    02:22:37 || Um cara muito bom de automação, tá? Então,
+    02:22:43 || Ele consegue fazer bastante coisa e eu acho que rola bem legal.
+    02:22:49 || Nunca testei pra fazer alguma coisa desse tipo.
+    02:22:52 || O que eu não gosto do N8N e por que muitas aplicações e
+    02:22:56 || As aplicações que vocês vão desenvolver nas empresas não vão usar o N8N, tá?
+    02:23:02 || Porque tudo que você vai fazer com agentes,
+    02:23:05 || Você vai precisar de rastreabilidade, auditabilidade, gerenciamento. Por exemplo,
+    02:23:09 || Eu estou trabalhando num projeto de um escritório
+    02:23:11 || De advocacia que faz petições imigratórias.
+    02:23:16 || E nesses projetos eles têm que gerar cartas de recomendações,
+    02:23:20 || Gerar as petições e tudo mais. Tem múltiplos advogados.
+    02:23:23 || Aí tem as revisões. Aí tem os salvamentos, o versionamento,
+    02:23:29 || Quem mudou o quê, aonde mudou o quê, como mudou,
+    02:23:32 || Como que a IA fez isso, qual foi todo o caminho,
+    02:23:35 || Entendeu? Qual a gente que foi chamado,
+    02:23:37 || Com qual versão daquele prompt que gerou aquele negócio.
+    02:23:40 || Então, esses tipos de coisa,
+    02:23:41 || Um N8N, não é o papel dele. Entendeu?
+    02:23:45 || Por isso que frameworks como um LandGraph da vida,
+    02:23:48 || Como um SDK, focando ainda mais no LandGraph,
+    02:23:52 || Que ele foca muito em grafos e estrutura determinística,
+    02:23:57 || Se você tentar fazer isso com um N8N, com algo,
+    02:24:00 || Com fluxos muito complexos, aquele negócio vai virar um...
+    02:24:04 || Um troço absurdo,
+    02:24:07 || Que vai ficar impossível de gerenciar e ter as rastreabilidades, entendeu? Então,
+    02:24:12 || Acho que pra automatização é muito bacana.
+    02:24:14 || Tenho visto muita gente utilizar o N8N, inclusive pra área de DevOps,
+    02:24:19 || Porque faz muito sentido, porque é a automatização das coisas, tá?
+    02:24:23 || Mas pra desenvolvimento de agentes dentro das empresas,
+    02:24:28 || Que você vai precisar de um monte de coisa, né?
+    02:24:33 || A automação é uma coisa, né?
+    02:24:35 || Outra coisa é você ter o seu software com os seus agentes,
+    02:24:38 || Que me enxerga as suas regras de negócio, etc, tá?
+    02:24:41 || Mas, fluxos como esse que a gente viu agora aqui,
+    02:24:45 || do cloud e coisas desse tipo, provavelmente você consegue fazer com o N8n.
+    02:24:50 || O problema, provavelmente não, na realidade eu não sei se dá,
+    02:24:53 || porque o cloud usa as tools do cloud pra conseguir ler os arquivos e entender.
+    02:24:57 || O N8n não tem um prompt e as tools que o cloud tem,
+    02:25:01 || a não ser que ele chamasse o cloud, eu não sei.
+    02:25:03 || Mas não sei se daria para fazer não,
+    02:25:05 || para falar a verdade. Pensando alto aqui para você. Fechou?
+    02:25:12 || Valeu. Maravilha. Mas galera, fez sentido para vocês.
+    02:25:16 || A ideia aqui não é ficar mostrando o cloud e a automação em si,
+    02:25:20 || mas mostrar para vocês o
+    02:25:22 || quão importante é entender dos
+    02:25:27 || prompts e algumas estruturas de prompts que vocês podem usar.
+    02:25:32 || e que vocês vão aprender agora durante o curso,
+    02:25:34 || e que vocês também não vão precisar mais partir
+    02:25:37 || do zero para fazer muitas dessas coisas, tá? Então,
+    02:25:40 || eu tenho que admitir para vocês que essa
+    02:25:44 || disciplina de prompt era uma disciplina que,
+    02:25:46 || eu não digo que me incomodava, não digo que incomodava,
+    02:25:51 || me deixava muito desconfortável de como que eu iria ensinar.
+    02:25:55 || e passar prompts pra vocês nas disciplinas,
+    02:25:58 || porque não é algo prazeroso ficar digitando na frente dos outros, entendeu?
+    02:26:03 || Mas... Mas eu realmente espero que vocês estejam gostando e
+    02:26:09 || estejam realmente fazendo diferença na hora que vocês forem utilizar IA,
+    02:26:14 || porque é um negócio muito conceitual, maçante,
+    02:26:18 || é como se fosse aprender a programar de novo. Entendeu?
+    02:26:22 || Mas espero que esteja fazendo sentido aí na cabeça de vocês, porque,
+    02:26:27 || cara, sem isso já dá para perceber que qualquer coisa,
+    02:26:30 || se você não aprender isso, daqui para frente ali no curso, cara, você vai boiar total,
+    02:26:34 || porque você não vai conseguir fazer as coisas. Entendeu? Então,
+    02:26:37 || por isso que ela é uma disciplina core, super core aqui do nosso curso,
+    02:26:40 || cara. Eu prefiro que vocês aprendam prompt e não aprendam,
+    02:26:45 || sei lá, um framework para desenvolver a gente, porque framework...
+    02:26:49 || É mais fácil, de forma geral, aprender a desenvolver. Agora, prompt, cara,
+    02:26:54 || eu tenho que dizer que eu estou estudando isso faz muito tempo,
+    02:26:57 || galera, e não acaba nunca os materiais,
+    02:27:00 || a parte de gerenciamento.
+    02:27:02 || Tem muita coisa para ver também daqui para frente que
+    02:27:05 || não vai ser em escrever e a estrutura,
+    02:27:07 || mas sim como gerenciar os prompts também.
+    02:27:10 || e que também não é simples e como avaliar também, porque como não é simples, a gente
+    02:27:14 || vai continuar vendo na disciplina, mas eu acho que a
+    02:27:17 || gente chegou num ponto importante que é para
+    02:27:19 || vocês aprenderem a trabalhar e ver como que prompt
+    02:27:24 || consegue gerar resultados bacanas, e eu acho que foi
+    02:27:27 || bacana que a gente conseguiu fazer um link com algo
+    02:27:29 || que todo mundo tem uma dor de cabeça,
+    02:27:31 || que é modernizar sistemas, e o ponto de partida que
+    02:27:33 || a gente não tinha antes era ter esses documentos.
+    02:27:35 || Eu acho que eu estou organizando agora esses templates e essas coisas.
+    02:27:41 || Eu vou subir no repositório e vou passar para vocês assim que possível.
+    02:27:45 || Aí vocês conseguem já brincar e testar aí também. Fechou? Maravilha, galera?
+    02:27:54 || Então, maravilha, pessoal. Muito boa noite. Tudo de bom.
+    02:27:57 || Espero que vocês tenham gostado aí do nosso bate-papo de hoje.
+    02:27:59 || Tenho aprendido algo novo aí para vocês. Até mais, galera.

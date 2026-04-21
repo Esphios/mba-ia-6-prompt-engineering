@@ -52,6 +52,7 @@ Esse nome é importante para rastreabilidade porque:
 - O capítulo foi pensado para ambientes com coordenação explícita de agentes.
 - Parte das referências antigas citava Claude Code como coordenador principal, mas o padrão conceitual é adaptável a outros ambientes.
 - O uso de validação externa, como MCPs, sempre foi opcional e subordinado às especificações dos agentes.
+- A seção aplicada originalmente nomeada como `X.1 -Exploração e Workflow para Modernização de Legados/` foi movida para `4.1-exploracao-e-workflow-para-modernizacao-de-legados/`, pois aprofunda o mesmo tema de workflow multiagente com foco em Project State para sistemas legados.
 
 ## Contexto removido do AGENTS
 
