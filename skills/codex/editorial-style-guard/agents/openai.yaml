@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editorial Style Guard"
+  short_description: "Remove meta-narrative from course docs"
+  default_prompt: "Revise the course documentation so conceptual explanations describe the topic directly, while provenance and editorial history stay only in metadata or history files."

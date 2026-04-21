@@ -275,7 +275,7 @@ Ao fazer push de um prompt para uma plataforma externa, normalmente você envia:
 - metadados, como descrição e modelo;
 - tags auxiliares.
 
-Uma ideia importante destacada no capítulo é que o sistema pode usar hash do conteúdo para identificar versões publicadas. Isso impede reenviar exatamente o mesmo conteúdo como se fosse uma nova revisão.
+O sistema pode usar hash do conteúdo para identificar versões publicadas. Isso impede reenviar exatamente o mesmo conteúdo como se fosse uma nova revisão.
 
 Exemplo:
 

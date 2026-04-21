@@ -8,7 +8,7 @@ Cada capítulo deve seguir a mesma lógica documental:
 
 - `README.md`: visão geral do capítulo, estrutura da pasta, como estudar e como executar o que existir ali.
 - `AGENTS.md`: orientações curtas para agentes de IA que forem editar ou analisar aquele capítulo.
-- arquivo principal da aula: explicação aprofundada dos conceitos do capítulo.
+- arquivo principal do capítulo: explicação aprofundada dos conceitos.
 - `history.md`: contexto removido, decisões editoriais, nomenclaturas antigas e informações preservadas por rastreabilidade.
 
 Os nomes dos arquivos de aula variam por capítulo, por exemplo:
@@ -44,7 +44,7 @@ Pastas auxiliares relevantes:
 O fluxo recomendado é:
 
 1. Ler o `README.md` do capítulo para entender escopo e estrutura.
-2. Ler o arquivo principal da aula para estudar o conteúdo em profundidade.
+2. Ler o arquivo principal do capítulo para estudar o conteúdo em profundidade.
 3. Consultar `history.md` apenas quando precisar de contexto removido, decisões editoriais ou nomenclaturas antigas.
 4. Executar exemplos e scripts do capítulo quando fizer sentido.
 
@@ -81,4 +81,4 @@ Observações:
 
 ## Importância da raiz
 
-O objetivo da documentação da raiz não é repetir o conteúdo de cada aula em profundidade. Ela existe para manter o curso navegável, consistente e sustentável conforme novos capítulos, exemplos e skills forem sendo adicionados.
+O objetivo da documentação da raiz não é repetir o conteúdo de cada capítulo em profundidade. Ela existe para manter o curso navegável, consistente e sustentável conforme novos capítulos, exemplos e skills forem sendo adicionados.

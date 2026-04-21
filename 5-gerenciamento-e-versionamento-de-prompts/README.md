@@ -6,7 +6,7 @@ Este capítulo discute prompt como ativo versionável de engenharia. Ele é impo
 
 | Caminho | Papel |
 | --- | --- |
-| `gerenciamento-e-versionamento-de-prompts.md` | aula principal do capítulo |
+| `gerenciamento-e-versionamento-de-prompts.md` | material principal do capítulo |
 | `history.md` | memória editorial, contexto removido e decisões de organização |
 | `src/` | implementação dos agentes e utilitários de registry/LangSmith |
 | `prompts/` | prompts versionados e registry YAML |

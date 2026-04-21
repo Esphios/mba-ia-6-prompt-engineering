@@ -82,3 +82,15 @@ Esse conteúdo não foi apagado do projeto. Ele foi redistribuído assim:
 - `examples/AGENTS.md` apontava para `..\lessons.history.md`, embora a convenção atual do capítulo use `..\history.md`;
 - a documentação do capítulo misturava visão estrutural, how-to e teoria profunda em mais de um arquivo principal;
 - a relação entre `examples/` e `generic/` aparecia repetida em excesso, mas nem sempre no arquivo mais apropriado.
+
+## Complementos baseados na transcrição em 2026-04-21
+
+A transcrição `Transcript-Iniciando com Prompt Engineering.txt` foi usada como fonte para reforçar o capítulo sem alterar o arquivo bruto.
+
+Foram adicionados três exemplos complementares em `examples/`:
+
+- `9-token-budget-tradeoff.py`: estima custo relativo entre variações de prompt, alinhado ao alerta da aula sobre tokens, latência, modelo e técnicas mais caras;
+- `10-few-shot-ambiguity-audit.py`: mostra como one-shot insuficiente e many-shot ruidoso podem deixar uma classificação de log instável;
+- `11-react-evidence-trace.py`: demonstra o formato ReAct com observações vindas de evidências locais, preservando o cuidado da aula contra observações inventadas.
+
+A versão final desses complementos usa chamadas reais de LLM, mantendo o padrão da trilha `examples/` e tornando observáveis riscos práticos discutidos no transcript.

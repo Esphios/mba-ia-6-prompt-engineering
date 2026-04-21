@@ -6,7 +6,7 @@ Este capítulo trata prompt como artefato de engenharia. Ele é importante porqu
 
 | Caminho | Papel |
 | --- | --- |
-| `estrutura-basica-dos-prompts.md` | aula principal do capítulo |
+| `estrutura-basica-dos-prompts.md` | material principal do capítulo |
 | `history.md` | decisões editoriais, contexto removido e memória de reorganização |
 | `examples/` | exemplos práticos do conteúdo |
 | `AGENTS.md` | orientações curtas para agentes |
@@ -27,7 +27,7 @@ Para a explicação completa, leia `estrutura-basica-dos-prompts.md`.
 
 ## Como usar os exemplos
 
-Os exemplos desta pasta ajudam a visualizar o conteúdo da aula, sem substituir a leitura do material principal. Eles foram modelados para mostrar comparações reais de prompt, em vez de apenas imprimir textos estáticos.
+Os exemplos desta pasta ajudam a visualizar os conceitos do capítulo, sem substituir a leitura do material principal. Eles mostram comparações reais de prompt, em vez de apenas imprimir textos estáticos.
 
 ## Importância do capítulo
 

@@ -7,7 +7,7 @@ Este diretório corresponde ao capítulo sobre versionamento, registry e testes 
 ## Orientações para agentes
 
 - Preserve materiais do capítulo em pt-BR.
-- Trate `gerenciamento-e-versionamento-de-prompts.md` como a aula principal.
+- Trate `gerenciamento-e-versionamento-de-prompts.md` como o material principal.
 - Use `README.md` para estrutura, setup, how-to e importância do capítulo.
 - Use `history.md` para decisões editoriais, contexto removido e observações antigas.
 - Preserve a separação entre `src/`, `prompts/` e `tests/`.

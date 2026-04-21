@@ -6,7 +6,7 @@ Este capítulo reúne a base conceitual que sustenta decisões de Prompt Enginee
 
 | Caminho | Papel |
 | --- | --- |
-| `conceitos-importantes.md` | aula principal do capítulo |
+| `conceitos-importantes.md` | material principal do capítulo |
 | `history.md` | detalhes temporais, exemplos removidos e contexto editorial |
 | `examples/` | scripts que ilustram os conceitos |
 | `AGENTS.md` | orientações curtas para agentes |
@@ -27,7 +27,7 @@ Para a explicação completa, leia `conceitos-importantes.md`.
 
 ## Como usar os exemplos
 
-Os exemplos existem para tornar visíveis decisões de arquitetura e operação. Eles não substituem a aula principal.
+Os exemplos existem para tornar visíveis decisões de arquitetura e operação. Eles não substituem o material principal.
 
 ```powershell
 python .\examples\1-context-window-budget.py

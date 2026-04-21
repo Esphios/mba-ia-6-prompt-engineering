@@ -1,6 +1,6 @@
 # `examples/` - Estruturação de Prompts
 
-Esta pasta reúne exemplos executáveis derivados diretamente de `..\estrutura-basica-dos-prompts.md`.
+Esta pasta reúne exemplos executáveis alinhados a `..\estrutura-basica-dos-prompts.md`.
 
 O objetivo do portfólio é seguir um padrão mais próximo do capítulo 1: comparar prompts reais, executar as variantes contra um LLM e tornar observável por que a estrutura do prompt muda o resultado.
 

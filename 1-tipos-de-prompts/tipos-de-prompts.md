@@ -15,6 +15,8 @@ Em termos pedagógicos, a progressão faz sentido porque cada técnica introduz 
 - encadear etapas;
 - decompor problemas maiores em partes menores.
 
+Três cuidados aparecem em várias técnicas do capítulo: estruturas mais elaboradas aumentam custo e latência, exemplos em excesso podem criar ambiguidade, e fluxos ReAct só são confiáveis quando as observações vêm de evidências reais.
+
 ## Mapa conceitual das técnicas
 
 | Técnica | Mecanismo principal | Quando tende a ajudar |
@@ -90,6 +92,7 @@ Limitações:
 - oferece menos controle sobre formato e estilo;
 - tende a oscilar mais em tarefas complexas;
 - pequenas mudanças no enunciado podem alterar bastante o resultado.
+- a troca de modelo pode alterar custo, latência e verbosidade mesmo quando o prompt é igual.
 
 Exemplo:
 
@@ -118,6 +121,7 @@ Limitações:
 - a qualidade depende fortemente da qualidade dos exemplos;
 - o custo em tokens cresce rápido;
 - exemplos excessivos ou conflitantes podem introduzir ambiguidade.
+- exemplos demais podem enviesar ou tornar instável uma classificação que parecia simples.
 
 Exemplo:
 
@@ -126,6 +130,8 @@ Exemplo:
 - few-shot: mostrar dois ou três exemplos cobrindo bugs reais, code smell e problema de performance
 
 Nesse caso, os exemplos ensinam não só o formato do JSON, mas também o nível de detalhe esperado.
+
+Para observar esse risco, rode `examples/10-few-shot-ambiguity-audit.py`. O script compara um exemplo insuficiente, um conjunto coerente e um conjunto ruidoso de exemplos para a mesma tarefa de classificação de logs.
 
 ## Técnicas baseadas em raciocínio explícito
 
@@ -322,6 +328,10 @@ As técnicas podem ser comparadas por cinco dimensões recorrentes:
 - necessidade de estruturação explícita.
 
 Não existe técnica universalmente melhor. Em produção, muitas vezes a melhor escolha é a técnica mais simples que ainda entrega qualidade suficiente.
+
+Para tangibilizar essa comparação, rode `examples/9-token-budget-tradeoff.py`. Ele usa uma estimativa local simples para mostrar como zero-shot, few-shot, Chain of Thought e self-consistency podem ter custos relativos muito diferentes para uma tarefa pequena.
+
+Para ReAct, rode também `examples/11-react-evidence-trace.py`. Ele força o modelo a usar o formato Thought/Action/Observation sobre evidências locais de código, schema e log para chegar a uma hipótese auditável.
 
 ## Síntese
 

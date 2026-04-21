@@ -6,10 +6,11 @@ Este capítulo apresenta o repertório base de técnicas de prompting usado ao l
 
 | Caminho               | Papel                                                                           |
 | --------------------- | ------------------------------------------------------------------------------- |
-| `tipos-de-prompts.md` | aula principal, com explicação conceitual das técnicas                          |
-| `examples/`           | trilha didática, mais próxima da sequência original da aula                     |
+| `tipos-de-prompts.md` | material principal, com explicação conceitual das técnicas                      |
+| `examples/`           | trilha didática, com demonstrações diretas das técnicas                         |
 | `generic/`            | trilha reutilizável, com CLI, advisor e scripts parametrizados                  |
 | `utils.py`            | utilitário compartilhado da trilha `examples/`                                  |
+| `Transcript-Iniciando com Prompt Engineering.txt` | transcrição preservada para consulta e auditoria |
 | `history.md`          | contexto editorial, nomes antigos e conteúdo retirado dos documentos principais |
 | `AGENTS.md`           | instruções operacionais curtas para agentes                                     |
 
@@ -33,11 +34,17 @@ Comece por `tipos-de-prompts.md` para entender as técnicas. Depois escolha a tr
 - `examples/` para acompanhar a progressão didática do capítulo;
 - `generic/` para reaproveitar as técnicas em problemas novos.
 
+A trilha `examples/` também inclui exercícios complementares para observar riscos práticos:
+
+- estimativa de custo relativo entre técnicas;
+- auditoria de ambiguidade em one-shot/few-shot;
+- trace ReAct com evidências locais.
+
 ## Como navegar entre as trilhas
 
 As duas pastas não são duplicatas simples.
 
-- `examples/` prioriza clareza pedagógica, nomes históricos dos scripts e execução direta.
+- `examples/` prioriza clareza pedagógica, exemplos curtos e execução direta.
 - `generic/` prioriza reuso, parametrização e uma interface central para listar, sugerir e executar técnicas.
 
 Essa distinção precisa ficar explícita porque o mesmo nome conceitual aparece em ambas as trilhas, mas com intenções diferentes.
@@ -73,6 +80,14 @@ python .\examples\5-SoT.py
 python .\examples\6-ReAct.py
 python .\examples\7-Prompt-channing.py
 python .\examples\8-Least-to-most.py
+```
+
+Para rodar exercícios de comparação prática:
+
+```powershell
+python .\examples\9-token-budget-tradeoff.py
+python .\examples\10-few-shot-ambiguity-audit.py
+python .\examples\11-react-evidence-trace.py
 ```
 
 Para reaproveitar a trilha genérica, o ponto de entrada principal é:

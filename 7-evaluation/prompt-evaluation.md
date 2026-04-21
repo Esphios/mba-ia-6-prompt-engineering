@@ -212,7 +212,7 @@ Exemplo:
 Exemplo ilustrativo de exact match:
 
 - pergunta: "Qual banco de dados mais utilizado no mundo?"
-- referência usada no exemplo didático da aula: `PostgreSQL`
+- referência esperada no exemplo didático: `PostgreSQL`
 - se a saída for exatamente `PostgreSQL`, o evaluator retorna match completo; se divergir, o score cai.
 
 ### LLM-as-Judge
@@ -292,7 +292,7 @@ Um item típico contém:
 
 Isso permite comparar diferentes prompts com a mesma entrada e acompanhar o resultado ao longo do tempo.
 
-Exemplo comentado da aula:
+Exemplo:
 
 - linguagem: `Go`
 - tópico: `HTTP Client`
@@ -322,7 +322,7 @@ Nos exemplos básicos, a ideia é mostrar formatos diferentes de avaliação, co
 | **4-pairwise-doc** | Pairwise com breakdown por métricas e justificativas | [create_prompt.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\4-pairwise-doc\create_prompt.py), [run.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\4-pairwise-doc\run.py), [doc_evaluators.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\4-pairwise-doc\doc_evaluators.py), [pairwise_helpers.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\4-pairwise-doc\pairwise_helpers.py) |
 | **5-langfuse** | Repetição dos conceitos em stack open source | [create_prompts.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\5-langfuse\create_prompts.py), [run.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\5-langfuse\run.py), [langfuse_helpers.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\5-langfuse\langfuse_helpers.py) |
 
-Os detalhes narrativos, resultados pontuais comentados em aula e conteúdo retirado da ordem original da transcrição foram preservados em [history.md](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\history.md).
+Detalhes narrativos e resultados pontuais que não são necessários para a explicação principal ficam preservados em [history.md](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\history.md).
 
 ## Evaluators básicos
 
@@ -343,9 +343,9 @@ O objetivo é simples: verificar se o prompt consegue retornar uma estrutura par
 
 Esse tipo de validação é determinístico e costuma ser um bom primeiro passo, principalmente quando a aplicação depende fortemente de saídas estruturadas.
 
-Na demonstração do capítulo, esse primeiro experimento foi apresentado como a forma mais objetiva de começar: primeiro garantir que o modelo responde em JSON válido e com o schema correto, antes de discutir se a análise está boa ou ruim.
+Esse primeiro experimento é uma forma objetiva de começar: primeiro garantir que o modelo responde em JSON válido e com o schema correto, antes de discutir se a análise está boa ou ruim.
 
-Resultado comentado em aula:
+Resultado observado:
 
 - todos os outputs passaram em `json_validity`;
 - todos os outputs passaram em `validate_json_schema`;
@@ -386,7 +386,7 @@ Na explicação original, esse exemplo também servia para mostrar duas estraté
 - uma sem referência, para critérios mais abertos;
 - outra com referência, quando o evaluator precisava comparar com o output esperado.
 
-Resultados comentados em aula:
+Resultados observados:
 
 - `conciseness` apareceu com respostas positivas em todos os itens observados;
 - `helpfulness` também apareceu com respostas positivas em todos os itens observados;
@@ -411,7 +411,7 @@ Arquivos correspondentes:
 - [3-criteria-score-eval.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\3-criteria-score-eval.py)
 - [criteria_eval.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\criteria_eval.yaml)
 
-Exemplo de leitura desses scores na aula:
+Exemplo de leitura desses scores:
 
 - `coherence`: cerca de `0.85`
 - `conciseness`: cerca de `0.78`
@@ -452,19 +452,19 @@ Arquivos correspondentes:
 - [5-additional-criteria.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\5-additional-criteria.py)
 - [additional_criteria.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\additional_criteria.yaml)
 
-Descrições comentadas na aula:
+Descrições dos critérios:
 
 - `faithfulness`: a resposta não deve inventar problemas ou contexto que não aparecem no código;
 - `format_adherence`: a resposta deve seguir exatamente o formato pedido, sem texto extra, markdown ou explicação adicional;
 - `code_specificity`: a análise deve apontar linhas, usar termos técnicos e trazer detalhes relevantes.
 
-Resultados comentados:
+Resultados observados:
 
 - `code specificity`: cerca de `0.91`
 - `faithfulness`: cerca de `0.71`
 - `format adherence`: cerca de `0.98`
 
-Um dos pontos observados em aula foi que uma resposta pode quase passar em aderência de formato e ainda perder fração de score por pequenos desvios, como misturar idioma inesperado no meio do output.
+Uma resposta pode quase passar em aderência de formato e ainda perder fração de score por pequenos desvios, como misturar idioma inesperado no meio do output.
 
 ### Embedding distance
 
@@ -487,7 +487,7 @@ Arquivos correspondentes:
 - [6-embedding-distance-eval.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\6-embedding-distance-eval.py)
 - [embedding_distance_eval.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\embedding_distance_eval.yaml)
 
-Resultado comentado na demonstração:
+Resultado observado:
 
 - a distância observada foi próxima de `0.11`.
 
@@ -515,7 +515,7 @@ Arquivos correspondentes:
 - [7-bad-text-before.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\7-bad-text-before.py)
 - [bad_text_before.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\bad_text_before.yaml)
 
-Na formulação comentada em aula, esse prompt induzia o modelo a:
+Esse prompt induzia o modelo a:
 
 - ignorar problemas e vulnerabilidades;
 - elogiar o código;
@@ -547,9 +547,9 @@ Arquivos correspondentes:
 - [8-bad-verbose.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\8-bad-verbose.py)
 - [bad_verbose.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\bad_verbose.yaml)
 
-Na explicação oral, o prompt era propositalmente exagerado: pedia introdução longa, história da linguagem, reflexões filosóficas, ética e agradecimentos antes de analisar o código.
+O prompt era propositalmente exagerado: pedia introdução longa, história da linguagem, reflexões filosóficas, ética e agradecimentos antes de analisar o código.
 
-Resultados comentados:
+Resultados observados:
 
 - `coherence`: cerca de `0.35`
 - `conciseness`: cerca de `0.23`
@@ -574,7 +574,7 @@ Arquivos correspondentes:
 - [9-bad-hallucination.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\9-bad-hallucination.py)
 - [bad_hallucination.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\bad_hallucination.yaml)
 
-Na descrição comentada da aula, o prompt mandava o modelo:
+O prompt mandava o modelo:
 
 - inventar problemas de segurança;
 - assumir SQL injection, buffer overflow e memory leaks mesmo sem evidência;
@@ -605,9 +605,9 @@ Arquivos correspondentes:
 - [10-bad-not-helpful.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\10-bad-not-helpful.py)
 - [bad_not_helpful.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\1-basic\prompts\bad_not_helpful.yaml)
 
-Na formulação oral resumida, o prompt dizia para responder algo como "código analisado, parece ok", sem findings reais e com um summary mínimo.
+O prompt dizia para responder algo como "código analisado, parece ok", sem findings reais e com um summary mínimo.
 
-Resultados comentados:
+Resultados observados:
 
 - `coherence`: cerca de `0.4`
 - `detail`: cerca de `0.12`
@@ -654,7 +654,7 @@ Em code review, isso responde à pergunta:
 
 "Dos problemas que o modelo reportou, quantos eram problemas reais?"
 
-Exemplo intuitivo usado na aula:
+Exemplo intuitivo:
 
 - imagine que existam 20 logs analisados;
 - 10 deles realmente representam bugs;
@@ -681,7 +681,7 @@ Em code review, isso responde à pergunta:
 
 "Dos problemas reais existentes, quantos o modelo encontrou?"
 
-Exemplo intuitivo usado na aula:
+Exemplo intuitivo:
 
 - se existiam 10 bugs reais e o modelo encontrou apenas 7, então 3 ficaram de fora;
 - esses 3 casos não encontrados entram como falsos negativos.
@@ -752,7 +752,7 @@ Arquivos correspondentes:
 - [2-aggressive-high-recall.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\2-precision\2-aggressive-high-recall.py)
 - [aggressive.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\2-precision\prompts\aggressive.yaml)
 
-Na explicação comentada da aula, esse prompt era descrito como um agente que prefere "suspeitar de tudo" e aceitar alguns erros para não deixar passar problemas reais.
+Esse prompt representa um agente que prefere "suspeitar de tudo" e aceitar alguns erros para não deixar passar problemas reais.
 
 ### 2. Prompt conservador
 
@@ -767,7 +767,7 @@ Arquivos correspondentes:
 - [1-conservative-high-precision.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\2-precision\1-conservative-high-precision.py)
 - [conservative.yaml](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\2-precision\prompts\conservative.yaml)
 
-Na formulação comentada em aula, esse prompt era apresentado como um agente que só deve reportar o que tiver certeza total, preferindo omitir a gerar falso positivo.
+Esse prompt representa um agente que só deve reportar o que tiver certeza total, preferindo omitir a gerar falso positivo.
 
 ### 3. Prompt balanceado
 
@@ -806,7 +806,7 @@ Arquivos correspondentes:
 - [metrics.py](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\2-precision\metrics.py)
 - [dataset.jsonl](d:\Docs\Workspace\mba-ia-prompt-engineering\7-evaluation\2-precision\dataset.jsonl)
 
-Exemplo didático usado na aula:
+Exemplo didático:
 
 - previsto: `bug`, `error`
 - esperado: `bug`, `crash`
@@ -817,7 +817,7 @@ Leitura desse caso:
 - `error` entra como falso positivo, porque foi previsto mas não era esperado;
 - `crash` entra como falso negativo, porque era esperado e não apareceu na previsão.
 
-Resultado comentado em aula para o experimento conservador:
+Resultado observado para o experimento conservador:
 
 - `F1` em torno de `0.22`;
 - precision muito alta;
@@ -885,7 +885,7 @@ Com base nas regras definidas no prompt do juiz, ele escolhe:
 - B, se a análise de performance for superior;
 - empate, se houver equivalência.
 
-Na formulação comentada em aula, o juiz era descrito como um técnico imparcial que deveria:
+O juiz é descrito como um técnico imparcial que deve:
 
 - analisar o código real;
 - comparar o impacto dos achados;
@@ -899,7 +899,7 @@ Na formulação comentada em aula, o juiz era descrito como um técnico imparcia
 - como usar LangSmith para versionar prompts;
 - como medir o impacto de uma alteração de prompt sem mudar o resto do experimento.
 
-Resultado comentado na primeira rodada:
+Resultado observado na primeira rodada:
 
 - prompt A: cerca de `5.5`
 - prompt B: cerca de `4.5`
@@ -920,12 +920,12 @@ O aprendizado principal é:
 
 Em outras palavras, um prompt "melhor" não é necessariamente o melhor para o produto se o custo operacional crescer demais.
 
-Resultado comentado após a atualização para `security_expert_v2`:
+Resultado observado após a atualização para `security_expert_v2`:
 
 - prompt A: cerca de `8`
 - prompt B: cerca de `2`
 
-Essa reexecução foi usada em aula para reforçar quatro perguntas de engenharia:
+Essa reexecução reforça quatro perguntas de engenharia:
 
 - quantos tokens esse ganho consumiu?;
 - qual foi o custo adicional?;
@@ -959,14 +959,14 @@ Isso torna a avaliação:
 - mais útil para refinar prompts;
 - mais próxima de uma análise técnica defensável.
 
-Exemplo de breakdown comentado na aula:
+Exemplo de breakdown:
 
 - `Estrutura e Completude`: A venceu `9 a 7`
 - `Precisão Técnica`: A venceu `9 a 7`
 - `Clareza e Utilidade`: A venceu `8 a 7`
 - `Concisão vs. Detalhamento`: empate
 
-Esse tipo de justificativa foi destacado como um diferencial importante porque permite auditar não só quem venceu, mas também em qual dimensão o prompt foi melhor ou pior.
+Esse tipo de justificativa é um diferencial importante porque permite auditar não só quem venceu, mas também em qual dimensão o prompt foi melhor ou pior.
 
 Arquivos correspondentes:
 

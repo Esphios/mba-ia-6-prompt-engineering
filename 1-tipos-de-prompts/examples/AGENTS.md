@@ -16,4 +16,4 @@ Esta pasta contém a trilha didática tradicional do capítulo 1. Os scripts aqu
 
 - Os scripts desta pasta usam `..\utils.py` como utilitário compartilhado.
 - `7-Prompt-channing.py` grava `prompt_chaining_result.md`.
-- Os nomes dos scripts desta trilha preservam a convenção original da aula, incluindo capitalização e hífens como em `3-CoT.py` e `7-Prompt-channing.py`.
+- Os nomes dos scripts desta trilha mantêm uma convenção estável, incluindo capitalização e hífens como em `3-CoT.py` e `7-Prompt-channing.py`.

@@ -7,7 +7,7 @@ Este diretório corresponde à seção 4.1 sobre exploração de legados e workf
 ## Orientações para agentes
 
 - Preserve materiais do capítulo em pt-BR.
-- Trate `exploracao-e-workflow-para-modernizacao-de-legados.md` como a aula principal.
+- Trate `exploracao-e-workflow-para-modernizacao-de-legados.md` como o material principal.
 - Preserve `Aula.html` como transcrição original, salvo pedido explícito para normalizá-la.
 - Use `README.md` para estrutura, navegação e comandos de exemplo.
 - Use `history.md` para registrar decisões editoriais, detalhes temporais e contexto removido.

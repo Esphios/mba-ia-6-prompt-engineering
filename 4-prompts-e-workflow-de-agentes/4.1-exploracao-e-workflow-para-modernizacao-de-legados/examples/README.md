@@ -1,6 +1,6 @@
 # Exemplos Executáveis
 
-Esta pasta contém exemplos tangíveis para estudar a seção 4.1. Os scripts usam um cenário fictício de monolito CRM legado para demonstrar conceitos da aula com prompts, artefatos, métricas e validação.
+Esta pasta contém exemplos tangíveis para estudar a seção 4.1. Os scripts usam um cenário fictício de monolito CRM legado para demonstrar conceitos de Project State com prompts, artefatos, métricas e validação.
 
 ## Como executar
 
@@ -17,7 +17,7 @@ Os exemplos 2, 3 e 4 geram artefatos em `examples/generated/`. Essa pasta é rec
 
 ## Lista de exemplos
 
-| Script | Conceito da aula | O que torna o conceito observável |
+| Script | Conceito | O que torna o conceito observável |
 | --- | --- | --- |
 | `1-architecture-report-prompt.py` | Prompt vago versus prompt estruturado para Project State | Audita critérios do prompt e, opcionalmente, compara respostas reais de LLM |
 | `2-project-state-artifact-builder.py` | Orquestrador, manifesto e dependência entre relatórios | Gera `manifest.json`, relatório arquitetural, dependências, componentes e overview |

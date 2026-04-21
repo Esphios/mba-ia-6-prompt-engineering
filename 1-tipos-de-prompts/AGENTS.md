@@ -7,7 +7,7 @@ Este diretório corresponde ao capítulo introdutório de técnicas de prompting
 ## Orientações para agentes
 
 - Preserve materiais do capítulo em pt-BR.
-- Trate `tipos-de-prompts.md` como a aula principal.
+- Trate `tipos-de-prompts.md` como o material principal.
 - Use `README.md` para estrutura, uso e importância do capítulo.
 - Use `history.md` para registrar contexto removido, reorganizações e nomenclaturas antigas.
 - Não descreva `examples/` e `generic/` como duplicatas idênticas.

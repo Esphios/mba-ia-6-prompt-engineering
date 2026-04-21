@@ -42,7 +42,7 @@ Use `history.md` para:
 
 ## Artefatos desta pasta
 
-Esta pasta não contém apenas a transcrição reorganizada. Ela também inclui os artefatos práticos citados ao longo do material, que ajudam a conectar a explicação conceitual com exemplos reais de especificação:
+Esta pasta combina explicação conceitual e artefatos práticos. Esses arquivos ajudam a conectar a estrutura de prompts com exemplos reais de especificação:
 
 | Artefato                                    | Papel no capítulo                                                      |
 | ------------------------------------------- | ---------------------------------------------------------------------- |
@@ -82,7 +82,7 @@ O ponto mais importante é a clareza. Muitas vezes, a dificuldade em escrever um
 
 ## Exemplo: agente de auditoria de dependências
 
-O exemplo discutido nesta seção está representado de forma concreta no arquivo `agents/dependency-auditor.md`, que transforma a estrutura conceitual do vídeo em uma especificação operacional de agente.
+O exemplo desta seção está representado de forma concreta no arquivo `agents/dependency-auditor.md`, que transforma a estrutura conceitual em uma especificação operacional de agente.
 
 ### Persona e escopo
 

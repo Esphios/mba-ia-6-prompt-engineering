@@ -6,7 +6,7 @@ Esta subseção do capítulo 4 mostra como usar Prompt Engineering para iniciar 
 
 | Caminho | Papel |
 | --- | --- |
-| `exploracao-e-workflow-para-modernizacao-de-legados.md` | aula principal reorganizada para estudo |
+| `exploracao-e-workflow-para-modernizacao-de-legados.md` | material principal para estudo |
 | `Aula.html` | transcrição original com timestamps |
 | `history.md` | memória editorial e contexto preservado |
 | `examples/` | exemplos executáveis do workflow e dos artefatos de Project State |
@@ -28,7 +28,7 @@ Para a explicação completa, leia `exploracao-e-workflow-para-modernizacao-de-l
 
 ## Como usar os exemplos
 
-Os exemplos usam um cenário fictício de monolito CRM legado para demonstrar conceitos da aula com comportamento observável. A maioria usa apenas biblioteca padrão do Python; o primeiro também pode chamar um LLM via LangChain/OpenAI quando `RUN_LLM=1` e `OPENAI_API_KEY` estiverem definidos.
+Os exemplos usam um cenário fictício de monolito CRM legado para demonstrar conceitos de Project State com comportamento observável. A maioria usa apenas biblioteca padrão do Python; o primeiro também pode chamar um LLM via LangChain/OpenAI quando `RUN_LLM=1` e `OPENAI_API_KEY` estiverem definidos.
 
 ```powershell
 python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\1-architecture-report-prompt.py"

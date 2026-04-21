@@ -1,12 +1,12 @@
 # `examples/` - Trilha Didática
 
-Esta pasta contém a trilha mais próxima da aula original do capítulo 1. Os scripts aqui são demonstrações diretas das técnicas, com menos parametrização e mais foco em clareza conceitual.
+Esta pasta contém a trilha didática do capítulo 1. Os scripts aqui são demonstrações diretas das técnicas, com menos parametrização e mais foco em clareza conceitual.
 
 ## Quando usar esta pasta
 
 Use `examples/` quando o objetivo for:
 
-- acompanhar a sequência pedagógica da aula;
+- acompanhar a progressão pedagógica das técnicas;
 - comparar técnicas de forma direta;
 - inspecionar exemplos curtos antes de partir para uma versão mais reutilizável.
 
@@ -26,6 +26,9 @@ Se a intenção for reaproveitar as técnicas com tarefas arbitrárias, a pasta 
 | ReAct | `6-ReAct.py` |
 | Prompt Chaining | `7-Prompt-channing.py` |
 | Least-to-Most | `8-Least-to-most.py` |
+| Custo relativo de técnicas | `9-token-budget-tradeoff.py` |
+| Ambiguidade em exemplos | `10-few-shot-ambiguity-audit.py` |
+| Trace ReAct com evidências | `11-react-evidence-trace.py` |
 
 ## Como executar
 
@@ -35,8 +38,17 @@ python .\examples\3-CoT.py
 python .\examples\7-Prompt-channing.py
 ```
 
+Para observar custo relativo, ambiguidade em exemplos e investigação baseada em evidências:
+
+```powershell
+python .\examples\9-token-budget-tradeoff.py
+python .\examples\10-few-shot-ambiguity-audit.py
+python .\examples\11-react-evidence-trace.py
+```
+
 ## Observações
 
 - Esta trilha usa `..\utils.py` para formatação de saída.
 - `7-Prompt-channing.py` grava `prompt_chaining_result.md`.
-- Os nomes dos scripts preservam a convenção histórica da aula, inclusive capitalização e hífens.
+- Os nomes dos scripts mantêm uma convenção estável, inclusive capitalização e hífens.
+- Os scripts de custo, ambiguidade e ReAct ajudam a observar riscos que aparecem em prompts mais elaborados.

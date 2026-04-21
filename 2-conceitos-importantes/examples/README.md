@@ -1,8 +1,8 @@
 # Exemplos do Capítulo 2
 
-Esta pasta reúne exemplos executáveis derivados de [conceitos-importantes.md](D:/Docs/Workspace/mba-ia-prompt-engineering/2-conceitos-importantes/conceitos-importantes.md).
+Esta pasta reúne exemplos executáveis alinhados a [conceitos-importantes.md](D:/Docs/Workspace/mba-ia-prompt-engineering/2-conceitos-importantes/conceitos-importantes.md).
 
-Como os tópicos do capítulo podem ser demonstrados com scripts curtos em Python, o portfólio foi convertido de Markdown para Python com biblioteca padrão. Cada arquivo imprime um cenário didático e a leitura prática do conceito.
+Os tópicos do capítulo funcionam bem como scripts curtos em Python com biblioteca padrão. Cada arquivo imprime um cenário didático e a leitura prática do conceito.
 
 ## Como executar
 

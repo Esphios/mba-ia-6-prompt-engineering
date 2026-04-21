@@ -1,6 +1,6 @@
 # Tipos de Prompt - Versões Genéricas
 
-Esta pasta reúne versões genéricas das técnicas apresentadas no capítulo 1. Os scripts foram pensados para reaproveitamento com tarefas diferentes, com menos acoplamento aos exemplos originais e com uma implementação mais fiel quando a técnica exige múltiplas etapas.
+Esta pasta reúne versões genéricas das técnicas apresentadas no capítulo 1. Os scripts priorizam reaproveitamento com tarefas diferentes, menor acoplamento a exemplos específicos e implementação mais explícita quando a técnica exige múltiplas etapas.
 
 ## Papel desta pasta
 
@@ -11,7 +11,7 @@ Use `generic/` quando o objetivo for:
 - pedir sugestão de técnica antes da execução;
 - transformar o capítulo em kit prático, e não apenas em demonstração.
 
-Se a intenção for acompanhar a sequência da aula com scripts mais diretos, prefira `..\examples\`.
+Se a intenção for estudar demonstrações diretas antes de parametrizar tarefas, prefira `..\examples\`.
 
 ## Visão geral
 
@@ -106,7 +106,7 @@ Utilitário compartilhado desta trilha, separado de `..\utils.py`.
 
 ## Diferenças em relação à trilha didática
 
-- Aqui a prioridade é reuso, não fidelidade à narrativa da aula.
+- Aqui a prioridade é reuso e parametrização.
 - Alguns scripts implementam de forma mais explícita a natureza multi-etapas da técnica.
 - `prompt_runner.py` e `suggest_prompt_technique.py` não têm equivalentes na trilha `examples/`.
 

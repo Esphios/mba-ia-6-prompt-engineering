@@ -16,6 +16,6 @@ Esta raiz funciona como índice do curso. Ao trabalhar aqui, priorize organizaç
 ## Estrutura esperada por capítulo
 
 - `README.md`: estrutura, how-to e importância do capítulo.
-- arquivo principal da aula: conceitos em profundidade.
+- arquivo principal do capítulo: conceitos em profundidade.
 - `history.md`: contexto histórico e conteúdo removido.
 - `AGENTS.md`: instruções operacionais curtas para agentes.

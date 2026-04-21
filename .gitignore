@@ -30,6 +30,7 @@ htmlcov/
 .mypy_cache/
 .pytest_cache/
 .cache/
+.codex/
 *.orig
 *.rej
 *.ipynb_checkpoints/

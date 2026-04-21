@@ -135,7 +135,7 @@ flowchart TD
     F -- Não --> G[Resposta expandida]
 ```
 
-Os quatro blocos didáticos apresentados na aula são:
+ITER-RETGEN pode ser entendido em quatro blocos didáticos:
 
 - `Draft`: cria a primeira resposta com lacunas explícitas.
 - `Query`: transforma lacunas em itens de investigação.
@@ -144,7 +144,7 @@ Os quatro blocos didáticos apresentados na aula são:
 
 ## Relação entre teoria e implementação atual
 
-Nem toda técnica discutida na aula virou um script dedicado neste capítulo. O estado atual da pasta é este:
+Nem toda técnica conceitual tem um script dedicado neste capítulo. A relação entre conceito e implementação é esta:
 
 | Conceito | Situação no capítulo atual |
 | --- | --- |

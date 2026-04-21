@@ -1,18 +1,18 @@
 # Exploração e Workflow para Modernização de Legados
 
-## Visão geral da aula
+## Visão geral
 
-Esta aula mostra como Prompt Engineering pode ser aplicado ao início de um processo de modernização de sistemas legados. O objetivo não é apenas "escrever prompts", mas entender o que é possível construir com prompts quando eles viram workflow, agentes especialistas, orquestração e relatórios técnicos.
+Prompt Engineering pode ser aplicado ao início de um processo de modernização de sistemas legados. O objetivo não é apenas "escrever prompts", mas entender o que é possível construir com prompts quando eles viram workflow, agentes especialistas, orquestração e relatórios técnicos.
 
-O foco central é o **Project State**: um raio-X do sistema atual antes de qualquer estratégia de modernização. O professor reforça que modernizar sem esse estado é como tentar tratar um paciente sem exames. Pode até haver intuição, experiência e histórico, mas a estratégia fica frágil porque depende de informação parcial.
+O foco central é o **Project State**: um raio-X do sistema atual antes de qualquer estratégia de modernização. Modernizar sem esse estado é como tentar tratar um paciente sem exames. Pode até haver intuição, experiência e histórico, mas a estratégia fica frágil porque depende de informação parcial.
 
-A aula também deixa um alerta importante: IA tornou esse tipo de exploração muito mais acessível, mas não tornou o problema trivial. Sistemas grandes continuam tendo acoplamento, regras de negócio escondidas, dependências antigas, documentação desatualizada, limite de contexto, output limitado e ambiguidade.
+IA tornou esse tipo de exploração muito mais acessível, mas não tornou o problema trivial. Sistemas grandes continuam tendo acoplamento, regras de negócio escondidas, dependências antigas, documentação desatualizada, limite de contexto, output limitado e ambiguidade.
 
 ## Por que modernização de legado é difícil
 
 A modernização não tem uma fórmula única. Cada projeto tem um histórico, uma arquitetura, uma stack, um conjunto de restrições, uma equipe e um risco diferente. Se existisse uma receita simples, todos os sistemas já estariam modernizados.
 
-Mesmo assim, a aula apresenta um fluxo recorrente:
+Mesmo assim, há um fluxo recorrente:
 
 1. Entender o estado atual do sistema.
 2. Formular uma estratégia de modernização.
@@ -22,11 +22,11 @@ Mesmo assim, a aula apresenta um fluxo recorrente:
 6. Avaliar o que deu certo ou errado.
 7. Repetir o ciclo até substituir, decompor ou aposentar partes do legado.
 
-O professor destaca que muitos problemas aparecem quando a equipe pula ou subestima o primeiro passo. A estratégia parece boa na cabeça, mas falha no primeiro contato com a realidade: aparece um acoplamento não mapeado, uma regra de negócio escondida, uma dependência antiga, uma integração que ninguém lembrava ou uma parte do sistema que só um desenvolvedor antigo entendia.
+Muitos problemas aparecem quando a equipe pula ou subestima o primeiro passo. A estratégia parece boa na cabeça, mas falha no primeiro contato com a realidade: aparece um acoplamento não mapeado, uma regra de negócio escondida, uma dependência antiga, uma integração que ninguém lembrava ou uma parte do sistema que só um desenvolvedor antigo entendia.
 
 ### Exemplo: monolito para microserviços
 
-Um exemplo usado na aula é a decomposição de um monolito grande em microserviços.
+Um exemplo comum é a decomposição de um monolito grande em microserviços.
 
 Em um desenho ideal, cada microserviço tende a ter seu próprio banco de dados. Mas, em um monolito legado, normalmente existe um banco compartilhado. Migrar direto para microserviços com bancos separados pode exigir reestruturação de dados, migração complexa, mudança de integrações e alteração de regras de negócio.
 
@@ -41,7 +41,7 @@ Essa arquitetura intermediária não é necessariamente o destino final. Ela exi
 
 ## Project State: o raio-X do projeto
 
-Project State é o conjunto de documentos que descreve o estado atual do sistema por várias perspectivas. O professor também menciona que empresas podem chamar isso de dossiê, bundle, project package ou pacote do projeto. O nome importa menos do que a ideia: documentar o que existe antes de decidir o que mudar.
+Project State é o conjunto de documentos que descreve o estado atual do sistema por várias perspectivas. Algumas empresas chamam isso de dossiê, bundle, project package ou pacote do projeto. O nome importa menos do que a ideia: documentar o que existe antes de decidir o que mudar.
 
 Um bom Project State ajuda a responder:
 
@@ -59,13 +59,13 @@ Um bom Project State ajuda a responder:
 - que partes podem ser modernizadas primeiro;
 - que partes exigem mais cuidado porque muita coisa depende delas.
 
-A tese da aula é simples: sem Project State, a estratégia de modernização fica baseada em memória, suposição ou documentação incompleta. Com Project State, a equipe ganha base para priorizar, reduzir risco e discutir com mais clareza.
+A tese é simples: sem Project State, a estratégia de modernização fica baseada em memória, suposição ou documentação incompleta. Com Project State, a equipe ganha base para priorizar, reduzir risco e discutir com mais clareza.
 
 ## O que a IA muda nesse processo
 
 Antes, levantar esse estado dependia muito de pessoas, documentações antigas e reuniões com quem conhecia o sistema. Com IA, ficou mais acessível explorar codebases grandes, gerar relatórios, encontrar padrões e estruturar documentação inicial.
 
-Mas o professor insiste que acessível não significa fácil. O trabalho continua complexo por vários motivos.
+Acessível não significa fácil. O trabalho continua complexo por vários motivos.
 
 | Barreira | Explicação |
 | --- | --- |
@@ -80,9 +80,9 @@ Mas o professor insiste que acessível não significa fácil. O trabalho continu
 
 ## Janela de contexto não é qualidade
 
-Um ponto forte da aula é a distinção entre **context window** e qualidade.
+Uma distinção importante é entre **context window** e qualidade.
 
-Não é porque um modelo aceita um milhão de tokens que o resultado será bom. O professor usa a própria aula como exemplo: em uma fala longa, ele pode chamar a mesma coisa de Project State, estado do projeto, dossiê ou pacote. Para humanos isso pode ser administrável, mas para a IA isso adiciona ambiguidades.
+Não é porque um modelo aceita um milhão de tokens que o resultado será bom. Em um material longo, o mesmo conceito pode aparecer como Project State, estado do projeto, dossiê ou pacote. Para humanos isso pode ser administrável, mas para a IA isso adiciona ambiguidades.
 
 Quanto mais informação entra no contexto, mais ambiguidades também entram. Linguagens de programação reduzem ambiguidade com `if`, `else`, funções, estruturas e regras formais. Linguagem natural e mais flexível, mas também mais ambígua.
 
@@ -116,7 +116,7 @@ Essa dependência entre documentos é uma das razões pelas quais o workflow pre
 
 ## Workflow antes da automação
 
-O professor destaca que a automação ajuda, mas não salva um processo ruim. Se o workflow for ruim, você só automatiza um processo ruim.
+A automação ajuda, mas não salva um processo ruim. Se o workflow for ruim, você só automatiza um processo ruim.
 
 Um workflow definido garante:
 
@@ -151,7 +151,7 @@ flowchart TD
 
 ## Agentes, subagentes e contexto isolado
 
-A aula usa uma definição pragmática: um agente é, de forma grosseira, um prompt com ferramentas. Ele recebe uma tarefa, usa sua janela de contexto e produz uma resposta ou artefato.
+Uma definição pragmática é: um agente é, de forma grosseira, um prompt com ferramentas. Ele recebe uma tarefa, usa sua janela de contexto e produz uma resposta ou artefato.
 
 Em ferramentas com subagentes, cada agente especializado tem sua própria janela de contexto. Isso é importante porque:
 
@@ -160,7 +160,7 @@ Em ferramentas com subagentes, cada agente especializado tem sua própria janela
 - o especialista de componente não precisa analisar a codebase inteira se já existe um relatório arquitetural de alto nível;
 - a comunicação acontece por chamadas, outputs e arquivos gerados.
 
-O professor reforça que o nome muda entre ferramentas. Algumas chamam tudo de agente; outras chamam de subagente; algumas falam em "modo agente". O ponto conceitual é entender se há isolamento de contexto e como a ferramenta executa tarefas.
+O nome muda entre ferramentas. Algumas chamam tudo de agente; outras chamam de subagente; algumas falam em "modo agente". O ponto conceitual é entender se há isolamento de contexto e como a ferramenta executa tarefas.
 
 ### Modo agente não é necessariamente subagente
 
@@ -168,7 +168,7 @@ Em algumas IDEs, "modo agente" significa que a ferramenta pode alterar arquivos 
 
 ## Por que não analisar tudo o tempo todo
 
-Uma pergunta da aula foi se todos os agentes precisam olhar toda a codebase. A resposta foi não.
+Nem todos os agentes precisam olhar toda a codebase.
 
 Para entender arquitetura, a IA não precisa ler arquivo por arquivo de um projeto com 100 mil arquivos. Ela precisa reconhecer estruturas, padrões, pastas, configurações, dependências e pontos de entrada suficientes para formar uma visão de alto nível.
 
@@ -183,7 +183,7 @@ Isso evita repetir a leitura completa do projeto para cada especialista.
 
 ## Orquestrador e manifesto
 
-Um workflow longo precisa de controle de estado. O professor compara com outros sistemas: banco de dados, cache e filas também exigem gerenciamento de estado. Em multiagentes, ocorre o mesmo.
+Um workflow longo precisa de controle de estado. Banco de dados, cache e filas também exigem gerenciamento de estado. Em multiagentes, ocorre o mesmo.
 
 O **orquestrador** é o agente responsável por acompanhar o workflow. Ele não precisa fazer todas as análises. Seu papel é:
 
@@ -235,7 +235,7 @@ flowchart LR
 
 ## Workflow de Project State demonstrado
 
-A arquitetura demonstrada na aula segue este fluxo:
+A arquitetura de referência segue este fluxo:
 
 1. **Prompt de comando inicia o Project State**
    - Define o workflow.
@@ -268,9 +268,9 @@ A arquitetura demonstrada na aula segue este fluxo:
    - Gera um índice navegável com links para os relatórios.
    - Pode ser colocado no GitHub ou compartilhado com a equipe.
 
-### Dica do professor: repetir o óbvio no prompt
+### Dica prática: repetir o que precisa ser garantido
 
-Na fase de componentes, o professor teve um problema: o prompt dizia para analisar os componentes, mas a ferramenta analisava apenas alguns. Em uma aplicação com muitos componentes, ela gerava relatório para cinco e ignorava o resto.
+Na fase de componentes, um problema comum é o prompt pedir análise dos componentes, mas a ferramenta analisar apenas alguns. Em uma aplicação com muitos componentes, ela pode gerar relatório para cinco e ignorar o resto.
 
 A solução foi colocar uma instrução explícita:
 
@@ -278,7 +278,7 @@ A solução foi colocar uma instrução explícita:
 - gere 10 relatórios;
 - cubra todos os componentes listados em Critical Components Analysis e demais seções relevantes.
 
-O professor observa que, para humanos, isso parecia óbvio. Para o modelo, precisou estar escrito de forma repetitiva. Essa é uma lição prática de prompt: quando a cobertura importa, escreva a regra de cobertura explicitamente.
+Para humanos, a regra de cobertura pode parecer óbvia. Para o modelo, ela precisa estar escrita de forma explícita e até repetitiva. Essa é uma lição prática de prompt: quando a cobertura importa, escreva a regra de cobertura diretamente.
 
 ## Relatório arquitetural
 
@@ -299,7 +299,7 @@ O relatório arquitetural é um dos primeiros artefatos porque ele dá uma visã
 - infraestrutura, quando houver evidências;
 - CI/CD, Terraform, Docker, GitHub Actions ou outros artefatos relevantes.
 
-O professor cita que um componente pode ser identificado por subdomínio, pacote, bundle, namespace ou módulo. O prompt precisa orientar o agente a reconhecer esse conceito em stacks diferentes, como Java, Go, PHP ou projetos baseados em DDD.
+Um componente pode ser identificado por subdomínio, pacote, bundle, namespace ou módulo. O prompt precisa orientar o agente a reconhecer esse conceito em stacks diferentes, como Java, Go, PHP ou projetos baseados em DDD.
 
 ### Acoplamento aferente e eferente
 
@@ -318,7 +318,7 @@ Interpretação:
 
 O auditor de dependências olha bibliotecas, frameworks, versões e riscos.
 
-Na demonstração, o professor mostra um relatório que identifica:
+Um relatório de dependências útil identifica:
 
 - quantas dependências precisam de update;
 - vulnerabilidades críticas;
@@ -330,7 +330,7 @@ Na demonstração, o professor mostra um relatório que identifica:
 - arquivos críticos afetados por essas dependências;
 - notas de integração.
 
-Uma dica importante: quando o agente não conseguir verificar uma dependência, ele deve dizer isso claramente. O professor prefere que o relatório diga "não consegui verificar" a trazer uma informação inventada.
+Uma dica importante: quando o agente não conseguir verificar uma dependência, ele deve dizer isso claramente. É melhor o relatório afirmar "não consegui verificar" do que trazer uma informação inventada.
 
 Isso também justifica o uso de agentes revisores. Um revisor pode reexecutar verificações, confirmar versões e pedir correção do relatório.
 
@@ -362,7 +362,7 @@ Um relatório por componente pode incluir:
 
 ### Exemplo citado: agente que cria issue no GitHub
 
-Na aula, um relatório de componente mostra o fluxo de um agente que cria issues:
+Um relatório de componente pode descrever o fluxo de um agente que cria issues:
 
 1. recebe um input;
 2. inicializa o agente;
@@ -377,7 +377,7 @@ Esse exemplo mostra o tipo de fluxo que o relatório deve tornar explícito.
 
 ### Exemplo citado: CRM Bundle
 
-O professor também mostra um componente maior de CRM em PHP, com integrações com HubSpot e outros sistemas. O relatório inclui regras como:
+Um componente maior de CRM em PHP, com integrações com HubSpot e outros sistemas, pode incluir regras como:
 
 - lead scoring;
 - deal state management;
@@ -394,7 +394,7 @@ O ponto educacional é que, dependendo do tamanho do sistema, o relatório pode 
 
 ## Testes e cuidado com falso conforto
 
-O professor alerta que cobertura de teste sozinha não basta. Um sistema pode ter muitos testes que não verificam nada relevante, como testes triviais equivalentes a "1 é igual a 1".
+Cobertura de teste sozinha não basta. Um sistema pode ter muitos testes que não verificam nada relevante, como testes triviais equivalentes a "1 é igual a 1".
 
 Por isso, em um Project State maduro, pode fazer sentido ter um agente específico para avaliar testes:
 
@@ -407,9 +407,9 @@ Por isso, em um Project State maduro, pode fazer sentido ter um agente específi
 
 Esse último ponto apareceu na demonstração: em um sistema antigo, o padrão de testes havia mudado ao longo do tempo, e o agente não encontrou todos os testes porque eles estavam em outras pastas. Isso deve virar instrução no prompt.
 
-## Três estruturas de prompt da aula
+## Três estruturas de prompt
 
-O professor apresenta três formatos estruturais de prompt.
+Três formatos estruturais de prompt aparecem com frequência nesse tipo de workflow.
 
 ### 1. Prompt especializado com resultado específico
 
@@ -473,7 +473,7 @@ O orquestrador precisa saber que seu papel é coordenar, não substituir os espe
 
 ## Revisor e limite de iterações
 
-Mesmo com bons prompts, os relatórios podem sair com erros. O professor sugere adicionar revisores:
+Mesmo com bons prompts, os relatórios podem sair com erros. Uma prática útil é adicionar revisores:
 
 - revisor de arquitetura;
 - revisor de dependências;
@@ -490,7 +490,7 @@ Por isso, uma instrução prática é limitar iterações:
 
 ## Ferramentas: o conceito vale mais que a ferramenta
 
-A aula usa Cloud Code como demonstração, mas o professor deixa claro que o foco não é vender ou depender de uma ferramenta.
+Cloud Code aparece como uma ferramenta possível para demonstração, mas o foco não é vender ou depender de uma ferramenta específica.
 
 Ferramentas citadas ou discutidas:
 
@@ -539,7 +539,7 @@ Não. A ideia é fazer uma análise de alto nível primeiro e depois usar essa V
 
 ### SonarQube fica defasado?
 
-Não. O professor diz que IA não substitui ferramentas como SonarQube. Pelo contrário: um agente pode executar o SonarQube, ler o relatório e incorporá-lo ao Project State.
+Não. IA não substitui ferramentas como SonarQube. Pelo contrário: um agente pode executar o SonarQube, ler o relatório e incorporá-lo ao Project State.
 
 SonarQube é melhor para análise estática minuciosa, apontando problemas linha a linha. Um Project State de modernização tem outro objetivo: entender arquitetura, componentes, riscos, dependências, integrações e estratégia. Dependendo do caso, o nível de detalhe do SonarQube pode ser até excessivo para a primeira visão.
 
@@ -555,7 +555,7 @@ Em vez de pedir para a IA reler tudo, você pode pedir que ela:
 - atualize apenas as partes afetadas;
 - gere commit detalhado.
 
-O professor também recomenda commits bem descritos, preferencialmente seguindo Conventional Commits, porque eles ajudam rastreabilidade e atualização futura de documentação.
+Commits bem descritos, preferencialmente seguindo Conventional Commits, ajudam rastreabilidade e atualização futura de documentação.
 
 ### O que fazer em ferramentas com uma única janela de contexto?
 
@@ -563,7 +563,7 @@ Organizar o processo manualmente. Em ferramentas sem subagentes isolados, tudo q
 
 ### Como avaliar prompts?
 
-A resposta curta do professor é: rodar prompt e ver resultado. Avaliação envolve:
+A resposta curta é: rodar o prompt e avaliar o resultado. Avaliação envolve:
 
 - versionar prompts;
 - rodar por modelo;
@@ -575,7 +575,7 @@ A resposta curta do professor é: rodar prompt e ver resultado. Avaliação envo
 
 A frase central é que prompt virou um tipo de código: antes se debugava código; agora também se debugam prompts.
 
-## Dicas práticas do professor
+## Dicas práticas
 
 - Não confie apenas em uma janela de contexto gigante.
 - Defina o output final antes de pedir a análise.
@@ -593,7 +593,7 @@ A frase central é que prompt virou um tipo de código: antes se debugava códig
 
 ## Exemplos deste capítulo
 
-Os exemplos em `examples/` foram redesenhados para aplicar conceitos da aula em tarefas observáveis:
+Os exemplos em `examples/` aplicam os conceitos em tarefas observáveis:
 
 - `1-architecture-report-prompt.py`: compara um prompt vago com um prompt estruturado para relatório arquitetural, incluindo cobertura explícita dos componentes e itens não verificados.
 - `2-project-state-artifact-builder.py`: gera um Project State mínimo com manifesto, relatório arquitetural, relatório de dependências, relatórios por componente e visão geral.
@@ -604,9 +604,9 @@ Eles não substituem uma ferramenta real de IA, mas ajudam a enxergar a estrutur
 
 ## Pontos ambíguos ou incompletos
 
-- A transcrição menciona templates que seriam disponibilizados posteriormente, mas não inclui o conteúdo completo desses prompts.
-- A ferramenta principal demonstrada foi chamada de Cloud Code na transcrição; o material preserva o conceito sem depender da ferramenta.
-- Algumas referências a versões, planos comerciais e comparações de ferramentas são temporais. Foram mantidas como contexto didático quando explicam trade-offs, mas não como recomendação atual.
+- Templates específicos de ferramenta podem variar; o conceito importante é separar agentes, entradas, saídas e critérios.
+- Cloud Code é apenas uma ferramenta possível; o workflow não depende dela.
+- Referências a versões, planos comerciais e comparações de ferramentas envelhecem rápido e devem ser verificadas antes de orientar uma decisão atual.
 
 
 

@@ -6,7 +6,7 @@ Este capítulo mostra como transformar prompts em especificações de workflow m
 
 | Caminho | Papel |
 | --- | --- |
-| `prompts-e-workflow-de-agentes.md` | aula principal do capítulo |
+| `prompts-e-workflow-de-agentes.md` | material principal do capítulo |
 | `4.1-exploracao-e-workflow-para-modernizacao-de-legados/` | subseção aplicada sobre Project State e modernização de legados |
 | `history.md` | memória editorial, contexto removido e nomenclaturas antigas |
 | `agents/` | especificações dos agentes especialistas |
