@@ -44,6 +44,20 @@ A reorganização atual consolidou o papel de cada arquivo:
 - `history.md`: memória histórica e dados datados;
 - `AGENTS.md`: instruções curtas para agentes.
 
+## Atualização a partir da transcrição
+
+Em `2026-04-24`, o material principal foi sincronizado novamente com `2. Transcript - Conceitos importantes.md`, mantendo a transcrição intacta. Foram reforçados pontos que estavam resumidos demais:
+
+- crescimento de custo, memória e latência conforme a janela de contexto aumenta;
+- simplificação didática de custo relativo próximo de `O(n²)` e observação de cache miss;
+- distinção entre janela de contexto, parâmetros, treinamento e qualidade real do modelo;
+- sumarização com modelo potencialmente mais barato, persistência de resumo e reinjeção no fluxo;
+- sliding window com descarte ou arquivamento do que sai da janela ativa;
+- diferença entre prompt caching do provedor e cache de aplicação;
+- demonstração de batch prompting com logs, sessões, buffer, `id` por item, JSONL e controle de tokens de saída.
+
+Os exemplos foram preservados como scripts Python e deixaram de ser apenas leituras impressas. Em seguida, os exemplos `2`, `3` e `4` foram convertidos para chamadas reais a LLM via OpenAI, mantendo `1-context-window-budget.py` como calculadora local porque o conceito central é orçamento de tokens.
+
 ## Itens preservados por rastreabilidade
 
 Mesmo não sendo o estado final desejado, vale registrar que este capítulo já passou por uma interpretação equivocada de “fonte vazia”. Esse contexto é relevante porque:

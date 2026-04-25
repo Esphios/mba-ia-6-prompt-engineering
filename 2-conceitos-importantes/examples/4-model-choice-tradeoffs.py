@@ -1,35 +1,49 @@
-tasks = [
-    ("Sumarizar historico longo", "medio", "media"),
-    ("Responder duvida tecnica complexa", "alto", "alta"),
-    ("Classificar milhares de entradas simples", "baixo", "baixa"),
+from utils import invoke_messages, print_prompt, print_response
+
+
+task_brief = """
+Voce esta desenhando um sistema que processa 50.000 logs por dia.
+Cada log deve ser classificado como info, warning ou error.
+Apenas erros reais devem abrir issue.
+O volume e alto, a tolerancia a falso positivo e media, e o prompt precisa retornar JSONL compacto.
+""".strip()
+
+messages = [
+    (
+        "system",
+        """
+Voce e um arquiteto de solucoes com LLM.
+Recomende o tipo de modelo para uma etapa especifica.
+Nao escolha automaticamente o modelo mais forte.
+Considere qualidade, custo, latencia, volume e tamanho do contexto.
+""".strip(),
+    ),
+    (
+        "user",
+        f"""
+Analise a tarefa abaixo e responda em 4 blocos:
+1. modelo recomendado: menor, intermediario ou maior
+2. justificativa operacional
+3. risco se o modelo escolhido for fraco demais
+4. ajuste de prompt para reduzir custo
+
+Tarefa:
+{task_brief}
+""".strip(),
+    ),
 ]
 
-profiles = {
-    "modelo-menor": {"cost": 1, "latency": 1, "quality": 2},
-    "modelo-intermediario": {"cost": 2, "latency": 2, "quality": 3},
-    "modelo-maior": {"cost": 3, "latency": 3, "quality": 5},
-}
-
-print("Exemplo: escolha de modelo, custo e latencia\n")
-for task, complexity, tolerance in tasks:
-    print(f"Tarefa: {task}")
-    print(f"- complexidade: {complexity}")
-    print(f"- tolerancia a erro: {tolerance}")
-    if task == "Responder duvida tecnica complexa":
-        chosen = "modelo-maior"
-    elif task == "Classificar milhares de entradas simples":
-        chosen = "modelo-menor"
-    else:
-        chosen = "modelo-intermediario"
-    profile = profiles[chosen]
-    print(
-        f"- sugestao: {chosen} "
-        f"(custo={profile['cost']}, latencia={profile['latency']}, qualidade={profile['quality']})\n"
-    )
-
+print("Exemplo com LLM: escolha de modelo como decisao operacional\n")
+print_prompt("Prompt de trade-off", messages)
+try:
+    response = invoke_messages(messages)
+except RuntimeError as exc:
+    print(f"\nErro: {exc}")
+    raise SystemExit(1) from exc
+print_response(response)
 print(
-    "Leitura:\n"
-    "- Prompt Engineering tambem envolve escolher o modelo adequado para cada etapa;\n"
-    "- nem toda tarefa precisa do modelo mais forte;\n"
-    "- custo e latencia fazem parte da decisao."
+    "\nLeitura:\n"
+    "- o objetivo e observar a justificativa do modelo, nao so um score local;\n"
+    "- a resposta deve conectar volume, custo, latencia e estrutura do prompt;\n"
+    "- para comparar modelos de verdade, altere o parametro model em invoke_messages."
 )

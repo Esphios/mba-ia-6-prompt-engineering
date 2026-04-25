@@ -15,7 +15,7 @@ Os conceitos abaixo são acompanhados por scripts em `examples/`:
 - `3-cache-and-batch-patterns.py`
 - `4-model-choice-tradeoffs.py`
 
-Esses exemplos não chamam LLMs reais. Eles servem para tornar visível a lógica por trás de orçamento de contexto, truncamento, sumarização, cache, lote e escolha de modelo.
+O primeiro exemplo calcula orçamento de contexto localmente. Os demais chamam uma LLM real para tornar visível o comportamento de sumarização, lote, saída estruturada e análise de trade-offs.
 
 ## 1. Por que esses conceitos importam
 
@@ -70,7 +70,9 @@ Quanto mais tokens entram no processamento, maior tende a ser:
 
 Em termos práticos, mais contexto não é grátis. Mesmo quando o modelo consegue processar tudo, isso normalmente custa mais e demora mais.
 
-Por isso, um dos objetivos do Prompt Engineering é buscar o melhor resultado possível sem inflar desnecessariamente a quantidade de tokens. O problema não é usar contexto, e sim usar contexto sem intenção.
+Isso acontece porque a geração não é apenas "ler a última frase". O modelo usa os tokens disponíveis para prever o próximo token, e a relação entre tokens pode crescer de forma cara em termos computacionais. Uma simplificação útil é a frase "Go é...": a cada novo token gerado, o modelo considera novamente o contexto disponível para decidir a continuação. Na prática, implementações modernas usam otimizações e cache, mas ainda existe custo real quando o contexto cresce ou quando há cache miss.
+
+Por isso, um dos objetivos do Prompt Engineering é buscar o melhor resultado possível com a menor quantidade útil de tokens. O problema não é usar contexto, e sim usar contexto sem intenção.
 
 Exemplo prático:
 
@@ -93,6 +95,8 @@ Em termos práticos:
 
 - a janela de contexto define quanto cabe na conversa atual;
 - os parâmetros definem a capacidade do modelo de representar padrões e conhecimento.
+- mais parâmetros podem aumentar capacidade de representar nuances, mas também tendem a aumentar custo de treinamento, memória e inferência;
+- um modelo mal treinado pode ter muitos parâmetros sem entregar bom resultado.
 
 Um modelo pode ter muitos parâmetros e ainda assim uma janela de contexto menor. Também pode existir um modelo com janela grande, mas menos sofisticado em outros aspectos. Portanto, escolher um modelo exige olhar para o caso de uso, não apenas para um número isolado.
 
@@ -144,6 +148,8 @@ Exemplo:
 
 Esse resumo preserva o estado geral, mas pode perder detalhes que depois façam falta.
 
+Há também uma decisão de arquitetura: a sumarização pode ser feita pelo próprio modelo da conversa ou por um modelo mais barato especializado em resumir. A rotina pode monitorar o tamanho da conversa, gerar um resumo quando o limite se aproxima, persistir esse resumo e reinjetá-lo no início da próxima interação. O ponto de Prompt Engineering é que o prompt de sumarização precisa variar conforme o domínio: resumir um livro não é igual a resumir o histórico de codificação de uma aplicação.
+
 Veja também: `examples/2-context-management-strategies.py`.
 
 ## 7. Sliding Window
@@ -163,6 +169,8 @@ Exemplo:
 
 - um agente conversacional mantém sempre as últimas 8 mensagens completas;
 - mensagens mais antigas saem da janela ativa e podem ser resumidas ou arquivadas para recuperação futura.
+
+O conteúdo que sai da janela não precisa desaparecer. Em alguns fluxos ele pode ser descartado sem prejuízo; em outros, deve ser arquivado em armazenamento barato, salvo em banco de dados ou guardado para uma futura sumarização. O erro comum é deixar conversas antigas saírem do contexto sem nenhum plano de recuperação.
 
 Veja também: `examples/2-context-management-strategies.py`.
 
@@ -187,6 +195,8 @@ Quando esse conteúdo pode ser reutilizado via cache, o sistema tende a:
 ### Observação importante
 
 Nem todo provedor trata cache da mesma forma. Alguns fazem isso automaticamente; outros exigem cache explícito. Em qualquer caso, a consequência para Prompt Engineering é a mesma: prompts recorrentes devem ser desenhados com intenção, e não montados de forma totalmente diferente a cada chamada.
+
+Esse cache é diferente de cache de aplicação, como salvar respostas ou dados em Redis. Aqui, o foco é reduzir retrabalho do modelo em partes repetidas do prompt. Se cada chamada muda o prefixo, a ordem ou o bloco fixo sem necessidade, a chance de reaproveitamento cai. Se um bloco grande se repete com frequência, ele pode justificar uma estratégia de cache; se quase nunca se repete, o custo de criar ou manter cache pode não compensar.
 
 Exemplo:
 
@@ -231,6 +241,13 @@ Exemplo ruim:
 
 O segundo caso tende a produzir mais inconsistência do que ganho operacional.
 
+Um caso concreto é um sistema que recebe logs de servidor e aciona agentes para abrir issues no GitHub quando encontra erro real. A versão inocente processa um log por chamada ou acumula logs na mesma sessão, o que reprocessa histórico antigo e aumenta tokens. Uma alternativa melhor é usar um buffer: quando chega a um certo volume de logs, o sistema inicia uma sessão para aquele lote, envia itens com `id` rastreável e pede uma saída estruturada, por exemplo JSONL. Assim, cada resposta pode ser mapeada ao log original e o workflow decide quais itens continuam para análise, issue, revisão e notificação.
+
+Dois cuidados práticos aparecem nesse exemplo:
+
+- o prompt do agente precisa ser testado para não ficar longo demais sem ganho proporcional;
+- a saída deve ser controlada, porque tokens de resposta também pesam no custo. Pedir JSON compacto, limitar campos e definir um máximo de tokens ajuda a estimar custo por lote.
+
 Veja também: `examples/3-cache-and-batch-patterns.py`.
 
 ## 10. Pensar em Prompt Engineering de forma estratégica
@@ -263,6 +280,8 @@ Ao desenhar um fluxo com IA, vale revisar:
 - há blocos recorrentes que justificam cache?
 - existe volume suficiente para pensar em batch prompting?
 - o modelo escolhido faz sentido para a tarefa, em vez de ser apenas o “maior”?
+- o prompt está longo porque precisa ser longo ou porque acumulou exemplos e regras sem teste?
+- a saída está limitada e estruturada o bastante para ser processada sem desperdício?
 
 ## Conclusão
 

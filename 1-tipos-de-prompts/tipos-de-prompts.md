@@ -23,7 +23,7 @@ Três cuidados aparecem em várias técnicas do capítulo: estruturas mais elabo
 
 ## Dimensões práticas que atravessam todas as técnicas
 
-A aula reforça quatro dimensões que devem acompanhar qualquer escolha de prompt:
+Quatro dimensões devem acompanhar qualquer escolha de prompt:
 
 - qualidade: a resposta precisa resolver a tarefa, não apenas parecer convincente;
 - custo: prompts maiores, múltiplas amostras e cadeias com várias etapas consomem mais tokens;

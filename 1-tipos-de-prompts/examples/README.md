@@ -2,7 +2,7 @@
 
 Esta pasta contém a trilha didática do capítulo 1. Os scripts aqui são demonstrações diretas das técnicas, com menos parametrização e mais foco em clareza conceitual.
 
-Os scripts chamam LLMs reais para manter a coerência com a aula. Configure `OPENAI_API_KEY` antes de executar.
+Os scripts chamam LLMs reais para manter coerência pedagógica. Configure `OPENAI_API_KEY` antes de executar.
 
 ## Quando usar esta pasta
 

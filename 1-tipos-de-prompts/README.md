@@ -40,7 +40,7 @@ A trilha `examples/` também inclui exercícios complementares para observar ris
 - auditoria de ambiguidade em one-shot/few-shot;
 - trace ReAct com evidências locais.
 
-Os exemplos didáticos chamam LLMs reais para manter a coerência com a aula e tornar diferenças de resposta, custo e tokens observáveis. Defina `OPENAI_API_KEY` antes de executar os scripts.
+Os exemplos didáticos chamam LLMs reais para manter coerência pedagógica e tornar diferenças de resposta, custo e tokens observáveis. Defina `OPENAI_API_KEY` antes de executar os scripts.
 
 ## Como navegar entre as trilhas
 

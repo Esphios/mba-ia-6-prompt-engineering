@@ -9,7 +9,7 @@ Este capítulo reúne a base conceitual que sustenta decisões de Prompt Enginee
 | `conceitos-importantes.md` | material principal do capítulo |
 | `2. Transcript - Conceitos importantes.md` | transcrição preservada para consulta e auditoria |
 | `history.md` | detalhes temporais, exemplos removidos e contexto editorial |
-| `examples/` | scripts que ilustram os conceitos |
+| `examples/` | scripts executáveis com orçamento local e chamadas reais a LLM |
 | `AGENTS.md` | orientações curtas para agentes |
 
 ## O que estudar aqui
@@ -18,17 +18,24 @@ O capítulo aprofunda temas como:
 
 - janela de contexto;
 - diferença entre contexto e parâmetros;
-- relação entre tokens, custo e latência;
+- relação entre tokens, memória, custo e latência;
 - truncamento, sumarização e sliding window;
 - prompt caching;
 - batch prompting;
+- sessões, buffer de logs e respostas rastreáveis por `id`;
 - trade-offs de escolha de modelo.
 
 Para a explicação completa, leia `conceitos-importantes.md`.
 
 ## Como usar os exemplos
 
-Os exemplos existem para tornar visíveis decisões de arquitetura e operação. Eles não substituem o material principal.
+Os exemplos existem para tornar visíveis decisões de arquitetura e operação. O primeiro script é uma calculadora local de orçamento de contexto. Os demais chamam uma LLM real via OpenAI para observar sumarização, batch prompting e trade-offs de modelo.
+
+Antes de executar os exemplos com LLM, instale as dependências do projeto e configure `OPENAI_API_KEY` no ambiente ou em `.env`.
+
+```powershell
+python -m pip install -r ..\requirements.txt
+```
 
 ```powershell
 python .\examples\1-context-window-budget.py

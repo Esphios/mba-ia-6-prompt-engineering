@@ -1,38 +1,48 @@
-from textwrap import dedent
+from utils import estimate_tokens, invoke_messages, print_prompt, print_response
 
-
-stable_prefix = dedent(
-    """
-    Voce e um classificador de logs.
-    Responda em JSON com id, severity e should_open_issue.
-    Nao explique seu raciocinio.
-    """
-).strip()
 
 logs = [
     {"id": "log-1", "message": "INFO healthcheck completed in 12ms"},
     {"id": "log-2", "message": "ERROR database timeout while creating order"},
     {"id": "log-3", "message": "WARN retrying payment webhook"},
+    {"id": "log-4", "message": "ERROR SQL missing table users"},
 ]
 
-print("Exemplo: cache e batch prompting\n")
-print("Prefixo estavel que pode se beneficiar de cache:\n")
-print(stable_prefix)
+stable_system_prompt = """
+Voce e um classificador de logs para um workflow de agentes.
+Retorne exclusivamente JSONL, uma linha por log.
+Cada linha deve conter id, severity e should_open_issue.
+Nao explique raciocinio.
+Use should_open_issue=true apenas para erros que exigem investigacao.
+""".strip()
 
-print("\nLote de logs enviado em uma chamada:\n")
-for log in logs:
-    print(f'- {log["id"]}: {log["message"]}')
+log_block = "\n".join(f"{log['id']}: {log['message']}" for log in logs)
+messages = [
+    ("system", stable_system_prompt),
+    ("user", f"Classifique os logs abaixo em lote:\n\n{log_block}"),
+]
 
-print(
-    "\nSaida esperada por item:\n"
-    '{"id":"log-1","severity":"info","should_open_issue":false}\n'
-    '{"id":"log-2","severity":"error","should_open_issue":true}\n'
-    '{"id":"log-3","severity":"warning","should_open_issue":false}'
+single_call_prompt_tokens = sum(
+    estimate_tokens(stable_system_prompt) + estimate_tokens(log["id"] + " " + log["message"]) for log in logs
 )
+batch_prompt_tokens = estimate_tokens(stable_system_prompt) + estimate_tokens(log_block)
 
+print("Exemplo com LLM: batch prompting para classificacao de logs\n")
+print("Estimativa antes da chamada:")
+print(f"- uma chamada por log repetiria cerca de {single_call_prompt_tokens} tokens de entrada")
+print(f"- uma chamada em batch envia cerca de {batch_prompt_tokens} tokens de entrada")
+print(f"- diferenca estimada: {single_call_prompt_tokens - batch_prompt_tokens} tokens de entrada\n")
+
+print_prompt("Prompt em batch", messages)
+try:
+    response = invoke_messages(messages)
+except RuntimeError as exc:
+    print(f"\nErro: {exc}")
+    raise SystemExit(1) from exc
+print_response(response)
 print(
     "\nLeitura:\n"
-    "- cache ajuda quando o prefixo do prompt se repete;\n"
-    "- batch ajuda quando varios itens semelhantes podem ser processados juntos;\n"
-    "- os dois conceitos se complementam em fluxos de alto volume."
+    "- o LLM classifica itens semelhantes em uma unica chamada;\n"
+    "- o id permite mapear cada linha JSONL de volta ao log original;\n"
+    "- o prefixo estavel e candidato a cache quando a chamada se repete em producao."
 )
