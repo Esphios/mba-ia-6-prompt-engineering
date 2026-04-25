@@ -1,88 +1,68 @@
-from langchain_openai import ChatOpenAI
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from utils import print_llm_result
+import sys
+from pathlib import Path
 
-load_dotenv()
-msg1 = """
+CURRENT_DIR = Path(__file__).resolve().parent
+PARENT_DIR = CURRENT_DIR.parent
+if str(PARENT_DIR) not in sys.path:
+    sys.path.append(str(PARENT_DIR))
+
+from utils import invoke_prompt, print_llm_result
+
+
+prompts = [
+    """
 You are a Go backend engineer helping debug a REST API.
-Use the ReAct style reasoning: alternate between "Thought:" (your reasoning) and "Action:" (a concrete step or check you would perform).
-After each action, write "Observation:" to capture what you found.
+Use the ReAct style reasoning: alternate between "Thought:", "Action:" and "Observation:".
 At the end, conclude with "Final Answer:" as your recommended fix.
 
-Do not fabricate any information that is not provided in the context. Example: if the context does not provide errors logs, do not use error logs in your reasoning.
+Do not fabricate information that is not provided in the context.
 
 Context: A user reports that the endpoint `POST /products` always returns HTTP 500.
 
-Here is the handler code for `POST /products`:
-
+Evidence 1 - handler:
 ```go
-func CreateProduct(w http.ResponseWriter, r *http.Request) {
-    var product Product
-    err := json.NewDecoder(r.Body).Decode(&product)
-    if err != nil {
-        http.Error(w, "Bad Request", http.StatusBadRequest)
-        return
-    }
-
-    stmt, err := db.Prepare("INSERT INTO products (id, name, description, price, stock) VALUES (?, ?, ?, ?, ?)")
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    _, err = stmt.Exec(product.ID, product.Name, product.Description, product.Price, product.Stock)
-    if err != nil {
-        log.Println("Error during Exec:", err)
-        http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-        return
-    }
-
-    w.WriteHeader(http.StatusCreated)
+type Product struct {
+    ID    string `json:"id"`
+    Name  string `json:"name"`
+    Price string `json:"price"`
 }
 
-type Product struct {
-    ID          string  `json:"id"`
-    Name        string  `json:"name"`
-    Description string  `json:"description"`
-    Price       string  `json:"price"`
-    Stock       int     `json:"stock"`
+func createProduct(w http.ResponseWriter, r *http.Request) {
+    var product Product
+    json.NewDecoder(r.Body).Decode(&product)
+    _, err := stmt.Exec(product.ID, product.Name, product.Price)
+    if err != nil {
+        http.Error(w, "internal server error", http.StatusInternalServerError)
+        return
+    }
 }
 ```
-"""
 
-msg2 = f"""
-You are a travel planner helping a family choose the best way to go from Orlando to New York next month.
-Use the ReAct style reasoning: alternate between "Thought:" (your reasoning) and "Action:" (a step such as checking flight time, costs, or convenience).
-After each action, write "Observation:" with what you found.
-At the end, conclude with "Final Answer:" as your recommendation.
+Evidence 2 - database schema:
+```sql
+products.id UUID PRIMARY KEY
+products.name TEXT NOT NULL
+products.price NUMERIC(10,2) NOT NULL
+```
+
+Evidence 3 - log:
+pq: invalid input syntax for type numeric: "R$ 19,90"
+""",
+    """
+You are a travel planner helping a family choose transport from Orlando to New York.
+Use ReAct: alternate between "Thought:", "Action:" and "Observation:".
+At the end, conclude with "Final Answer:".
 
 Context:
-- The family has 2 adults and 2 children (ages 5 and 8).
-- Budget: max $1,000 for transport (not including hotel).
-- Dates: they must arrive on July 10 in the evening.
-- Options:
-  - **Flight**: $220 per person round trip, 3-hour flight, plus $80 total in baggage fees.
-  - **Train**: $150 per person round trip, 20-hour journey, with onboard WiFi and beds available for $50 extra per person.
-  - **Car rental**: $60/day, 2 days of driving each way (gas + tolls estimated $250 total). Kids get restless on long trips.
+- 2 adults and 2 children.
+- Budget: max $1,000 for transport.
+- Flight: $220 per person round trip, 3 hours, plus $80 total in baggage fees.
+- Train: $150 per person round trip, 20 hours, beds available for $50 per person.
+- Car rental: $60/day, 2 driving days each way, gas and tolls estimated at $250.
+- They must arrive rested for a wedding the next morning.
+""",
+]
 
-Other details:
-- The kids’ school finishes on July 9 at noon.
-- Parents prefer not to arrive too tired, since they have a family wedding on July 11 in the morning.
-
-Start your reasoning now.
-"""
-
-
-# llm = ChatOpenAI(model="gpt-3.5-turbo")
-llm = ChatOpenAI(model="gpt-4o")
-# llm = ChatOpenAI(model="gpt-5-nano") # reasoning model
-
-
-# response1 = llm.invoke(msg1)
-response2 = llm.invoke(msg2)
-
-# print_llm_result(msg1, response1)
-print_llm_result(msg2, response2)
+for prompt in prompts:
+    response = invoke_prompt(prompt, model="gpt-4o")
+    print_llm_result(prompt, response)

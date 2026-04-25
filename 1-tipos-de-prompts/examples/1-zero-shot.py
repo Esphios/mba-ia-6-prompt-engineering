@@ -1,28 +1,23 @@
-from langchain_openai import ChatOpenAI
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from utils import print_llm_result
+import sys
+from pathlib import Path
 
-load_dotenv()
-msg1 = "What's Brazil's capital?"
+CURRENT_DIR = Path(__file__).resolve().parent
+PARENT_DIR = CURRENT_DIR.parent
+if str(PARENT_DIR) not in sys.path:
+    sys.path.append(str(PARENT_DIR))
 
-msg2 = """
+from utils import invoke_prompt, print_llm_result
+
+
+prompts = [
+    "What's Brazil's capital?",
+    """
 Find the user intent in the following text:
-I'm looking for a restaurant around São Paulo who has a good rating for Japanese food.
-"""
+I'm looking for a restaurant around Sao Paulo with a good rating for Japanese food.
+""",
+    "What's Brazil's capital? Respond only with the city name.",
+]
 
-msg3 = "What's Brazil's capital? Respond only with the city name."
-
-
-
-llm = ChatOpenAI(model="gpt-3.5-turbo")
-response1 = llm.invoke(msg1)
-response2 = llm.invoke(msg2)
-response3 = llm.invoke(msg3)
-
-print_llm_result(msg1, response1)
-print_llm_result(msg2, response2)
-print_llm_result(msg3, response3)
+for prompt in prompts:
+    response = invoke_prompt(prompt, model="gpt-4o-mini")
+    print_llm_result(prompt, response)

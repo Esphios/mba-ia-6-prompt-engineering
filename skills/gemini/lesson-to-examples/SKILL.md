@@ -21,10 +21,14 @@ This is the inverse of transcript-studying work: instead of turning examples int
 
 The skill is repository-aware. It should inspect the target chapter before creating anything, preserve the local conventions that already exist, and avoid inventing a structure that conflicts with the current tree.
 
+Default to conservative edits. Preserve pre-existing scripts, docs, names, prompts, and runtime conventions unless the user explicitly asks for broader refactoring or the existing item prevents the example from working. Prefer additive improvements, small fixes, and focused alignment over wholesale rewrites.
+
 ## Workflow
 
 1. Sanitize the lesson source first.
 Extract the actual teaching goals, concepts, techniques, progression, and implementation cues from the lesson file before proposing any examples.
+
+When the lesson source is a transcript, preserve the transcript unless the user explicitly asks to edit it. Use it to detail examples faithfully: teacher demos, warnings, comparisons, model/version observations, cost notes, tool traces, and caveats should inform examples or documentation without being invented or over-compressed.
 
 2. Inspect the target chapter structure.
 Read the current tree and identify:
@@ -71,6 +75,8 @@ For each example to be created, make the spec explicit:
 - dependencies and shared utilities
 - expected file names and placement
 
+Before editing an existing example, decide whether the requested goal can be met by a minimal patch. Keep valuable existing prompts, scenarios, model calls, artifact generation, and comparisons unless they conflict with the lesson or fail validation.
+
 Before locking the spec, read:
 
 - `references/example-script-quality-checklist.md`
@@ -87,9 +93,11 @@ Good candidates include:
 - scripts that simulate cost, latency, batching, or context strategies;
 - scripts that print structured examples and explain what changed.
 
-When the chapter is mostly conceptual and there is no runtime or code convention to inherit, standard-library Python scripts are usually the safest default. Use markdown-only examples only when a script would be artificial or materially less useful.
+When the chapter is mostly conceptual and there is no runtime or code convention to inherit, standard-library Python scripts can be the safest default. Use markdown-only examples only when a script would be artificial or materially less useful.
 
 If nearby chapters already use real prompt execution, prompt comparison, or output inspection with shared utilities, inherit that stronger pattern instead of falling back to static string-printing.
+
+Prefer real LLM calls when the repository already has LangChain/OpenAI utilities or comparable runtime, nearby examples execute prompts, or the lesson is about prompting behavior, prompt structure, agent instructions, evaluation, output contracts, cost, latency, tokens, model differences, output variation, or reasoning.
 
 8. Scope the portfolio.
 Create at least 1 example per major topic cluster when practical.
@@ -120,6 +128,8 @@ After creating runnable examples, execute them when feasible and note the result
 
 For Python examples, run them directly unless the repository conventions require another entrypoint. If you could not test them, say so explicitly in the validation notes.
 
+For LLM examples, if the chapter convention requires model calls, do not add a simulated non-credential path just for convenience unless the user asks for it. Verify imports, script structure, and static/type health even when credentials are unavailable. Run the model path when credentials are available and safe; otherwise state the missing credential, such as `OPENAI_API_KEY`.
+
 11. Sync documentation while keeping responsibilities separate.
 When the chapter structure uses docs, keep this split:
 - `README.md`: structure of the folder, how to use it, how to run examples when applicable, and why the chapter matters
@@ -147,6 +157,9 @@ After editing:
 - verify docs point to the right files
 - verify the lesson references the examples meaningfully
 - verify the examples are demonstrative, not just static prompt text with `print()`
+- review theory against the lesson/transcript so concepts, examples, caveats, and terminology are accurate
+- review practice against the runnable surface so imports, commands, artifacts, paths, and environment requirements are correct
+- resolve editor/static-analysis flags introduced by the change, including type errors from LLM response wrappers or broad structured dictionaries
 - note any parts you could not execute or validate
 
 ## Output Contract
@@ -178,6 +191,7 @@ Return:
 - If the lesson source is empty or materially insufficient, do not invent examples. Create or update the folder documentation to reflect the missing source, record the limitation in history, and stop before fabricating lesson content.
 - If the chapter uses the folder name as the canonical lesson filename after removing a numeric prefix, preserve that convention and avoid creating a competing generic file such as `lesson.md`.
 - Do not remove stale data silently; move it to a history file when the chapter has one or create one if needed.
+- Do not make aggressive rewrites to pre-existing examples, prompts, utilities, or docs unless the user explicitly asks for refactoring or the existing implementation is blocking correctness.
 - Do not overwrite the lesson with the examples. Keep lesson-facing and example-facing artifacts separate.
 - Prefer updating an existing documentation split over introducing a new, conflicting split.
 - Do not produce more than 8 examples for one chapter unless the user explicitly asks for broader coverage.

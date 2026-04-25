@@ -1,13 +1,15 @@
-from langchain_openai import ChatOpenAI
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from utils import print_llm_result
+import sys
+from pathlib import Path
 
-load_dotenv()
-msg1 = """
+CURRENT_DIR = Path(__file__).resolve().parent
+PARENT_DIR = CURRENT_DIR.parent
+if str(PARENT_DIR) not in sys.path:
+    sys.path.append(str(PARENT_DIR))
+
+from utils import invoke_prompt, print_llm_result
+
+
+prompt = """
 Question: In an API endpoint that returns a list of users and their posts, the developer wrote:
 
 users := db.FindAllUsers()
@@ -22,11 +24,5 @@ At the end, summarize the answers and choose the most consistent one, ignoring o
 If there are 3 different answers, ONLY reply: "I can't find a consistent answer".
 """
 
-
-# llm = ChatOpenAI(model="gpt-3.5-turbo")
-llm = ChatOpenAI(model="gpt-4o")
-# llm = ChatOpenAI(model="gpt-5-nano") # reasoning model
-
-
-response1 = llm.invoke(msg1)
-print_llm_result(msg1, response1)
+response = invoke_prompt(prompt, model="gpt-4o")
+print_llm_result(prompt, response)

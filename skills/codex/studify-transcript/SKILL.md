@@ -65,7 +65,11 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 ## Editorial Rules
 
 - Preserve all relevant content.
+- Preserve the original transcript file unless the user explicitly asks to edit it. Prefer updating the canonical lesson/study file and recording editorial decisions in history.
 - Remove only content that is clearly redundant or empty.
+- Preserve teacher tips, examples, analogies, definitions, caveats, operational warnings, and Q&A explanations when they clarify how to apply the lesson.
+- Detail and exemplify transcript content correctly: turn concrete teacher examples, live-demo observations, warnings, trade-offs, and Q&A into study-ready explanations instead of flattening them into short summaries.
+- Do not compress a lecture into a short summary when the user asks for study material; make it more readable and navigable while keeping the instructional substance.
 - Do not invent facts, examples, definitions, or transitions not grounded in the input.
 - Keep domain vocabulary unless the source itself makes it unusable.
 - Prefer concise editorial rewriting over paraphrase inflation.
@@ -88,6 +92,7 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
   - `AGENTS.md`: brief operational instructions and constraints for future agents only.
   - canonical lesson file: the in-depth explanation of concepts.
   - `history.md` or another existing history file: removed details, legacy naming, stale commands, reorganizations, and information preserved for traceability.
+- Prefer additive, minimal edits to existing chapter files. Do not rewrite, rename, delete, or structurally replace pre-existing materials unless the user explicitly asks for that level of change or the current structure is objectively broken.
 - Never move deep lesson content into `AGENTS.md`.
 - Never use `history.md` as a second lesson or as the primary chapter overview.
 - If `README.md`, `AGENTS.md`, lesson notes, and history overlap, keep them consistent but at clearly different levels of detail. Do not duplicate long passages verbatim.
@@ -107,6 +112,16 @@ Before finalizing any repository-tied lesson rewrite, verify all of the followin
 - the canonical lesson file remains the deepest explanation in the folder.
 - `history.md` stores removed or normalized material rather than competing with the lesson.
 - no new generic lesson filename such as `lesson.md` or `lessons.md` was introduced when the folder already had a canonical name.
+- transcript files remain unchanged unless the user explicitly requested transcript edits.
+
+## Final Review
+
+Before finishing a repository-tied update:
+
+- Review the theoretical material against the transcript and verify that concepts, examples, caveats, and terminology remain faithful to the source.
+- Review the practical surface: paths, commands, example references, generated artifacts, and chapter navigation must match the real tree.
+- Run available Markdown, syntax, type, or repository checks when they exist; at minimum, inspect changed Markdown for broken file names and unresolved placeholders.
+- Resolve editor/static-analysis flags introduced by the change. If a required check cannot run, state the blocker and the exact unverified item.
 
 ## Diagram And Table Heuristics
 

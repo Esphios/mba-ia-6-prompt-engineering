@@ -1,30 +1,27 @@
+import sys
+from pathlib import Path
 
-from langchain_openai import ChatOpenAI
-from langchain.prompts import ChatPromptTemplate
-from utils import print_llm_result
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-load_dotenv()
+CURRENT_DIR = Path(__file__).resolve().parent
+PARENT_DIR = CURRENT_DIR.parent
+if str(PARENT_DIR) not in sys.path:
+    sys.path.append(str(PARENT_DIR))
 
-system = ("system",
-"""You are a university professor of computer science who is very technical and explain
-concepts with formal definitions and pseudocode.""")
+from utils import invoke_prompt, print_llm_result
 
-system2 = ("system", """You are a high school student that is starting learning coding.
-You are not very technical and you prefer to explain concepts with simple words and examples.""")
 
-user = ("user", "Explain recursion in 50 words.")
+technical_role = """
+You are a university professor of computer science.
+Explain concepts with formal definitions and pseudocode.
+"""
 
-chat_prompt = ChatPromptTemplate([system, user])
-chat_prompt2 = ChatPromptTemplate([system2, user])
-messages = chat_prompt.format_messages()
+beginner_role = """
+You are a high school student starting to learn coding.
+Explain concepts with simple words and everyday examples.
+"""
 
-model = ChatOpenAI(model="gpt-4o")
-result = model.invoke(messages)
-print_llm_result(str(system), result)
+task = "Explain recursion in 50 words."
 
-result2 = model.invoke(chat_prompt2.format_messages())
-print_llm_result(str(system2), result2)
+for role in (technical_role, beginner_role):
+    prompt = f"{role}\n\nTask: {task}"
+    result = invoke_prompt(prompt, model="gpt-4o")
+    print_llm_result(prompt, result)

@@ -1,51 +1,69 @@
 import sys
 from pathlib import Path
 
-from langchain_openai import ChatOpenAI
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-
 CURRENT_DIR = Path(__file__).resolve().parent
 PARENT_DIR = CURRENT_DIR.parent
 if str(PARENT_DIR) not in sys.path:
     sys.path.append(str(PARENT_DIR))
 
-from utils import print_llm_result
+from utils import invoke_prompt
 
-load_dotenv()
 
-msg1 = """
+variants = [
+    (
+        "zero-shot",
+        [
+            """
 Classify the log severity.
-
 Input: "CPU usage is 95%."
 Answer only with INFO, WARNING, or ERROR.
 """
-
-msg2 = """
+        ],
+    ),
+    (
+        "chain-of-thought",
+        [
+            """
 Classify the log severity.
-
 Input: "CPU usage is 95%."
 Think step by step about impact, evidence, and expected action.
 At the end, give only the final answer after "Answer:".
 """
-
-msg3 = """
-Generate five independent classifications for this log.
-Compare the final answers and choose the most consistent one.
-
+        ],
+    ),
+    (
+        "self-consistency",
+        [
+            """
+Classify the log severity.
 Input: "CPU usage is 95%."
-Answer only with INFO, WARNING, or ERROR.
+Reason independently and give the final answer after "Answer:".
 """
+            for _ in range(5)
+        ],
+    ),
+]
 
-llm = ChatOpenAI(model="gpt-4o")
+rows = []
+for name, prompts in variants:
+    total_input = 0
+    total_output = 0
+    answers = []
+    for prompt in prompts:
+        response = invoke_prompt(prompt, model="gpt-4o-mini", temperature=0.2)
+        usage = response.response_metadata["token_usage"]
+        total_input += usage["prompt_tokens"]
+        total_output += usage["completion_tokens"]
+        answers.append(response.content.strip().replace("\n", " ")[:80])
+    rows.append((name, len(prompts), total_input, total_output, total_input + total_output, answers))
 
-response1 = llm.invoke(msg1)
-response2 = llm.invoke(msg2)
-response3 = llm.invoke(msg3)
+baseline = rows[0][4]
 
-print_llm_result(msg1, response1)
-print_llm_result(msg2, response2)
-print_llm_result(msg3, response3)
+print("Technique | Calls | Input tokens | Output tokens | Total tokens | Relative total")
+print("--- | ---: | ---: | ---: | ---: | ---:")
+for name, calls, input_tokens, output_tokens, total_tokens, _answers in rows:
+    print(f"{name} | {calls} | {input_tokens} | {output_tokens} | {total_tokens} | {total_tokens / baseline:.1f}x")
+
+print("\nAmostras de resposta:")
+for name, _calls, _input_tokens, _output_tokens, _total_tokens, answers in rows:
+    print(f"- {name}: {answers[0]}")

@@ -94,3 +94,18 @@ Foram adicionados três exemplos complementares em `examples/`:
 - `11-react-evidence-trace.py`: demonstra o formato ReAct com observações vindas de evidências locais, preservando o cuidado da aula contra observações inventadas.
 
 A versão final desses complementos usa chamadas reais de LLM, mantendo o padrão da trilha `examples/` e tornando observáveis riscos práticos discutidos no transcript.
+
+## Atualização dos exemplos em 2026-04-24
+
+A transcrição `1. Transcript - Iniciando com Prompt Engineering.md` foi novamente usada como fonte de estudo, sem alteração do arquivo bruto.
+
+Foram reforçados no material principal:
+
+- prompt engineering como processo de desenho, teste e ajuste de instruções;
+- impacto de custo, latência, modelo e testabilidade;
+- diferença entre zero-shot sem exemplos e prompt necessariamente curto;
+- risco de exemplos ambíguos em one-shot/few-shot;
+- diferença entre self-consistency e Tree of Thought;
+- necessidade de observações reais em ReAct.
+
+A trilha `examples/` foi mantida com chamadas reais de LLM para preservar coerência com a aula, especialmente nos pontos em que a diferença entre modelos, custo, tokens, exemplos e raciocínio precisa aparecer na resposta produzida.

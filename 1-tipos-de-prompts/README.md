@@ -40,6 +40,8 @@ A trilha `examples/` também inclui exercícios complementares para observar ris
 - auditoria de ambiguidade em one-shot/few-shot;
 - trace ReAct com evidências locais.
 
+Os exemplos didáticos chamam LLMs reais para manter a coerência com a aula e tornar diferenças de resposta, custo e tokens observáveis. Defina `OPENAI_API_KEY` antes de executar os scripts.
+
 ## Como navegar entre as trilhas
 
 As duas pastas não são duplicatas simples.
@@ -88,6 +90,13 @@ Para rodar exercícios de comparação prática:
 python .\examples\9-token-budget-tradeoff.py
 python .\examples\10-few-shot-ambiguity-audit.py
 python .\examples\11-react-evidence-trace.py
+```
+
+Configure a chave antes de executar:
+
+```powershell
+$env:OPENAI_API_KEY="sua-chave"
+python .\examples\3-CoT.py
 ```
 
 Para reaproveitar a trilha genérica, o ponto de entrada principal é:

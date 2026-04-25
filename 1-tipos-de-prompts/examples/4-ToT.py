@@ -1,53 +1,45 @@
-from langchain_openai import ChatOpenAI
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from utils import print_llm_result
+import sys
+from pathlib import Path
 
-load_dotenv()
-msg1 = """
+CURRENT_DIR = Path(__file__).resolve().parent
+PARENT_DIR = CURRENT_DIR.parent
+if str(PARENT_DIR) not in sys.path:
+    sys.path.append(str(PARENT_DIR))
+
+from utils import invoke_prompt, print_llm_result
+
+
+prompts = [
+    """
 You are a senior software engineer.
-A user reports that an API request to the endpoint `/users` is taking 5 seconds to respond, which is too slow.
+A user reports that the API endpoint `/users` takes 5 seconds to respond.
 Think in a Tree of Thought manner:
-- Generate at least 3 different possible causes for this latency.
-- For each cause, reason step by step about how likely it is and how you would verify it.
-- Then compare the branches and choose the most plausible one as the primary hypothesis.
-- Finish with a recommended next action to debug or fix the issue.
-"""
-
-msg2 = f"""
+- Generate at least 3 possible causes for this latency.
+- For each cause, reason about likelihood and verification.
+- Compare the branches and choose the most plausible hypothesis.
+- Finish with a recommended next action.
+""",
+    """
 You are designing a service that processes millions of images daily.
 Think in a Tree of Thought manner:
-- Generate at least 3 different architecture options.
-- For each option, reason step by step about scalability, cost, and complexity.
+- Generate at least 3 architecture options.
+- For each option, reason about scalability, cost, and complexity.
 - Compare the options.
-- Choose the best trade-off and explain why it is superior to the others.
 - Finish with "Final Answer: " + the chosen option.
-"""
-
-msg3 = f"""
+""",
+    """
 You are designing a service that processes millions of images daily.
 Think in a Tree of Thought manner:
 - Think about at least 3 different architecture options.
-- For each option, reason step by step about scalability, cost, and complexity.
+- For each option, reason about scalability, cost, and complexity.
 - Compare the options.
 - Choose the best trade-off and explain why it is superior to the others.
 - Finish with "Final Answer: " + the chosen option with 6 words or less.
 
-- OUTPUT ONLY THE FINAL ANSWER, WITHOUT ANY OTHER TEXT.
-"""
+OUTPUT ONLY THE FINAL ANSWER, WITHOUT ANY OTHER TEXT.
+""",
+]
 
-# llm = ChatOpenAI(model="gpt-3.5-turbo")
-llm = ChatOpenAI(model="gpt-4o")
-# llm = ChatOpenAI(model="gpt-5-nano") # reasoning model
-
-
-# response1 = llm.invoke(msg1)
-response2 = llm.invoke(msg2)
-response3 = llm.invoke(msg3)
-
-# print_llm_result(msg1, response1)
-print_llm_result(msg2, response2)
-print_llm_result(msg3, response3)
+for prompt in prompts:
+    response = invoke_prompt(prompt, model="gpt-4o")
+    print_llm_result(prompt, response)

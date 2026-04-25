@@ -2,6 +2,8 @@
 
 Esta pasta contém a trilha didática do capítulo 1. Os scripts aqui são demonstrações diretas das técnicas, com menos parametrização e mais foco em clareza conceitual.
 
+Os scripts chamam LLMs reais para manter a coerência com a aula. Configure `OPENAI_API_KEY` antes de executar.
+
 ## Quando usar esta pasta
 
 Use `examples/` quando o objetivo for:
@@ -38,6 +40,13 @@ python .\examples\3-CoT.py
 python .\examples\7-Prompt-channing.py
 ```
 
+Configure a chave antes de executar:
+
+```powershell
+$env:OPENAI_API_KEY="sua-chave"
+python .\examples\0-Role-prompting.py
+```
+
 Para observar custo relativo, ambiguidade em exemplos e investigação baseada em evidências:
 
 ```powershell
@@ -49,6 +58,7 @@ python .\examples\11-react-evidence-trace.py
 ## Observações
 
 - Esta trilha usa `..\utils.py` para formatação de saída.
-- `7-Prompt-channing.py` grava `prompt_chaining_result.md`.
+- `..\utils.py` centraliza a chamada ao LLM e a impressão de prompts, respostas e tokens.
+- `7-Prompt-channing.py` grava e valida `prompt_chaining_result.md`.
 - Os nomes dos scripts mantêm uma convenção estável, inclusive capitalização e hífens.
 - Os scripts de custo, ambiguidade e ReAct ajudam a observar riscos que aparecem em prompts mais elaborados.

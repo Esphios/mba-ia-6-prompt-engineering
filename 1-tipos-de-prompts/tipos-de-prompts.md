@@ -2,6 +2,10 @@
 
 Este capítulo apresenta o conjunto base de técnicas de prompt engineering usado ao longo do restante do curso. A ideia central é simples: cada técnica aumenta o nível de controle sobre a resposta do modelo por um mecanismo diferente.
 
+Prompt engineering, neste contexto, não é apenas "escrever uma pergunta melhor". É o processo de desenhar, testar e ajustar instruções para que o modelo produza uma saída útil, verificável e adequada ao custo, à latência e ao risco da aplicação.
+
+Essa visão é importante porque o mesmo prompt pode ter resultados diferentes quando muda o modelo, o nível de detalhe, a quantidade de exemplos ou a forma de pedir raciocínio. Em protótipos, um prompt longo pode ser aceitável para explorar possibilidades. Em software, especialmente com muitas chamadas, cada token extra afeta custo e tempo de resposta.
+
 ## Progressão conceitual do capítulo
 
 O capítulo parte de técnicas simples, como `Role Prompting` e `Zero-shot`, e avança até estruturas mais elaboradas, como `Tree of Thought`, `ReAct`, `Prompt Chaining` e `Least-to-Most`.
@@ -16,6 +20,17 @@ Em termos pedagógicos, a progressão faz sentido porque cada técnica introduz 
 - decompor problemas maiores em partes menores.
 
 Três cuidados aparecem em várias técnicas do capítulo: estruturas mais elaboradas aumentam custo e latência, exemplos em excesso podem criar ambiguidade, e fluxos ReAct só são confiáveis quando as observações vêm de evidências reais.
+
+## Dimensões práticas que atravessam todas as técnicas
+
+A aula reforça quatro dimensões que devem acompanhar qualquer escolha de prompt:
+
+- qualidade: a resposta precisa resolver a tarefa, não apenas parecer convincente;
+- custo: prompts maiores, múltiplas amostras e cadeias com várias etapas consomem mais tokens;
+- latência: cada chamada adicional aumenta o tempo percebido pelo usuário;
+- testabilidade: prompts usados em aplicação precisam ser observáveis, comparáveis e ajustáveis.
+
+Plataformas de gestão e observabilidade de prompts, como ferramentas de tracing e avaliação, entram nesse ponto: elas ajudam a registrar versões, comparar respostas, medir custo e entender como o prompt se comporta em produção. O capítulo não aprofunda essas ferramentas, mas prepara o vocabulário necessário para estudá-las depois.
 
 ## Mapa conceitual das técnicas
 
@@ -80,6 +95,8 @@ Executa a tarefa sem exemplos, confiando apenas na instrução e no conhecimento
 
 É o melhor ponto de partida quando a tarefa já é bem conhecida pelo modelo e quando custo e latência importam. Também é a forma mais clara de medir a capacidade base do modelo para aquele problema.
 
+Zero-shot não significa prompt curto obrigatoriamente. Um prompt pode ter bastante contexto e ainda ser zero-shot se não trouxer exemplos de entrada e saída. A característica central é a ausência de demonstração.
+
 Quando usar:
 
 - para tarefas simples, diretas ou muito conhecidas pelo modelo;
@@ -109,6 +126,8 @@ Esse tipo de tarefa tende a funcionar bem em zero-shot porque:
 Ensina o padrão esperado com um ou mais exemplos.
 
 É útil quando o modelo precisa aprender formato, tom ou regra de classificação por demonstração. O risco aqui é confundir o modelo com exemplos ruins, excessivos ou inconsistentes.
+
+O ponto crítico é que exemplos também viram instruções. Um exemplo ambíguo, contraditório ou excessivamente específico pode enviesar a resposta mais do que ajudar. Por isso, one-shot e few-shot devem ser tratados como material de treino em miniatura, não como decoração do prompt.
 
 Quando usar:
 
@@ -140,6 +159,8 @@ Para observar esse risco, rode `examples/10-few-shot-ambiguity-audit.py`. O scri
 Pede raciocínio passo a passo para melhorar tarefas com lógica intermediária.
 
 É valioso quando o problema tem dependências internas, cálculo, comparação ou planejamento. Em contrapartida, aumenta custo e latência e pode produzir explicações convincentes, mas erradas.
+
+Em modelos que já fazem raciocínio interno mais sofisticado, pedir uma cadeia explícita pode não trazer ganho proporcional. Antes de usar CoT por padrão, compare a qualidade obtida com uma instrução mais simples e verifique se o raciocínio exposto realmente ajuda na auditoria.
 
 Quando usar:
 
@@ -190,6 +211,8 @@ Exemplo:
 Explora caminhos alternativos como ramos de decisão antes de escolher uma solução.
 
 Essa técnica é indicada quando há múltiplas alternativas plausíveis e trade-offs relevantes. Sem critérios explícitos de avaliação, porém, a árvore vira apenas brainstorming mais caro.
+
+A diferença para self-consistency é o formato de exploração. Self-consistency repete caminhos para buscar convergência de resposta; Tree of Thought cria alternativas distintas, compara ramos e escolhe com base em critérios.
 
 Quando usar:
 
@@ -242,6 +265,8 @@ Isso tende a produzir respostas mais organizadas do que pedir o ADR completo de 
 Alterna raciocínio, ação e observação em ciclos sucessivos.
 
 É apropriada quando o agente precisa investigar, testar hipótese, observar evidência e então ajustar o próximo passo. O principal risco é simular ações ou observações que não ocorreram de fato.
+
+Em uso sério, a observação deve vir de evidência real: log, arquivo, consulta, teste, API ou ferramenta executada. Se a observação for apenas imaginada pelo modelo, o formato ReAct perde justamente a propriedade que o torna útil.
 
 Quando usar:
 
@@ -332,6 +357,8 @@ Não existe técnica universalmente melhor. Em produção, muitas vezes a melhor
 Para tangibilizar essa comparação, rode `examples/9-token-budget-tradeoff.py`. Ele usa uma estimativa local simples para mostrar como zero-shot, few-shot, Chain of Thought e self-consistency podem ter custos relativos muito diferentes para uma tarefa pequena.
 
 Para ReAct, rode também `examples/11-react-evidence-trace.py`. Ele força o modelo a usar o formato Thought/Action/Observation sobre evidências locais de código, schema e log para chegar a uma hipótese auditável.
+
+Os exemplos da pasta `examples/` usam chamadas reais de LLM para que diferenças de resposta, raciocínio, custo e tokens sejam observáveis. Configure `OPENAI_API_KEY` antes de executá-los.
 
 ## Síntese
 

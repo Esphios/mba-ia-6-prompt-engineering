@@ -73,7 +73,11 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 ## Editorial Rules
 
 - Preserve all relevant content.
+- Preserve the original transcript file unless the user explicitly asks to edit it. Prefer updating the canonical lesson/study file and recording editorial decisions in history.
 - Remove only content that is clearly redundant or empty.
+- Preserve teacher tips, examples, analogies, definitions, caveats, operational warnings, and Q&A explanations when they clarify how to apply the lesson.
+- Detail and exemplify transcript content correctly: turn concrete teacher examples, live-demo observations, warnings, trade-offs, and Q&A into study-ready explanations instead of flattening them into short summaries.
+- Do not compress a lecture into a short summary when the user asks for study material; make it more readable and navigable while keeping the instructional substance.
 - Do not invent facts, examples, definitions, or transitions not grounded in the input.
 - Keep domain vocabulary unless the source itself makes it unusable.
 - Prefer concise editorial rewriting over paraphrase inflation.
@@ -81,6 +85,38 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 - Do not flatten disagreements, caveats, or alternative formulations into one statement unless they are truly duplicate.
 - When the transcript contains lists scattered across different moments, consolidate them into one coherent list.
 - When producing Portuguese output, ensure correct grammar, accents, and `ç` usage.
+
+## Repository-Aware Notes
+
+- When the source material is tied to a repository, verify the current file and folder names before preserving commands, paths, or example references.
+- Do not assume the lesson source is named `lesson.md`, `lessons.md`, or any fixed filename. Use the actual `.md` or `.txt` file provided by the user or discovered in the target folder.
+- When a chapter follows a naming convention based on the folder name, prefer the canonical lesson filename derived from the folder name after removing a numeric prefix such as `1-`, `2-`, or `3-`.
+- Separate stable theory from implementation-specific details. Keep stable concepts in the main study notes, but move stale commands, narrated sample outputs, and time-bound version claims to a history or legacy file.
+- Prefer additive, minimal edits to existing chapter files. Do not rewrite, rename, delete, or structurally replace pre-existing materials unless the user explicitly asks for that level of change or the current structure is objectively broken.
+- Never move deep lesson content into `AGENTS.md`.
+- Never use `history.md` as a second lesson or as the primary chapter overview.
+- If `README.md`, `AGENTS.md`, lesson notes, and history overlap, keep them consistent but at clearly different levels of detail.
+- If the provided source file is empty or materially insufficient, do not fabricate a lesson. Record that limitation explicitly and stop at folder/documentation alignment.
+- Before concluding that a lesson source is empty, check whether there is recoverable local history or editor backup for that exact file path.
+
+## Documentation Role Checks
+
+Before finalizing any repository-tied lesson rewrite, verify all of the following:
+
+- `README.md` does not carry the full lesson text.
+- `AGENTS.md` is shorter than the lesson and focused on agent behavior, constraints, and file roles.
+- the canonical lesson file remains the deepest explanation in the folder.
+- `history.md` stores removed or normalized material rather than competing with the lesson.
+- transcript files remain unchanged unless the user explicitly requested transcript edits.
+
+## Final Review
+
+Before finishing a repository-tied update:
+
+- Review the theoretical material against the transcript and verify that concepts, examples, caveats, and terminology remain faithful to the source.
+- Review the practical surface: paths, commands, example references, generated artifacts, and chapter navigation must match the real tree.
+- Run available Markdown, syntax, type, or repository checks when they exist; at minimum, inspect changed Markdown for broken file names and unresolved placeholders.
+- Resolve editor/static-analysis flags introduced by the change. If a required check cannot run, state the blocker and the exact unverified item.
 
 ## Diagram And Table Heuristics
 
