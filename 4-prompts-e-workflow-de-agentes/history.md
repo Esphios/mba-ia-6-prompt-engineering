@@ -54,6 +54,12 @@ Esse nome é importante para rastreabilidade porque:
 - O uso de validação externa, como MCPs, sempre foi opcional e subordinado às especificações dos agentes.
 - A seção aplicada originalmente nomeada como `X.1 -Exploração e Workflow para Modernização de Legados/` foi movida para `4.1-exploracao-e-workflow-para-modernizacao-de-legados/`, pois aprofunda o mesmo tema de workflow multiagente com foco em Project State para sistemas legados.
 
+## Revisão com transcrição
+
+- A revisão atual usou `4. Transcript - Prompt para execução de agentes workflows.md` como fonte de conferência conceitual, sem alterar a transcrição.
+- Foram reforçados pontos sobre agentes como arquivos declarativos, exemplos de acionamento, idioma do prompt, validação externa via MCPs, limitações quando não há acesso externo e trade-offs de registro no manifesto.
+- A documentação conceitual foi normalizada para explicar o conteúdo diretamente; observações de origem e decisões editoriais permanecem neste histórico.
+
 ## Contexto removido do AGENTS
 
 O `AGENTS.md` anterior acumulava documentação de estudo, regras operacionais e histórico no mesmo arquivo. A reorganização atual separa essas funções para reduzir redundância e tornar a leitura mais clara.

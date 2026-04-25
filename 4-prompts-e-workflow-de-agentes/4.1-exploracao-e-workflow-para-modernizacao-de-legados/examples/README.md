@@ -22,16 +22,17 @@ Os exemplos 2, 3 e 4 geram artefatos em `examples/generated/`. Essa pasta é rec
 | `1-architecture-report-prompt.py` | Prompt vago versus prompt estruturado para Project State | Audita critérios do prompt e, opcionalmente, compara respostas reais de LLM |
 | `2-project-state-artifact-builder.py` | Orquestrador, manifesto e dependência entre relatórios | Gera `manifest.json`, relatório arquitetural, dependências, componentes e overview |
 | `3-component-priority-score.py` | Acoplamento aferente/eferente e priorização de modernização | Calcula ranking de risco e grava CSV/Markdown |
-| `4-bounded-report-review.py` | Revisores com limite de iteração | Revisa um relatório de componente até atender critérios ou atingir o limite |
+| `4-bounded-report-review.py` | Revisores com limite de iteração | Revisa um relatório de componente até atender critérios ou atingir o limite; opcionalmente chama um LLM para revisar o relatório final |
 
 ## Execução com LLM
 
-O primeiro exemplo tem execução local por padrão e não consome API. Para chamar um modelo via LangChain/OpenAI:
+Os exemplos 1 e 4 têm execução local por padrão e não consomem API. Para chamar um modelo via LangChain/OpenAI:
 
 ```powershell
 $env:RUN_LLM="1"
 $env:OPENAI_API_KEY="sua-chave"
 python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\1-architecture-report-prompt.py"
+python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\4-bounded-report-review.py"
 ```
 
-Sem essas variáveis, o script ainda mostra a diferença estrutural entre o prompt fraco e o prompt adequado.
+Sem essas variáveis, os scripts pulam a chamada ao modelo e continuam exibindo a comparação estrutural, os critérios de revisão e os artefatos gerados localmente.

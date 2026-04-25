@@ -43,6 +43,8 @@ A subseção 4.1 contém estudo e exemplos executáveis:
 python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\1-architecture-report-prompt.py"
 ```
 
+Os exemplos da subseção rodam localmente por padrão. Quando `RUN_LLM=1`, `OPENAI_API_KEY` e `langchain-openai` estiverem disponíveis, os exemplos 1 e 4 também chamam um LLM real para comparar prompts e revisar relatório final.
+
 ## Importância do capítulo
 
 Este é o capítulo que mostra como Prompt Engineering deixa de ser apenas instrução para um modelo e passa a virar protocolo entre múltiplos agentes, com estado, cobertura e auditabilidade.

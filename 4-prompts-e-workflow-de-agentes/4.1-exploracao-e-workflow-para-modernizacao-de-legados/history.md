@@ -2,7 +2,7 @@
 
 ## Origem do material
 
-- `Aula.html` foi recebido como fonte original, mas seu conteúdo é uma transcrição textual com timestamps, não um HTML estrutural.
+- `Transcript - Exploração e Workflow para Modernização de Legados.html` foi recebido como fonte original, mas seu conteúdo é uma transcrição textual com timestamps, não um HTML estrutural.
 - A aula principal foi reorganizada em `exploracao-e-workflow-para-modernizacao-de-legados.md` para estudo em Markdown.
 - O material foi movido da raiz `X.1 -Exploração e Workflow para Modernização de Legados/` para `4-prompts-e-workflow-de-agentes/4.1-exploracao-e-workflow-para-modernizacao-de-legados/`, passando a funcionar como subseção aplicada do capítulo 4.
 
@@ -38,6 +38,13 @@
 - `examples/2-project-state-artifact-builder.py` passou a gerar artefatos reais de Project State em `examples/generated/project-state/`.
 - `examples/3-component-priority-score.py` passou a calcular ranking de prioridade e salvar CSV/Markdown.
 - `examples/4-bounded-report-review.py` passou a demonstrar revisão limitada de relatório de componente.
+
+## Revisão de exemplos com LLM
+
+- A documentação da seção 4.1 foi corrigida para apontar para o nome real da transcrição preservada.
+- Os exemplos 1 e 4 agora favorecem chamadas reais de LLM quando `RUN_LLM=1`, `OPENAI_API_KEY` e `langchain-openai` estão disponíveis.
+- Os exemplos 2 e 3 permaneceram determinísticos porque demonstram geração de artefatos e métricas inspecionáveis, não produção textual por modelo.
+- As chamadas opcionais de LLM pulam a execução sem credenciais e relatam falhas de API sem substituir a resposta por simulação local.
 
 
 

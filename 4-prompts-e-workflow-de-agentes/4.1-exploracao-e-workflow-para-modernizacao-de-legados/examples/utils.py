@@ -82,22 +82,32 @@ def load_dotenv_if_available() -> None:
     load_dotenv()
 
 
-def get_optional_llm(model: str = "gpt-4o-mini", temperature: float = 0) -> Any | None:
-    """Return a LangChain chat client only when the student opts in."""
+def llm_skip_reason() -> str | None:
     load_dotenv_if_available()
 
     if os.getenv("RUN_LLM", "").lower() not in {"1", "true", "yes"}:
-        return None
-
+        return "RUN_LLM não está habilitado"
     if not os.getenv("OPENAI_API_KEY"):
-        return None
-
+        return "OPENAI_API_KEY não está definida"
     try:
         langchain_module = importlib.import_module("langchain_openai")
     except ModuleNotFoundError:
+        return "langchain-openai não está instalado"
+    if not callable(getattr(langchain_module, "ChatOpenAI", None)):
+        return "ChatOpenAI não está disponível em langchain_openai"
+    return None
+
+
+def get_optional_llm(model: str = "gpt-4o-mini", temperature: float = 0) -> Any | None:
+    """Return a LangChain chat client only when the student opts in."""
+    if llm_skip_reason() is not None:
         return None
 
+    langchain_module = importlib.import_module("langchain_openai")
     chat_openai = getattr(langchain_module, "ChatOpenAI", None)
-    if not callable(chat_openai):
-        return None
     return chat_openai(model=model, temperature=temperature)
+
+
+def response_text(response: Any) -> str:
+    content = getattr(response, "content", response)
+    return str(content)

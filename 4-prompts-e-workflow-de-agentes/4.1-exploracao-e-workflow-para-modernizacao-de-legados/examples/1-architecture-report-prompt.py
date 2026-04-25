@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TypedDict
 
-from utils import estimate_words, get_optional_llm, print_section, print_table
+from utils import estimate_words, get_optional_llm, llm_skip_reason, print_section, print_table, response_text
 
 
 class PromptAudit(TypedDict):
@@ -101,23 +101,27 @@ def invoke_if_enabled() -> None:
     llm = get_optional_llm()
     if llm is None:
         print(
-            "LLM não executado. Para comparar as respostas reais, defina "
-            "RUN_LLM=1 e OPENAI_API_KEY antes de rodar o script."
+            "LLM não executado: "
+            f"{llm_skip_reason()}. Para comparar respostas reais, defina RUN_LLM=1, "
+            "OPENAI_API_KEY e instale langchain-openai."
         )
         return
 
-    print_section("Resposta do prompt vago")
-    naive_response = llm.invoke(NAIVE_PROMPT)
-    print(naive_response.content)
+    try:
+        print_section("Resposta do prompt vago")
+        naive_response = llm.invoke(NAIVE_PROMPT)
+        print(response_text(naive_response))
 
-    print_section("Resposta do prompt estruturado")
-    structured_response = llm.invoke(
-        [
-            ("system", SYSTEM_PROMPT),
-            ("user", STRUCTURED_USER_PROMPT),
-        ]
-    )
-    print(structured_response.content)
+        print_section("Resposta do prompt estruturado")
+        structured_response = llm.invoke(
+            [
+                ("system", SYSTEM_PROMPT),
+                ("user", STRUCTURED_USER_PROMPT),
+            ]
+        )
+        print(response_text(structured_response))
+    except Exception as exc:
+        print(f"Chamada ao LLM falhou: {type(exc).__name__}: {exc}")
 
 
 def main() -> None:

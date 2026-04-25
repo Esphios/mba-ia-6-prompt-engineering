@@ -2,7 +2,16 @@ from __future__ import annotations
 
 from typing import TypedDict
 
-from utils import GENERATED_DIR, print_section, print_table, require_text, write_text
+from utils import (
+    GENERATED_DIR,
+    get_optional_llm,
+    llm_skip_reason,
+    print_section,
+    print_table,
+    require_text,
+    response_text,
+    write_text,
+)
 
 
 class ComponentFacts(TypedDict):
@@ -78,6 +87,39 @@ def revise(report: str, missing: list[str]) -> str:
     return "\n\n".join(sections)
 
 
+def invoke_llm_reviewer(report: str) -> None:
+    llm = get_optional_llm()
+    if llm is None:
+        print(
+            "LLM não executado: "
+            f"{llm_skip_reason()}. Para obter uma revisão real do relatório final, "
+            "defina RUN_LLM=1, OPENAI_API_KEY e instale langchain-openai."
+        )
+        return
+
+    prompt = f"""
+Você é um revisor de Project State para modernização de legados.
+Revise o relatório abaixo sem inventar fatos que não estejam no texto.
+
+Critérios:
+- confirme se objetivo, arquivos, dependências, integrações, testes e itens não verificados estão claros;
+- aponte lacunas concretas;
+- não estime prazo;
+- responda em pt-BR com no máximo 6 bullets.
+
+Relatório:
+{report}
+"""
+
+    try:
+        review = llm.invoke(prompt)
+    except Exception as exc:
+        print(f"Chamada ao LLM falhou: {type(exc).__name__}: {exc}")
+        return
+
+    print(response_text(review))
+
+
 def main() -> None:
     max_iterations = 3
     report = INITIAL_REPORT
@@ -117,6 +159,9 @@ def main() -> None:
         print(f"Pendências restantes após {max_iterations} iterações: {', '.join(final_missing)}")
     else:
         print("Critérios mínimos atendidos sem loop infinito.")
+
+    print_section("Revisão opcional com LLM")
+    invoke_llm_reviewer(report)
 
 
 if __name__ == "__main__":

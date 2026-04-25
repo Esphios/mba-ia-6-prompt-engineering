@@ -42,7 +42,7 @@ Use `history.md` para:
 
 ## Artefatos desta pasta
 
-Esta pasta combina explicação conceitual e artefatos práticos. Esses arquivos ajudam a conectar a estrutura de prompts com exemplos reais de especificação:
+Esta pasta combina explicação conceitual e artefatos práticos. Esses arquivos conectam a estrutura de prompts com especificações reais:
 
 | Artefato                                    | Papel no capítulo                                                      |
 | ------------------------------------------- | ---------------------------------------------------------------------- |
@@ -54,7 +54,7 @@ Esta pasta combina explicação conceitual e artefatos práticos. Esses arquivos
 | `agents/orchestrator.md`                    | Especificação do agente orquestrador responsável por `MANIFEST.md`     |
 | `commands/run-project-state-full-report.md` | Comando que encadeia as fases e operacionaliza o workflow multiagente  |
 
-Na prática, estes arquivos materializam os exemplos mencionados no conteúdo:
+Na prática, estes arquivos materializam a separação entre prompt, agente, comando e estado:
 
 - O exemplo de auditoria de dependências corresponde ao agente `dependency-auditor`.
 - A análise de arquitetura e a análise por componente aparecem como agentes separados, reforçando a separação de responsabilidades.
@@ -80,13 +80,37 @@ Ao montar um prompt mais robusto, a estrutura sugerida inclui:
 
 O ponto mais importante é a clareza. Muitas vezes, a dificuldade em escrever um bom prompt não está na IA, mas em não sabermos exatamente o que queremos pedir.
 
+## Agentes como arquivos declarativos
+
+Um agente especializado pode ser descrito como um arquivo declarativo: metadados identificam o agente e o corpo do arquivo define seu contrato operacional. Em ferramentas como Claude Code, Codex, Gemini CLI ou ambientes semelhantes, esses metadados ajudam o coordenador a decidir quando o agente deve ser chamado.
+
+Os metadados úteis incluem:
+
+- Nome do agente
+- Descrição curta do papel
+- Modelo preferencial, quando a ferramenta permitir essa escolha
+- Exemplos de acionamento
+- Restrições de escopo
+
+Os exemplos de acionamento são especialmente importantes. Quando o coordenador não chama o agente no momento esperado, um bom ajuste é transformar a chamada desejada em exemplo dentro da própria especificação do agente. Isso reduz ambiguidade sobre quando aquele especialista é útil.
+
+O corpo do agente continua sendo o ponto principal: ele deve explicar responsabilidades, entradas, formato de saída, critérios e ações proibidas. Os metadados ajudam na seleção; o contrato textual orienta a execução.
+
+## Idioma do prompt
+
+Prompts em inglês podem funcionar melhor em alguns modelos porque grande parte do treinamento e da documentação técnica está nesse idioma. Isso não significa que prompts em pt-BR sejam inadequados.
+
+Uma prática pragmática é escrever primeiro no idioma em que o autor consegue ser mais preciso. Se o prompt precisar ser compartilhado em um ambiente que usa inglês, ele pode ser traduzido com apoio de IA, mas a tradução precisa de revisão humana. Pequenas mudanças de termo podem alterar escopo, severidade ou obrigação.
+
+Também é possível escrever o prompt em um idioma e exigir o relatório final em outro. O ponto decisivo é declarar essa expectativa explicitamente.
+
 ## Exemplo: agente de auditoria de dependências
 
-O exemplo desta seção está representado de forma concreta no arquivo `agents/dependency-auditor.md`, que transforma a estrutura conceitual em uma especificação operacional de agente.
+O arquivo `agents/dependency-auditor.md` transforma a estrutura conceitual desta seção em uma especificação operacional de agente.
 
 ### Persona e escopo
 
-No exemplo apresentado, o agente é descrito como:
+Nesse agente, a persona é descrita como:
 
 - `senior software engineer`
 - Especialista em gerenciamento de dependências
@@ -168,6 +192,8 @@ Os critérios tornam o prompt mais verificável. Exemplos:
 
 Quando disponível, o agente também pode usar ferramentas externas, como MCP servers, para validar versões, manutenção e vulnerabilidades.
 
+Esse uso precisa ser condicional. Se o agente não tiver acesso a registros externos, bancos de vulnerabilidades, MCP servers ou documentação atualizada, ele deve declarar a limitação e trabalhar apenas com as evidências disponíveis no projeto. Isso evita que o relatório pareça mais verificado do que realmente está.
+
 ### Ambiguidades e pressupostos
 
 O prompt pode antecipar cenários ambíguos, por exemplo:
@@ -181,7 +207,7 @@ Esse tipo de instrução evita decisões implícitas mal interpretadas.
 
 ### Instruções negativas
 
-Algumas proibições importantes foram reforçadas no exemplo:
+Algumas proibições importantes para esse tipo de agente:
 
 - Não modificar o codebase
 - Não sugerir edição direta de código
@@ -236,11 +262,11 @@ Os elementos descritos acima aparecem de forma explícita em `agents/dependency-
 - Tratamento de erro
 - Workflow
 
-Isso confirma que o material não apenas descreve a estrutura de prompt, mas também traz uma implementação textual completa dela dentro da própria pasta.
+Assim, o capítulo não fica apenas na estrutura abstrata: ele contém uma implementação textual completa dentro da própria pasta.
 
 ## Resultado do prompt
 
-Após apresentar a estrutura, o material discute o resultado gerado pelo prompt na prática. A ênfase não está em uma ferramenta específica, mas em como a qualidade do prompt afeta o resultado, independentemente de estar sendo usado no Claude Code, Gemini, Codex ou outra solução.
+A qualidade do prompt afeta diretamente o resultado, independentemente de estar sendo usado no Claude Code, Gemini, Codex ou outra solução. Um prompt estruturado tende a produzir relatórios mais organizados, auditáveis e comparáveis.
 
 A principal mensagem é:
 
@@ -256,7 +282,7 @@ Dentro desta pasta, o resultado prático não aparece como um relatório executa
 
 ## Workflow multiagente
 
-Na parte seguinte, o material evolui do agente único para um workflow com vários agentes especializados coordenados por um agente principal.
+O capítulo evolui do agente único para um workflow com vários agentes especializados coordenados por um agente principal.
 
 ### Papéis no fluxo
 
@@ -425,7 +451,7 @@ O workflow do orquestrador segue algumas regras:
 
 ### Princípios de decisão
 
-O material destaca alguns princípios úteis:
+Alguns princípios úteis:
 
 - `separation of concerns`: cada papel decide apenas o que lhe compete
 - `parallel safe recording`: registrar resultados cedo para reduzir riscos operacionais
@@ -478,7 +504,7 @@ O template correspondente aparece em duas camadas:
 
 ## Trade-off operacional
 
-O material também discute um trade-off importante:
+Há um trade-off importante:
 
 - Registrar no manifesto após cada tarefa aumenta o controle e a rastreabilidade
 - Registrar apenas ao final de um bloco paralelo reduz overhead, mas aumenta o risco de perder estado se a sessão for interrompida

@@ -7,7 +7,7 @@ Esta subseção do capítulo 4 mostra como usar Prompt Engineering para iniciar 
 | Caminho | Papel |
 | --- | --- |
 | `exploracao-e-workflow-para-modernizacao-de-legados.md` | material principal para estudo |
-| `Aula.html` | transcrição original com timestamps |
+| `Transcript - Exploração e Workflow para Modernização de Legados.html` | transcrição original com timestamps |
 | `history.md` | memória editorial e contexto preservado |
 | `examples/` | exemplos executáveis do workflow e dos artefatos de Project State |
 | `AGENTS.md` | orientações curtas para agentes |
@@ -28,7 +28,7 @@ Para a explicação completa, leia `exploracao-e-workflow-para-modernizacao-de-l
 
 ## Como usar os exemplos
 
-Os exemplos usam um cenário fictício de monolito CRM legado para demonstrar conceitos de Project State com comportamento observável. A maioria usa apenas biblioteca padrão do Python; o primeiro também pode chamar um LLM via LangChain/OpenAI quando `RUN_LLM=1` e `OPENAI_API_KEY` estiverem definidos.
+Os exemplos usam um cenário fictício de monolito CRM legado para demonstrar conceitos de Project State com comportamento observável. Eles rodam localmente por padrão; os exemplos 1 e 4 também podem chamar um LLM via LangChain/OpenAI quando `RUN_LLM=1` e `OPENAI_API_KEY` estiverem definidos.
 
 ```powershell
 python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\1-architecture-report-prompt.py"
@@ -37,7 +37,7 @@ python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-moderni
 python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\4-bounded-report-review.py"
 ```
 
-Os exemplos 2, 3 e 4 criam arquivos em `examples/generated/`, permitindo inspecionar manifesto, relatórios, ranking de prioridade e versões revisadas.
+Os exemplos 2, 3 e 4 criam arquivos em `examples/generated/`, permitindo inspecionar manifesto, relatórios, ranking de prioridade e versões revisadas. A chamada de LLM do exemplo 4 é complementar à revisão local e não substitui a validação dos artefatos.
 
 ## Importância do capítulo
 

@@ -38,7 +38,7 @@ O ponto mais importante do capítulo é este:
 
 ## O que muda ao usar Codex
 
-No material original, o comando `run-project-state-full-report` fala em `Claude Code (YOU)` como coordenador. No uso com Codex, a adaptação é:
+O comando `run-project-state-full-report` usa `Claude Code (YOU)` como coordenador. No uso com Codex, a adaptação é:
 
 - `Claude Code (YOU)` vira **Codex principal**;
 - a lógica do workflow continua a mesma;

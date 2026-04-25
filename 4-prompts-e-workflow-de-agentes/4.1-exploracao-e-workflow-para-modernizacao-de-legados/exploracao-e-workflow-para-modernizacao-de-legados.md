@@ -405,7 +405,7 @@ Por isso, em um Project State maduro, pode fazer sentido ter um agente específi
 - cobrem apenas caminho feliz?
 - existem testes fora da pasta do componente?
 
-Esse último ponto apareceu na demonstração: em um sistema antigo, o padrão de testes havia mudado ao longo do tempo, e o agente não encontrou todos os testes porque eles estavam em outras pastas. Isso deve virar instrução no prompt.
+Em sistemas antigos, o padrão de testes pode ter mudado ao longo do tempo. Se os testes estiverem espalhados em pastas diferentes, o agente pode concluir que não existe cobertura suficiente apenas porque procurou nos caminhos errados. Isso deve virar instrução explícita no prompt.
 
 ## Três estruturas de prompt
 
@@ -446,7 +446,7 @@ Estrutura comum:
 - parâmetros aceitos;
 - instruções negativas.
 
-Na demonstração, esse prompt gerava um Project State completo e um README final. Ele também aceitava argumentos como:
+Esse prompt pode gerar um Project State completo e um README final. Ele também pode aceitar argumentos como:
 
 - `project_folder`: analisar apenas uma pasta específica dentro de um repositório grande;
 - `output_folder`: mudar onde os relatórios serão gerados;
@@ -595,12 +595,12 @@ A frase central é que prompt virou um tipo de código: antes se debugava códig
 
 Os exemplos em `examples/` aplicam os conceitos em tarefas observáveis:
 
-- `1-architecture-report-prompt.py`: compara um prompt vago com um prompt estruturado para relatório arquitetural, incluindo cobertura explícita dos componentes e itens não verificados.
+- `1-architecture-report-prompt.py`: compara um prompt vago com um prompt estruturado para relatório arquitetural, incluindo cobertura explícita dos componentes, itens não verificados e chamada opcional de LLM.
 - `2-project-state-artifact-builder.py`: gera um Project State mínimo com manifesto, relatório arquitetural, relatório de dependências, relatórios por componente e visão geral.
 - `3-component-priority-score.py`: calcula acoplamento aferente/eferente, criticidade, cobertura de testes e risco para priorizar modernização.
-- `4-bounded-report-review.py`: demonstra um revisor com limite de iterações, evitando loop infinito enquanto melhora um relatório de componente.
+- `4-bounded-report-review.py`: demonstra um revisor com limite de iterações, evitando loop infinito enquanto melhora um relatório de componente; quando LLM está habilitado, também solicita uma revisão real do relatório final.
 
-Eles não substituem uma ferramenta real de IA, mas ajudam a enxergar a estrutura do processo. O primeiro exemplo pode chamar um LLM se as variáveis `RUN_LLM` e `OPENAI_API_KEY` forem configuradas; os demais geram artefatos locais inspecionáveis.
+Eles não substituem uma ferramenta real de IA, mas ajudam a enxergar a estrutura do processo. Os exemplos 1 e 4 podem chamar um LLM se as variáveis `RUN_LLM` e `OPENAI_API_KEY` forem configuradas; os exemplos 2 e 3 permanecem locais porque o objetivo é inspecionar artefatos e métricas determinísticas.
 
 ## Pontos ambíguos ou incompletos
 
