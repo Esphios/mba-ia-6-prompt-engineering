@@ -246,12 +246,12 @@ LangChainStringEvaluator(
 
 ## Setup do Ambiente
 
-Este exemplo é auto-contido e possui seus próprios arquivos de configuração.
+Este exemplo usa o ambiente virtual e o `requirements.txt` da raiz do repositório.
 
 ### 1. Criar ambiente virtual
 
 ```bash
-cd 1-basic
+cd ..\..
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # ou
@@ -266,7 +266,7 @@ pip install -r requirements.txt
 
 ### 3. Configurar variáveis de ambiente
 
-Copie o arquivo `.env.example` para `.env` e configure suas chaves de API:
+Copie o arquivo `.env.example` da raiz para `.env` e configure suas chaves de API:
 
 ```bash
 cp .env.example .env
@@ -277,7 +277,9 @@ cp .env.example .env
 
 ```bash
 # Ativar ambiente virtual (se não estiver ativo)
+cd ..\..
 source venv/bin/activate
+cd 7-evaluation\1-basic
 
 # Executar exemplos na ordem
 python 1-format-eval.py
@@ -303,4 +305,4 @@ python 6-embedding-distance-eval.py
 
 - **LangSmith Docs**: https://docs.smith.langchain.com/
 - **LangChain Evaluators**: https://python.langchain.com/docs/guides/productionization/evaluation/
-- **Projeto completo**: `../AGENTS.md`
+- **Material principal do capítulo**: `../prompt-evaluation.md`

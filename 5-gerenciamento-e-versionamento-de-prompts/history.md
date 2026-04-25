@@ -58,3 +58,7 @@ Esses pontos são potencialmente úteis mais tarde e, por isso, ficam preservado
 ## Observação de stack
 
 O capítulo continua usando uma stack mais nova de LangChain e LangGraph do que os capítulos introdutórios do curso. Esse contraste é parte do contexto pedagógico e foi preservado.
+
+## Alinhamento com transcript em 2026-04-24
+
+O README passou a registrar explicitamente a transcrição `5. Transcript - Gestão e versionamento de prompt.md` como artefato preservado. A lista de tópicos também passou a citar documentação, categorização e links simbólicos para prompts de uso geral, que são pontos recorrentes no transcript e ajudam a separar prompts reutilizáveis de prompts específicos de projeto.

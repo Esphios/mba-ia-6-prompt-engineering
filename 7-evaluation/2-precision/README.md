@@ -81,7 +81,7 @@ Demonstra o **trade-off entre Precision e Recall** através de estratégias de p
 ### Ativar ambiente virtual
 ```bash
 cd 7-evaluation
-source venv/bin/activate
+source ../venv/bin/activate
 ```
 
 ### Executar exemplos
@@ -119,7 +119,7 @@ python 3-balanced-best-f1.py
 
 ## Arquitetura
 
-### Módulo Compartilhado (`shared_utils.py`)
+### Módulo Compartilhado (`metrics.py`)
 
 - `create_run_function(prompt_name)` - Factory para criar funções de análise
 - `calculate_pr_f1()` - Lógica genérica de P/R/F1
@@ -197,7 +197,7 @@ Para métricas de classificação, é necessário implementar **summary evaluato
 ## Upload do Dataset (primeira vez)
 
 ```bash
-source venv/bin/activate
+source ../venv/bin/activate
 python 2-precision/upload_dataset.py
 ```
 

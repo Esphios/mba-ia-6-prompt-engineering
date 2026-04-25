@@ -126,7 +126,9 @@ Ambos recebem `{files: dict}` e retornam documentação em formato markdown.
 
 ```bash
 # 1. Ativar venv
+cd 7-evaluation
 source ../venv/bin/activate
+cd 4-pairwise-doc
 
 # 2. Upload do dataset (primeira vez)
 python upload_dataset.py
@@ -276,7 +278,8 @@ completeness:  0.95
 ## Arquivos
 
 - `run.py`: Script principal (executa avaliações)
-- `utils.py`: Factories (prompts, judge, evaluators)
+- `pairwise_helpers.py`: Factories de prompts e juiz pairwise
+- `doc_evaluators.py`: Evaluators customizados de documentação
 - `upload_dataset.py`: Upload de dataset para LangSmith
 - `create_prompt.py`: Cria prompts A e B no LangSmith
 - `dataset.jsonl`: Exemplos de codebases Python

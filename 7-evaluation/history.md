@@ -685,3 +685,18 @@ Isso aconteceu porque o objetivo do capítulo não é arquivar uma transcrição
 - recuperar a intenção original da aula;
 - entender o que foi condensado;
 - evitar perda de informação conceitual e operacional relevante.
+
+## Alinhamento documental em 2026-04-24
+
+O `AGENTS.md` do capítulo foi reduzido para instruções operacionais curtas, seguindo o padrão dos demais capítulos. O conteúdo conceitual e de setup permanece distribuído entre:
+
+- `prompt-evaluation.md`, como material principal;
+- `README.md`, como guia de estrutura e execução;
+- READMEs das subpastas, como documentação específica dos exemplos.
+
+Também foram corrigidas referências desatualizadas em READMEs, incluindo:
+
+- uso do `requirements.txt` e do `venv` da raiz, não de arquivos locais inexistentes em `7-evaluation/`;
+- `3-pairwise/run.py` como script único para executar novamente após `update_prompt_v2.py`, sem `run_v2.py`;
+- `2-precision/metrics.py` como módulo compartilhado real da fase de precision/recall;
+- documentação do capítulo 7 apontando para `prompt-evaluation.md` como material principal, não para `AGENTS.md`.

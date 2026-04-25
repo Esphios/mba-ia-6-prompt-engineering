@@ -7,6 +7,7 @@ Este capítulo reúne a base conceitual que sustenta decisões de Prompt Enginee
 | Caminho | Papel |
 | --- | --- |
 | `conceitos-importantes.md` | material principal do capítulo |
+| `2. Transcript - Conceitos importantes.md` | transcrição preservada para consulta e auditoria |
 | `history.md` | detalhes temporais, exemplos removidos e contexto editorial |
 | `examples/` | scripts que ilustram os conceitos |
 | `AGENTS.md` | orientações curtas para agentes |

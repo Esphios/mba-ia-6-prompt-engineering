@@ -1,6 +1,6 @@
-# Prompt Evaluation - Guia Prático
+# Capítulo 7: Prompt Evaluation
 
-Projeto educacional demonstrando estratégias sistemáticas de avaliação de prompts para medir e comparar variações objetivamente.
+Este capítulo demonstra estratégias sistemáticas de avaliação de prompts para medir formato, qualidade, aderência a referência, métricas objetivas e comparação entre versões.
 
 ## Estrutura do Projeto
 
@@ -14,6 +14,15 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 4. [**4-pairwise-doc/**](4-pairwise-doc/README.md) - Pairwise com Métricas Individuais
 5. [**5-langfuse/**](5-langfuse/README.md) - Langfuse (Alternativa Open-Source)
 
+| Arquivo                                     | Papel                                                                     |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| `prompt-evaluation.md`                      | material principal do capítulo                                            |
+| `7. Transcript - Prompt Evaluation.md`      | transcrição preservada para consulta e auditoria                          |
+| `8. Transcript - Evaluation Comparativa.md` | transcrição preservada para consulta e auditoria                          |
+| `history.md`                                | memória editorial, contexto removido e rastreabilidade                    |
+| `shared/`                                   | utilitários comuns para clientes, prompts, datasets, parsers e evaluators |
+| `AGENTS.md`                                 | orientações operacionais curtas para agentes                              |
+
 ---
 
 ## 1. Evaluators Básicos
@@ -23,6 +32,7 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 **Demonstra:** Como diferentes tipos de evaluators revelam diferentes aspectos de qualidade das saídas de LLMs.
 
 **Evaluators Cobertos:**
+
 - **Validadores de formato**: Validade JSON, validação de schema (determinístico)
 - **Juízes LLM binários**: Avaliação passa/falha (criteria)
 - **Juízes LLM contínuos**: Avaliação com score 0-1 (score_string)
@@ -45,12 +55,14 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 **Demonstra:** Uso de ground truth estruturado para avaliação objetiva com métricas de classificação.
 
 **Conceitos:**
+
 - **Precision**: Mede taxa de falsos positivos (quantos problemas reportados são reais)
 - **Recall**: Mede taxa de falsos negativos (quantos problemas reais foram encontrados)
 - **F1 Score**: Média harmônica balanceando precision e recall
 - **Trade-offs estratégicos**: Abordagens conservadoras vs agressivas vs balanceadas
 
 **Estratégias de Avaliação:**
+
 - Prompts conservadores (priorizam precision)
 - Prompts agressivos (priorizam recall)
 - Prompts balanceados (otimizam F1)
@@ -68,12 +80,14 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 **Demonstra:** Comparação direta de prompts usando LLM-as-Judge para evolução mensurável de prompts.
 
 **Conceitos:**
+
 - **LLM-as-Judge**: Uso de LLM para comparar duas saídas
 - **Rastreamento de win rate**: Comparação sistemática ao longo do dataset
 - **Versionamento de prompts**: Evolução V1 → V2 com impacto mensurável
 - **Especialização vs generalização**: Prompts focados vs multifocados
 
 **Workflow:**
+
 1. Upload do dataset no LangSmith
 2. Criação de versões de prompts (A e B)
 3. Execução de comparação pairwise
@@ -93,6 +107,7 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 **Demonstra:** Entender POR QUE um prompt vence ao combinar julgamento pairwise com métricas individuais granulares.
 
 **Camadas de Avaliação:**
+
 - **6 métricas individuais** (concisão, coerência, detalhe, utilidade, faithfulness, completude)
 - **Juiz LLM 5-dimensional** com raciocínio estruturado (completude estrutural, precisão técnica, clareza, alinhamento com referência, concisão vs detalhe)
 - **Justificativas detalhadas** para cada dimensão
@@ -112,6 +127,7 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 **Demonstra:** Implementação de conceitos de avaliação usando uma plataforma open-source auto-hospedada como alternativa ao LangSmith.
 
 **Diferenças Principais:**
+
 - **Hospedagem**: Auto-hospedado (Docker) ou cloud
 - **Open Source**: Licença MIT, acesso completo ao código
 - **Implementação**: Lógica pairwise manual vs APIs nativas
@@ -127,24 +143,24 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 
 ## Setup Rápido
 
-**Importante:** Este capítulo é auto-contido e possui seu próprio `requirements.txt` e ambiente virtual (`venv/`), independente dos demais capítulos do curso.
+**Importante:** este capítulo usa o `requirements.txt` e o ambiente virtual da raiz do repositório.
 
 ### Pré-requisitos
 
 ```bash
-# 1. Criar virtual environment (específico deste capítulo)
+# 1. Na raiz do repositório, criar virtual environment
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # ou
 venv\Scripts\activate  # Windows
 
-# 2. Instalar dependências (do requirements.txt local)
+# 2. Instalar dependências
 pip install -r requirements.txt
 ```
 
 ### Variáveis de Ambiente
 
-Criar arquivo `.env` na raiz:
+Criar arquivo `.env` na raiz do repositório:
 
 ```bash
 # LangSmith (exemplos 1-4)
@@ -171,6 +187,7 @@ Cada pasta tem seu próprio workflow:
 ```bash
 # Ativar venv
 source venv/bin/activate
+cd 7-evaluation
 
 # Evaluators básicos
 cd 1-basic
@@ -215,7 +232,7 @@ python run.py
 
 ## Recursos Adicionais
 
-- **Documentação técnica completa:** Veja [`AGENTS.md`](AGENTS.md)
-- **LangSmith Dashboard:** https://smith.langchain.com/
-- **Langfuse Docs:** https://langfuse.com/docs
-- **LangChain Evaluation Guide:** https://python.langchain.com/docs/guides/productionization/evaluation/
+- **Material principal:** Veja [`prompt-evaluation.md`](prompt-evaluation.md)
+- **LangSmith Dashboard:** <https://smith.langchain.com/>
+- **Langfuse Docs:** <https://langfuse.com/docs>
+- **LangChain Evaluation Guide:** <https://python.langchain.com/docs/guides/productionization/evaluation/>

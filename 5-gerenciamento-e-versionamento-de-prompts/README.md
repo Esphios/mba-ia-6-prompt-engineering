@@ -7,6 +7,7 @@ Este capítulo discute prompt como ativo versionável de engenharia. Ele é impo
 | Caminho | Papel |
 | --- | --- |
 | `gerenciamento-e-versionamento-de-prompts.md` | material principal do capítulo |
+| `5. Transcript - Gestão e versionamento de prompt.md` | transcrição preservada para consulta e auditoria |
 | `history.md` | memória editorial, contexto removido e decisões de organização |
 | `src/` | implementação dos agentes e utilitários de registry/LangSmith |
 | `prompts/` | prompts versionados e registry YAML |
@@ -20,6 +21,7 @@ O capítulo aprofunda:
 - diferença entre prompts de produtividade e prompts de produção;
 - versionamento com Git;
 - organização de repositório de prompts;
+- documentação, categorização e links simbólicos para prompts de uso geral;
 - registry local com YAML;
 - testes e validação;
 - push e pull de prompts com LangSmith.

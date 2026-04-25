@@ -10,7 +10,7 @@ Este capítulo apresenta o repertório base de técnicas de prompting usado ao l
 | `examples/`           | trilha didática, com demonstrações diretas das técnicas                         |
 | `generic/`            | trilha reutilizável, com CLI, advisor e scripts parametrizados                  |
 | `utils.py`            | utilitário compartilhado da trilha `examples/`                                  |
-| `Transcript-Iniciando com Prompt Engineering.txt` | transcrição preservada para consulta e auditoria |
+| `1. Transcript - Iniciando com Prompt Engineering.md` | transcrição preservada para consulta e auditoria |
 | `history.md`          | contexto editorial, nomes antigos e conteúdo retirado dos documentos principais |
 | `AGENTS.md`           | instruções operacionais curtas para agentes                                     |
 

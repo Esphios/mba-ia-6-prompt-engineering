@@ -7,6 +7,7 @@ Este capítulo trata de enriquecimento de query e expansão iterativa de respost
 | Caminho | Papel |
 | --- | --- |
 | `prompt-enriquecido.md` | material principal do capítulo |
+| `6. Transcript - Query reformulation e prompt enrichment.md` | transcrição preservada para consulta e auditoria |
 | `history.md` | memória editorial, divergências corrigidas e contexto removido |
 | `0-No-expansion.py` | baseline sem enriquecimento |
 | `1-ITER_RETGEN.py` | expansão iterativa de resposta |

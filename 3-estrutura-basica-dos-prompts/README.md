@@ -7,6 +7,7 @@ Este capítulo trata prompt como artefato de engenharia. Ele é importante porqu
 | Caminho | Papel |
 | --- | --- |
 | `estrutura-basica-dos-prompts.md` | material principal do capítulo |
+| `3. Transcript - Estrutura básica de prompts.md` | transcrição preservada para consulta e auditoria |
 | `history.md` | decisões editoriais, contexto removido e memória de reorganização |
 | `examples/` | exemplos práticos do conteúdo |
 | `AGENTS.md` | orientações curtas para agentes |

@@ -43,7 +43,7 @@ Dataset balanceado (50% security, 50% performance) para demonstrar evolução do
 
 ## Dataset
 
-**Arquivo**: `pairwise/dataset.jsonl` (compartilhado)
+**Arquivo**: `dataset.jsonl` (compartilhado pelos scripts desta pasta)
 
 **Conteúdo**: 10 exemplos balanceados
 
@@ -68,8 +68,9 @@ Dataset balanceado (50% security, 50% performance) para demonstrar evolução do
 ### Pré-requisitos
 ```bash
 # Ativar venv
-source ../../venv/bin/activate
-cd pairwise/1-initial-comparison
+cd 7-evaluation
+source ../venv/bin/activate
+cd 3-pairwise
 ```
 
 ### Fluxo Completo - Reset e Execução
@@ -100,7 +101,7 @@ Atualiza Prompt A para incluir Security + Performance (commit V2).
 
 **5. Executar experimento V2**
 ```bash
-python run_v2.py
+python run.py
 ```
 Cria segunda linha no dashboard: Security Expert V2 vs Performance Expert.
 
@@ -155,7 +156,6 @@ Comparação visual: V2 deve ter win rate MAIOR que V1.
 ├── create_prompts.py      # Cria Prompt A (V1 - Security) e Prompt B no LangSmith
 ├── run.py                 # Executa experimento V1 (Security vs Performance)
 ├── update_prompt_v2.py    # Atualiza Prompt A para V2 (Security + Performance)
-├── run_v2.py              # Executa experimento V2 (Security+Perf vs Performance)
 ├── reset.py               # Limpa dataset e prompts
 └── README.md              # Este arquivo
 ```
