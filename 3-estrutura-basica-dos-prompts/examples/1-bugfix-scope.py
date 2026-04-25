@@ -1,14 +1,4 @@
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from langchain_openai import ChatOpenAI
-from langchain.prompts import ChatPromptTemplate
-
-from utils import print_llm_result
-
-load_dotenv()
+from utils import invoke_or_exit, print_llm_result
 
 bug_context = """
 Repository context:
@@ -24,27 +14,24 @@ Bug report:
 Users with exactly 18 years old should be eligible, but they are being rejected.
 """.strip()
 
-vague_prompt = ChatPromptTemplate(
-    [
-        ("user", "Valide a função, entenda o problema e faça a correção para mim.\n\n{bug_context}"),
-    ]
-)
+messages_vague = [
+    ("user", f"Valide a função, entenda o problema e faça a correção para mim.\n\n{bug_context}"),
+]
 
-scoped_prompt = ChatPromptTemplate(
-    [
-        (
-            "system",
-            """
+messages_scoped = [
+    (
+        "system",
+        """
 Você é um engenheiro de software sênior especializado em correções cirúrgicas.
 Corrija apenas o bug relatado.
 Não refatore arquivos adjacentes.
 Não mude nomenclatura sem necessidade.
 Explique pressupostos explicitamente.
 """.strip(),
-        ),
-        (
-            "user",
-            """
+    ),
+    (
+        "user",
+        f"""
 Analise o bug abaixo e responda em 3 blocos:
 1. causa raiz
 2. patch mínimo sugerido
@@ -52,17 +39,11 @@ Analise o bug abaixo e responda em 3 blocos:
 
 {bug_context}
 """.strip(),
-        ),
-    ]
-)
+    ),
+]
 
-messages_vague = vague_prompt.format_messages(bug_context=bug_context)
-messages_scoped = scoped_prompt.format_messages(bug_context=bug_context)
-
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
-vague_response = llm.invoke(messages_vague)
-scoped_response = llm.invoke(messages_scoped)
+vague_response, _ = invoke_or_exit(messages_vague)
+scoped_response, _ = invoke_or_exit(messages_scoped)
 
 print_llm_result(
     "Prompt Vago",

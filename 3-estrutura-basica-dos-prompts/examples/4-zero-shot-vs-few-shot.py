@@ -1,13 +1,4 @@
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from langchain_openai import ChatOpenAI
-
-from utils import print_llm_result
-
-load_dotenv()
+from utils import invoke_or_exit, print_llm_result
 
 zero_shot = """
 Classifique o ticket abaixo como bug, dúvida ou feature request.
@@ -37,10 +28,8 @@ Ticket:
 "Não consigo salvar meu perfil depois da última atualização."
 """.strip()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
-zero_shot_response = llm.invoke(zero_shot)
-few_shot_response = llm.invoke(few_shot)
+zero_shot_response, _ = invoke_or_exit(zero_shot)
+few_shot_response, _ = invoke_or_exit(few_shot)
 
 print_llm_result(
     "Zero-shot",

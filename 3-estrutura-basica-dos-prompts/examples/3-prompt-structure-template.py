@@ -1,15 +1,6 @@
 from textwrap import dedent
 
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from langchain_openai import ChatOpenAI
-
-from utils import print_llm_result
-
-load_dotenv()
+from utils import invoke_or_exit, print_llm_result
 
 structured_prompt = dedent(
     """
@@ -47,8 +38,7 @@ structured_prompt = dedent(
     """
 ).strip()
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-response = llm.invoke(structured_prompt)
+response, _ = invoke_or_exit(structured_prompt)
 
 print_llm_result(
     "Template Estruturado Em Ação",

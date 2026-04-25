@@ -1,14 +1,4 @@
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from langchain_openai import ChatOpenAI
-from langchain.prompts import ChatPromptTemplate
-
-from utils import print_llm_result
-
-load_dotenv()
+from utils import invoke_or_exit, print_llm_result
 
 task_input = """
 Function to analyze:
@@ -19,11 +9,10 @@ Task:
 Generate unit tests for valid and invalid cases.
 """.strip()
 
-mixed_prompt = ChatPromptTemplate(
-    [
-        (
-            "user",
-            """
+messages_mixed = [
+    (
+        "user",
+        f"""
 Você é um assistente de engenharia de software.
 Seja técnico, direto e não refatore fora do escopo.
 Sempre explicite pressupostos quando faltar contexto.
@@ -31,38 +20,30 @@ Agora analise a função abaixo e gere testes unitários apenas para os casos ma
 
 {task_input}
 """.strip(),
-        )
-    ]
-)
+    )
+]
 
-separated_prompt = ChatPromptTemplate(
-    [
-        (
-            "system",
-            """
+messages_separated = [
+    (
+        "system",
+        """
 Você é um assistente de engenharia de software.
 Seja técnico, direto e não refatore fora do escopo.
 Sempre explicite pressupostos quando faltar contexto.
 """.strip(),
-        ),
-        (
-            "user",
-            """
+    ),
+    (
+        "user",
+        f"""
 Analise a função abaixo e gere testes unitários apenas para os casos mais relevantes.
 
 {task_input}
 """.strip(),
-        ),
-    ]
-)
+    ),
+]
 
-messages_mixed = mixed_prompt.format_messages(task_input=task_input)
-messages_separated = separated_prompt.format_messages(task_input=task_input)
-
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
-mixed_response = llm.invoke(messages_mixed)
-separated_response = llm.invoke(messages_separated)
+mixed_response, _ = invoke_or_exit(messages_mixed)
+separated_response, _ = invoke_or_exit(messages_separated)
 
 print_llm_result(
     "Prompt Misturando Regras E Tarefa",

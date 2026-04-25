@@ -53,3 +53,17 @@ Esse detalhe é pequeno, mas vale ser preservado porque explica referências ant
 Foi evitada a criação de um nome genérico concorrente, como `lesson.md`, já que a convenção do capítulo já estava bem representada em `estrutura-basica-dos-prompts.md`.
 
 Mesmo assim, os logs mostram que `lesson.md` existiu temporariamente durante a reorganização do capítulo. Esse nome não foi mantido justamente para evitar competir com o arquivo canônico.
+
+## Sincronização com a transcrição
+
+Em `2026-04-25`, `3. Transcript - Estrutura básica de prompts.md` foi usado como fonte de auditoria sem alteração do arquivo bruto. O material principal foi reforçado com:
+
+- prompt como barreira de comportamento diante de modelos mais proativos;
+- code review da saída ruim da IA como fonte de guidelines reutilizáveis;
+- novo chat como novo contexto operacional, sem memória natural das decisões anteriores;
+- recortes de contexto por módulo, componente e folha em vez de enviar o codebase inteiro;
+- prompt injection e jailbreak como limitações práticas da separação entre `System Prompt` e `User Prompt`;
+- formato estruturado como contrato entre agentes, pipelines e validação programática;
+- tratamento de erro como resposta operacionalmente melhor do que falha mascarada.
+
+Os exemplos continuaram favorecendo LLMs reais. O utilitário de `examples/` passou a centralizar carregamento de `.env`, validação de `OPENAI_API_KEY`, import de `langchain-openai`, chamada ao modelo e mensagens legíveis para falhas de dependência, chave, quota ou API.

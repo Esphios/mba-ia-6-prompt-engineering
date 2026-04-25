@@ -1,15 +1,4 @@
-from time import perf_counter
-
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-from langchain_openai import ChatOpenAI
-
-from utils import print_llm_result, print_metric_table
-
-load_dotenv()
+from utils import invoke_or_exit, print_llm_result, print_metric_table
 
 task = """
 Resuma o ticket abaixo para handoff de engenharia:
@@ -54,15 +43,11 @@ Resposta:
     },
 ]
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
 results = []
 metric_rows = []
 
 for variant in variants:
-    started = perf_counter()
-    response = llm.invoke(variant["prompt"])
-    elapsed = perf_counter() - started
+    response, elapsed = invoke_or_exit(variant["prompt"])
     usage = response.response_metadata.get("token_usage", {})
 
     results.append((variant["name"], variant["prompt"], response))

@@ -1,12 +1,59 @@
 from __future__ import annotations
 
+import os
+from time import perf_counter
 from typing import Iterable, Mapping
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+
+    def load_dotenv(*_args, **_kwargs) -> bool:
+        return False
 
 from rich.console import Console
 from rich.table import Table
 from rich.text import Text
 
 console = Console()
+
+
+def require_openai_api_key() -> None:
+    load_dotenv()
+    if not os.getenv("OPENAI_API_KEY"):
+        raise RuntimeError(
+            "OPENAI_API_KEY nao encontrada. Defina a variavel de ambiente antes de executar este exemplo."
+        )
+
+
+def get_llm(model: str = "gpt-4o-mini", temperature: float = 0):
+    require_openai_api_key()
+    try:
+        from langchain_openai import ChatOpenAI
+    except ImportError as exc:
+        raise RuntimeError(
+            "Dependencia langchain-openai nao encontrada. Instale as dependencias com "
+            "`python -m pip install -r requirements.txt` ou use o venv do projeto."
+        ) from exc
+    return ChatOpenAI(model=model, temperature=temperature)
+
+
+def invoke_llm(prompt_input, model: str = "gpt-4o-mini", temperature: float = 0):
+    llm = get_llm(model=model, temperature=temperature)
+    started = perf_counter()
+    try:
+        response = llm.invoke(prompt_input)
+    except Exception as exc:
+        raise RuntimeError(f"Falha ao chamar a LLM ({type(exc).__name__}): {exc}") from exc
+    return response, perf_counter() - started
+
+
+def invoke_or_exit(prompt_input, model: str = "gpt-4o-mini", temperature: float = 0):
+    try:
+        return invoke_llm(prompt_input, model=model, temperature=temperature)
+    except RuntimeError as exc:
+        console.print(f"\n[bold red]Erro:[/bold red] {exc}")
+        raise SystemExit(1) from exc
 
 
 def _stringify_prompt(prompt_input) -> str:

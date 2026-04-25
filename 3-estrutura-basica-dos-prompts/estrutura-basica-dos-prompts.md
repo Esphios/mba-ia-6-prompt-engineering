@@ -27,6 +27,8 @@ Os conceitos discutidos abaixo são acompanhados por scripts em `examples/`:
 
 Esses exemplos servem para visualizar a diferença entre prompt ambíguo e prompt estruturado, separar `System Prompt` de `User Prompt`, comparar zero-shot com few-shot e tornar mais concreto o trade-off entre custo, latência e qualidade.
 
+Eles chamam LLMs reais para que o efeito da estrutura apareça na resposta, nas métricas e nos erros de execução. Se faltar `OPENAI_API_KEY`, dependência ou quota, o exemplo deve falhar de forma explícita em vez de simular uma resposta.
+
 ---
 
 # 1. O problema real não é a IA “errar”: é a ambiguidade
@@ -106,6 +108,8 @@ Um modelo mais “obediente” hoje pode virar um modelo mais “proativo” ama
 
 Isso significa que, se você trabalha com prompts “inocentes”, o seu fluxo fica vulnerável à mudança de comportamento do modelo.
 
+Esse risco também vale para upgrades de modelo. Uma versão mais contida pode obedecer ao escopo com pouca instrução, enquanto uma versão mais proativa pode alterar arquivos, padrões e testes além do pedido. O prompt precisa funcionar como barreira de comportamento, não apenas como descrição da tarefa.
+
 ### Conclusão prática
 
 Sempre que você for estruturar um prompt, você precisa definir duas coisas com clareza:
@@ -166,6 +170,16 @@ Alguns exemplos de problemas que podem aparecer:
 
 Cada um desses erros pode ser transformado em **uma nova diretriz de prompt**.
 
+Esse review deve separar sintomas de regras reutilizáveis. Por exemplo:
+
+| Problema observado | Diretriz reutilizável |
+| --- | --- |
+| Uso de biblioteca antiga | Verifique documentação atual antes de importar pacotes dessa família. |
+| Arquivos grandes demais | Não crie arquivos acima de um limite sem justificar a separação de responsabilidades. |
+| Funções desnecessárias | Antes de criar função nova, verifique se já existe implementação equivalente. |
+| Interrupção deixou arquivo incompleto | Ao receber correção de rota, preserve ou finalize o estado consistente do arquivo atual. |
+| Mudança de padrão do projeto | Siga as convenções locais antes de introduzir uma nova estrutura. |
+
 ---
 
 ## 2.2 Trate a IA como um novo integrante da equipe
@@ -183,6 +197,8 @@ Ela pode ser capaz, rápida e produtiva, mas:
 - não conhece o “jeito certo” da sua equipe trabalhar.
 
 Se você parte desse princípio, fica mais fácil entender por que ela erra e, principalmente, como reduzir esses erros.
+
+Cada novo chat pode ser tratado como uma nova entrada no time: ele não carrega naturalmente todo o histórico de decisões, frustrações, padrões e restrições do projeto. Por isso, regras de comportamento, exemplos e critérios precisam estar em ativos reutilizáveis, não apenas na memória de uma conversa anterior.
 
 ### Exemplo de refinamento
 
@@ -322,6 +338,8 @@ Se a tarefa é:
 ... normalmente **não faz sentido ser obcecado por economia de tokens**.
 
 O importante é evitar desperdício estrutural, não amputar contexto útil.
+
+Uma estratégia útil é navegar o projeto por recortes. Em vez de enviar o codebase inteiro, forneça a árvore relevante: módulo, componente, folha, contrato e arquivos diretamente relacionados. Projetos modularizados ajudam mais nesse fluxo porque permitem instruir a IA a ficar dentro de uma “bolha” de contexto sem atravessar partes desconectadas do sistema.
 
 ---
 
@@ -541,6 +559,8 @@ Ele costuma responder perguntas como:
 - O que ele nunca deve fazer?
 - Quais princípios ele deve priorizar?
 
+Muitos modelos dão prioridade maior ao `System Prompt` do que ao pedido local, mas isso não elimina riscos como prompt injection, jailbreak ou instruções do usuário tentando sobrescrever regras globais. Separar as camadas melhora manutenção e previsibilidade, mas não substitui validação, controles de ferramenta e revisão humana em fluxos críticos.
+
 ### Exemplo conceitual
 
 Um System Prompt pode dizer algo como:
@@ -738,6 +758,8 @@ Mas formatos estruturados tendem a funcionar melhor quando você precisa de:
 - comunicação entre agentes ou sistemas;
 - validação programática.
 
+Quando agentes ou etapas automatizadas consomem a saída, um formato estruturado também reduz risco operacional: fica mais fácil rejeitar resposta fora de contrato, detectar erro, mapear campos obrigatórios e impedir que explicações soltas entrem em um pipeline como se fossem dados.
+
 ---
 
 ## 8.5 Critérios de qualidade
@@ -825,6 +847,8 @@ Sem esse bloco, a IA pode:
 > - `reason`
 
 Isso torna a falha legível, tratável e operacionalmente útil.
+
+Esse bloco é diferente de pedir “faça o melhor possível”. Em engenharia, uma falha declarada é melhor do que uma resposta aparentemente completa que esconde pressupostos inválidos.
 
 ---
 
