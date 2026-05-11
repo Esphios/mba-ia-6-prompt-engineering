@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor Partial Class CSharp"
+  short_description: "Split C# classes into partials"
+  default_prompt: "Use $refactor-partial-class-csharp to split this large C# class into partial files without changing the logic."

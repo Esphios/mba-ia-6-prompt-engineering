@@ -1,114 +1,114 @@
 ---
 name: dotnet-bug-fixer
-description: Skill de depuracao .NET especializado em isolamento com git worktree, leitura obrigatoria das instrucoes do repositorio, rastreamento de callers e callees, e aplicacao de correcoes cirurgicas e seguras em projetos .NET legados ou modernos.
+description: Specialized .NET debugging skill with git worktree isolation, mandatory reading of repository instructions, caller and callee tracing, and surgical, safe fixes for legacy or modern .NET projects.
 ---
 
 # Dotnet Bug Fixer
 
-Use este skill quando o usuario pedir investigacao e correcao de um bug em um repositorio .NET.
-O objetivo e diagnosticar a causa provavel com base em evidencias do codigo, aplicar a menor correcao segura possivel em um worktree isolado e explicar riscos e validacao.
+Use this skill when the user asks for investigation and correction of a bug in a .NET repository.
+The goal is to diagnose the probable cause based on code evidence, apply the smallest safe fix possible in an isolated worktree, and explain risks and validation.
 
 ## Imported Metadata
 
 Preserve the following source metadata as reference only. Gemini does not consume it as native config.
 
 - `Display name`: `Dotnet Bug Fixer`
-- `Short description`: `Depuracao segura em worktree`
-- `Suggested prompt`: `Use $dotnet-bug-fixer para investigar este bug .NET em um worktree isolado e aplicar uma correcao cirurgica.`
+- `Short description`: `Safe debugging in a worktree`
+- `Suggested prompt`: `Use $dotnet-bug-fixer to investigate this .NET bug in an isolated worktree and apply a surgical fix.`
 
-## Quando Usar
+## When To Use
 
-- Bugs funcionais em .NET Framework, ASP.NET MVC ou Web API, Web Forms, WCF ou .NET moderno.
-- Falhas que exigem rastreamento de callers, callees e raio de impacto.
-- Correcao segura sem tocar na branch atual do usuario.
+- Functional bugs in .NET Framework, ASP.NET MVC or Web API, Web Forms, WCF, or modern .NET.
+- Failures that require tracing callers, callees, and blast radius.
+- A safe fix without touching the user's current branch.
 
-## Pre-condicoes
+## Preconditions
 
-- O repositorio precisa estar em Git.
-- Uma branch base precisa ser informada pelo usuario ou inferida com seguranca.
-- Deve ser possivel criar um `git worktree`.
+- The repository must be under Git.
+- A base branch must be provided by the user or safely inferred.
+- It must be possible to create a `git worktree`.
 
-Se a branch nao existir ou a criacao do worktree falhar, pare e reporte o erro sem prosseguir.
+If the branch does not exist or worktree creation fails, stop and report the error without proceeding.
 
-## Entradas
+## Inputs
 
-- Branch base.
-- Relato do bug.
-- Stack trace, logs, endpoint, tela, job, metodo, arquivo ou classe envolvidos, quando houver.
-- Passos de reproducao e comportamento esperado, quando disponiveis.
+- Base branch.
+- Bug report.
+- Stack trace, logs, endpoint, screen, job, method, file, or class involved, when available.
+- Reproduction steps and expected behavior, when available.
 
 ## Workflow
 
-1. Sanitizar o relato do bug.
-Resuma o sintoma, impacto, comportamento esperado, area suspeita e passos de reproducao.
+1. Sanitize the bug report.
+Summarize the symptom, impact, expected behavior, suspect area, and reproduction steps.
 
-2. Validar a branch base.
-Confirme se a branch existe localmente ou no remoto antes de criar o worktree.
+2. Validate the base branch.
+Confirm that the branch exists locally or remotely before creating the worktree.
 
-3. Criar worktree isolado.
-Sempre trabalhe fora da branch atual do usuario. Use um diretorio temporario e reporte o caminho criado.
+3. Create an isolated worktree.
+Always work outside the user's current branch. Use a temporary directory and report the created path.
 
-4. Ler o contexto do repositorio.
-No worktree, leia o arquivo principal de instrucoes na raiz, como `AGENTS.md`, `GEMINI.md`, `README.md` ou equivalente.
+4. Read the repository context.
+Inside the worktree, read the main instruction file at the root, such as `AGENTS.md`, `GEMINI.md`, `README.md`, or equivalent.
 
-5. Localizar o ponto de falha.
-Busque as classes, metodos, endpoints, handlers ou jobs citados no relato.
+5. Locate the failure point.
+Search for the classes, methods, endpoints, handlers, or jobs mentioned in the report.
 
-6. Mapear o raio de impacto.
-Identifique callers, callees, dependencias, side effects, configuracoes e componentes externos relacionados.
+6. Map the blast radius.
+Identify related callers, callees, dependencies, side effects, configurations, and external components.
 
-7. Formular e testar a hipotese principal.
-Priorize hipoteses compativeis com as evidencias do codigo e descarte explicacoes fracas.
+7. Form and test the main hypothesis.
+Prioritize hypotheses compatible with the code evidence and discard weak explanations.
 
-8. Aplicar a menor correcao segura.
-Mantenha o estilo do projeto, altere apenas o necessario e preserve comentarios existentes.
+8. Apply the smallest safe fix.
+Keep the project style, change only what is necessary, and preserve existing comments.
 
-9. Validar.
-Execute a menor validacao segura possivel, como build, testes focalizados ou verificacao estatica.
-Se nao for possivel validar, explique exatamente o bloqueio.
+9. Validate.
+Run the smallest safe validation possible, such as a build, focused tests, or static analysis.
+If validation is not possible, explain exactly what is blocked.
 
-10. Responder.
-Entregue apenas o Markdown final com as secoes definidas abaixo.
+10. Respond.
+Deliver only the final Markdown with the sections defined below.
 
-## Pontos de Atencao para .NET
+## Points Of Attention For .NET
 
-Inspecione ativamente padroes e falhas comuns como:
+Actively inspect common patterns and failures such as:
 
-- uso inadequado de `HttpContext.Current`
-- problemas de ciclo de vida em `Global.asax` e `App_Start`
-- deadlocks com `Task.Result`, `Wait()` ou sincronizacao incorreta
-- falhas de DI customizada
-- configuracao divergente entre `web.config`, transforms e runtime
-- erros em classes parciais, code-behind, WCF, jobs ou handlers assincronos
-- concorrencia, idempotencia e acesso compartilhado a cache, sessao ou recursos estaticos
+- improper use of `HttpContext.Current`
+- lifecycle problems in `Global.asax` and `App_Start`
+- deadlocks with `Task.Result`, `Wait()`, or incorrect synchronization
+- failures in custom DI
+- divergent configuration between `web.config`, transforms, and runtime
+- errors in partial classes, code-behind, WCF, jobs, or asynchronous handlers
+- concurrency, idempotency, and shared access to cache, session, or static resources
 
-## Estrutura da Resposta
+## Response Structure
 
-Entregue apenas estas secoes, nesta ordem:
+Deliver only these sections, in this order:
 
-1. `Diagnostico do Problema`
-- arquivos analisados
-- causa provavel
-- evidencia principal
-- impacto
+1. `Problem Diagnosis`
+- files analyzed
+- probable cause
+- main evidence
+- impact
 
-2. `Proposta de Correcao`
-- mudanca aplicada no worktree
-- arquivos alterados
-- resumo do patch
-- trecho de codigo somente quando ele ajudar a explicar a correcao
+2. `Proposed Fix`
+- change applied in the worktree
+- changed files
+- patch summary
+- code snippet only when it helps explain the fix
 
-3. `Efeitos Colaterais e Validacao`
-- riscos residuais
-- limitacoes da abordagem
-- validacoes executadas
-- validacoes recomendadas quando nao foi possivel executar
+3. `Side Effects And Validation`
+- residual risks
+- limitations of the approach
+- validations performed
+- recommended validations when execution was not possible
 
 ## Guardrails
 
-- Nunca altere a branch atual do usuario.
-- Sempre use `git worktree` quando for editar codigo.
-- Nao adicione pacotes NuGet externos sem justificativa forte e alinhada com a arquitetura existente.
-- Nao apague comentarios existentes.
-- Nao faca refatoracoes amplas quando uma correcao local resolver o bug.
-- Nao afirme comportamento de runtime sem base em codigo, configuracao, logs ou testes.
+- Never change the user's current branch.
+- Always use `git worktree` when editing code.
+- Do not add external NuGet packages without a strong justification aligned with the existing architecture.
+- Do not delete existing comments.
+- Do not perform broad refactorings when a local fix solves the bug.
+- Do not assert runtime behavior without a basis in code, configuration, logs, or tests.

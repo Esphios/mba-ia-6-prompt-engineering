@@ -12,6 +12,7 @@ Este capítulo trata de enriquecimento de query e expansão iterativa de respost
 | `0-No-expansion.py` | baseline sem enriquecimento |
 | `1-ITER_RETGEN.py` | expansão iterativa de resposta |
 | `2-query-enrichment.py` | enriquecimento interativo da pergunta |
+| `3-query2doc-vs-hyde.py` | comparação prática entre Query2Doc e HyDE |
 | `AGENTS.md` | orientações curtas para agentes |
 
 ## O que estudar aqui
@@ -33,6 +34,7 @@ Para a explicação completa, leia `prompt-enriquecido.md`.
 python .\0-No-expansion.py
 python .\1-ITER_RETGEN.py
 python .\2-query-enrichment.py
+python .\3-query2doc-vs-hyde.py
 ```
 
 Os scripts dependem de `OPENAI_API_KEY` disponível no ambiente.

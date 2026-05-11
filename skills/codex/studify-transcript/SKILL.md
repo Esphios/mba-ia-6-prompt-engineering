@@ -60,7 +60,7 @@ Include, when justified by the source:
 - Mermaid diagrams
 
 5. Ambiguities
-Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains in the source.
+Add a final `Ambiguous Or Incomplete Points` section (or its translation in the output language) when uncertainty remains in the source.
 
 ## Editorial Rules
 
@@ -76,7 +76,7 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 - Preserve distinctions between similar concepts when the source treats them differently.
 - Do not flatten disagreements, caveats, or alternative formulations into one statement unless they are truly duplicate.
 - When the transcript contains lists scattered across different moments, consolidate them into one coherent list.
-- When producing Portuguese output, ensure correct grammar, accents, and `ç` usage.
+- When producing output in a non-English language such as Portuguese, ensure correct grammar, accents, and any language-specific characters (for example `ç` and accented vowels in Portuguese).
 
 ## Repository-Aware Notes
 
@@ -86,7 +86,7 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 - If a transcript mentions an `examples/` folder that is absent in the current tree, state that explicitly and map the examples to their real current paths.
 - Separate stable theory from implementation-specific details. Keep stable concepts in the main study notes, but move stale commands, narrated sample outputs, and time-bound version claims to a history or legacy file.
 - When the code is a pedagogical simplification of the theory, label that simplification explicitly instead of presenting it as a full implementation.
-- Normalize encoding issues before rewriting Portuguese material. Fix mojibake rather than preserving corrupted text.
+- Normalize encoding issues before rewriting non-ASCII material. Fix mojibake rather than preserving corrupted text.
 - When updating lesson documentation for a folder, enforce this split:
   - `README.md`: structure of the folder, how to use or navigate it, and why the chapter matters.
   - `AGENTS.md`: brief operational instructions and constraints for future agents only.

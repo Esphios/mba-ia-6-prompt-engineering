@@ -259,6 +259,53 @@ No material deste capítulo, esse fluxo aparece em:
 - [`langsmith_push.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\langsmith_push.py)
 - [`langsmith_client.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\langsmith_client.py)
 
+### Tags de prompt vs. tags de commit
+
+Ao usar uma plataforma externa, é importante não confundir metadados organizacionais com identificadores reais de versão.
+
+No LangSmith, `prompt tags` podem ser usadas para classificar e localizar prompts. Elas são úteis para registrar informações como:
+
+- versão declarada no registry local;
+- modelo recomendado;
+- descrição;
+- status operacional.
+
+Essas tags não substituem automaticamente o identificador de commit usado para recuperar uma versão específica do prompt. Para buscar uma versão antiga, a aplicação precisa usar o identificador ou a tag de commit que a plataforma reconhece para aquele snapshot.
+
+Essa distinção evita uma falsa sensação de versionamento. Colocar `v1.0.1` como tag de prompt ajuda na organização, mas não garante por si só que `pull_prompt("meu-prompt:v1.0.1")` vá recuperar exatamente aquela versão, se a tag de commit correspondente não existir.
+
+### Cache e fonte da verdade
+
+Quando a aplicação baixa prompts de uma plataforma externa, convém decidir qual sistema é a fonte da verdade:
+
+- o repositório local;
+- a plataforma externa;
+- um processo de sincronização entre os dois.
+
+Se a plataforma externa for usada em runtime, também é recomendável manter cache local do prompt carregado. Baixar o prompt em toda chamada aumenta latência, custo operacional e dependência de rede.
+
+Uma estratégia comum é:
+
+1. resolver o identificador e a versão desejada;
+2. buscar o prompt remoto apenas quando necessário;
+3. armazenar o resultado em cache;
+4. invalidar o cache quando a versão ativa mudar.
+
+Com isso, a aplicação continua usando prompts versionados sem transformar cada inferência em uma chamada adicional à plataforma de gestão.
+
+### Separação de responsabilidades
+
+Plataformas como LangSmith, PromptLayer ou Langfuse também mudam o fluxo de trabalho da equipe. Em muitos times, a pessoa que ajusta o prompt não é necessariamente quem mantém o código da aplicação.
+
+Esse modelo pode ser útil quando:
+
+- produto, conteúdo ou suporte participam da curadoria do prompt;
+- a equipe precisa testar variações sem abrir PR para cada ajuste textual;
+- o histórico de experimentos precisa ficar acessível fora do Git;
+- a aplicação deve consumir uma versão publicada por identificador.
+
+Mesmo assim, o contrato técnico continua sendo responsabilidade de engenharia: entradas, saídas, schema, validação, fallback, cache e observabilidade precisam estar definidos.
+
 Exemplo de fluxo:
 
 1. o time ajusta um prompt de documentação;

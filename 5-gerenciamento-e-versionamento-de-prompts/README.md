@@ -25,6 +25,8 @@ O capítulo aprofunda:
 - registry local com YAML;
 - testes e validação;
 - push e pull de prompts com LangSmith.
+- diferença entre `prompt tags`, tags de commit e versões efetivamente recuperáveis.
+- cache e separação de responsabilidades quando a aplicação consome prompts externos.
 
 Para a explicação completa, leia `gerenciamento-e-versionamento-de-prompts.md`.
 

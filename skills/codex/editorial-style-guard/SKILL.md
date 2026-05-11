@@ -7,6 +7,8 @@ description: Review and rewrite course documentation so conceptual explanations 
 
 Use this skill to keep course documentation focused on the current concept being taught.
 
+The course documentation in this repository is written in Brazilian Portuguese (pt-BR). The example sentences and rewrite patterns below are intentionally in pt-BR because they show the exact phrases the skill scans for. The skill instructions themselves are in English.
+
 ## Core Rule
 
 Write explanatory material in direct conceptual voice:

@@ -700,3 +700,10 @@ Também foram corrigidas referências desatualizadas em READMEs, incluindo:
 - `3-pairwise/run.py` como script único para executar novamente após `update_prompt_v2.py`, sem `run_v2.py`;
 - `2-precision/metrics.py` como módulo compartilhado real da fase de precision/recall;
 - documentação do capítulo 7 apontando para `prompt-evaluation.md` como material principal, não para `AGENTS.md`.
+
+## Revisão com transcrições em 2026-04-25
+
+- A revisão usou `7. Transcript - Prompt Evaluation.md` e `8. Transcript - Evaluation Comparativa.md` como fontes de conferência, sem alterar as transcrições.
+- O `AGENTS.md` foi normalizado novamente para instruções operacionais curtas, mantendo setup detalhado e explicações conceituais fora do arquivo operacional.
+- O `README.md` passou a explicitar que `prompt-evaluation.md` é o material conceitual completo e que os exemplos dependem de OpenAI, LangSmith ou Langfuse conforme a pasta.
+- Em nova revisão item a item, o `AGENTS.md` passou a listar responsabilidades curtas para `1-basic/`, `2-precision/`, `3-pairwise/`, `4-pairwise-doc/`, `5-langfuse/` e `shared/`, sem restaurar a documentação longa que pertence ao README e ao material principal.

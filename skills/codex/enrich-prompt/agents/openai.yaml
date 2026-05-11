@@ -1,4 +1,4 @@
-﻿interface:
+interface:
   display_name: "Enrich Prompt"
-  short_description: "Enriquece prompts apos sanitizacao"
-  default_prompt: "Use $enrich-prompt para sanitizar e enriquecer este prompt, escolhendo os principios mais adequados."
+  short_description: "Enrich prompts after sanitization"
+  default_prompt: "Use $enrich-prompt to sanitize and enrich this prompt by selecting the most appropriate principles."

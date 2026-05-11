@@ -151,8 +151,8 @@ Nem toda técnica conceitual tem um script dedicado neste capítulo. A relação
 | Enriquecimento de query | Implementado em `2-query-enrichment.py` |
 | Expansão iterativa de resposta | Implementado em `1-ITER_RETGEN.py` |
 | Linha de base sem enriquecimento | Implementado em `0-No-expansion.py` |
-| Query2Doc | Conceito presente no material, sem script dedicado |
-| HyDE | Conceito presente no material, sem script dedicado |
+| Query2Doc | Demonstrado em `3-query2doc-vs-hyde.py` |
+| HyDE | Demonstrado em `3-query2doc-vs-hyde.py` |
 | Retrieval externo com Elastic, web ou banco vetorial | Conceito citado, sem integração real nos scripts atuais |
 
 O ponto mais importante aqui é não confundir teoria com implementação. O código do capítulo é didático e simplifica vários aspectos.
@@ -285,6 +285,24 @@ Exemplo de transformação de consulta:
 
 Esse é o tipo de salto de qualidade que justifica a etapa intermediária de enriquecimento.
 
+## Exemplo 4: `3-query2doc-vs-hyde.py`
+
+Este arquivo compara Query2Doc e HyDE na mesma consulta.
+
+O que ele faz:
+
+- recebe a pergunta `Como cachear prompt em aplicações com IA?`;
+- chama o LLM com um prompt de Query2Doc para gerar um mini-documento neutro;
+- chama o LLM com um prompt de HyDE para gerar um documento hipotético;
+- imprime os dois textos lado a lado com a indicação de uso esperado.
+
+A diferença prática é o tipo de texto gerado:
+
+- Query2Doc favorece vocabulário neutro para busca léxica;
+- HyDE favorece uma resposta hipotética mais parecida com um documento ideal para busca semântica.
+
+O script não integra Elastic, BM25, banco vetorial ou embeddings. Ele demonstra a etapa de geração que alimentaria esses mecanismos em uma aplicação completa.
+
 ## Comandos atuais do capítulo
 
 Os comandos que correspondem aos arquivos reais desta pasta são:
@@ -293,6 +311,7 @@ Os comandos que correspondem aos arquivos reais desta pasta são:
 python .\0-No-expansion.py
 python .\1-ITER_RETGEN.py
 python .\2-query-enrichment.py
+python .\3-query2doc-vs-hyde.py
 ```
 
 Para executar os exemplos, você precisa de `OPENAI_API_KEY` disponível no ambiente.

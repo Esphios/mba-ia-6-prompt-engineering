@@ -68,7 +68,7 @@ Include, when justified by the source:
 - Mermaid diagrams
 
 5. Ambiguities
-Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains in the source.
+Add a final `Ambiguous Or Incomplete Points` section (or its translation in the output language) when uncertainty remains in the source.
 
 ## Editorial Rules
 
@@ -84,7 +84,7 @@ Add a final `Pontos ambíguos ou incompletos` section when uncertainty remains i
 - Preserve distinctions between similar concepts when the source treats them differently.
 - Do not flatten disagreements, caveats, or alternative formulations into one statement unless they are truly duplicate.
 - When the transcript contains lists scattered across different moments, consolidate them into one coherent list.
-- When producing Portuguese output, ensure correct grammar, accents, and `ç` usage.
+- When producing output in a non-English language such as Portuguese, ensure correct grammar, accents, and any language-specific characters (for example `ç` and accented vowels in Portuguese).
 
 ## Repository-Aware Notes
 

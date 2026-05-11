@@ -62,3 +62,9 @@ O capítulo continua usando uma stack mais nova de LangChain e LangGraph do que 
 ## Alinhamento com transcript em 2026-04-24
 
 O README passou a registrar explicitamente a transcrição `5. Transcript - Gestão e versionamento de prompt.md` como artefato preservado. A lista de tópicos também passou a citar documentação, categorização e links simbólicos para prompts de uso geral, que são pontos recorrentes no transcript e ajudam a separar prompts reutilizáveis de prompts específicos de projeto.
+
+## Revisão com transcrição em 2026-04-25
+
+- A revisão usou `5. Transcript - Gestão e versionamento de prompt.md` como fonte de conferência, sem alterar a transcrição.
+- O material principal passou a detalhar a diferença entre `prompt tags` e tags de commit no LangSmith.
+- Também foram reforçados cache de prompts remotos, escolha da fonte da verdade e separação de responsabilidades entre engenharia e curadoria de prompts.

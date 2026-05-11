@@ -2,6 +2,8 @@
 
 Este capítulo demonstra estratégias sistemáticas de avaliação de prompts para medir formato, qualidade, aderência a referência, métricas objetivas e comparação entre versões.
 
+Para a explicação conceitual completa, leia [`prompt-evaluation.md`](prompt-evaluation.md). Este README funciona como mapa de navegação e execução dos exemplos.
+
 ## Estrutura do Projeto
 
 Este projeto está organizado em **5 exemplos progressivos**, cada um construindo sobre conceitos anteriores:
@@ -22,6 +24,29 @@ Este projeto está organizado em **5 exemplos progressivos**, cada um construind
 | `history.md`                                | memória editorial, contexto removido e rastreabilidade                    |
 | `shared/`                                   | utilitários comuns para clientes, prompts, datasets, parsers e evaluators |
 | `AGENTS.md`                                 | orientações operacionais curtas para agentes                              |
+
+## Setup local
+
+A partir da raiz do repositório:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Variáveis principais:
+
+```env
+OPENAI_API_KEY=
+LANGSMITH_API_KEY=
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_PROJECT=prompt-evaluation
+LANGFUSE_SECRET_KEY=
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_HOST=
+```
+
+Os exemplos das pastas 1 a 4 usam LangSmith quando executam avaliações na plataforma. A pasta `5-langfuse/` usa Langfuse. Scripts que chamam LLM também dependem de `OPENAI_API_KEY`.
 
 ---
 

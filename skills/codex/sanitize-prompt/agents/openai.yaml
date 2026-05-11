@@ -1,4 +1,4 @@
-﻿interface:
+interface:
   display_name: "Sanitize Prompt"
-  short_description: "Higieniza a entrada do prompt"
-  default_prompt: "Use $sanitize-prompt para limpar e estruturar este prompt antes de qualquer enriquecimento."
+  short_description: "Clean up prompt input before enrichment"
+  default_prompt: "Use $sanitize-prompt to clean up and structure this prompt before any enrichment."

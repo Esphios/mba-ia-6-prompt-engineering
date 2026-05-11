@@ -13,6 +13,7 @@ Durante a reorganização da documentação, foram corrigidas referências que n
   - `0-No-expansion.py`
   - `1-ITER_RETGEN.py`
   - `2-query-enrichment.py`
+  - `3-query2doc-vs-hyde.py`
 
 Os logs do Codex mostram que, antes da normalização final, este capítulo chegou a ser documentado como se tivesse:
 
@@ -55,6 +56,7 @@ Esse detalhe é relevante porque parte da documentação antiga foi escrita como
 O capítulo continua explicando `Query2Doc`, `HyDE` e `ITER-RETGEN`, mas a implementação local permanece mais simples:
 
 - `1-ITER_RETGEN.py` demonstra o loop iterativo;
+- `3-query2doc-vs-hyde.py` demonstra a geração dos textos auxiliares para Query2Doc e HyDE;
 - a etapa de preenchimento é feita pelo próprio LLM;
 - não há integração explícita com web, Elastic ou banco vetorial.
 
@@ -74,3 +76,9 @@ A documentação foi normalizada para seguir o padrão do restante do curso:
 - `prompt-enriquecido.md`: explicação aprofundada;
 - `history.md`: contexto histórico e divergências antigas;
 - `AGENTS.md`: orientações curtas para agentes.
+
+## Revisão com transcrição em 2026-04-25
+
+- A revisão usou `6. Transcript - Query reformulation e prompt enrichment.md` como fonte de conferência, sem alterar a transcrição.
+- Foi adicionado `3-query2doc-vs-hyde.py` para demonstrar com LLM a diferença prática entre mini-documento neutro de Query2Doc e documento hipotético de HyDE.
+- A documentação passou a deixar explícito que o novo script demonstra a geração dos textos auxiliares, mas não integra busca léxica, embeddings ou banco vetorial.

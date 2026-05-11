@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sequence Diagram"
+  short_description: "Trace flows and generate Mermaid"
+  default_prompt: "Use $sequence-diagram to trace this method or flow and generate a detailed Mermaid sequence diagram."
