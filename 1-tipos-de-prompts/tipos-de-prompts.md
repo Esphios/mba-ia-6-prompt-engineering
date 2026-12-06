@@ -27,7 +27,7 @@ Quatro dimensões devem acompanhar qualquer escolha de prompt:
 
 - qualidade: a resposta precisa resolver a tarefa, não apenas parecer convincente;
 - custo: prompts maiores, múltiplas amostras e cadeias com várias etapas consomem mais tokens;
-- latência: cada chamada adicional aumenta o tempo percebido pelo usuário;
+- latência: chamadas sequenciais podem acumular espera; chamadas concorrentes têm outro caminho crítico, com overhead e limites de capacidade;
 - testabilidade: prompts usados em aplicação precisam ser observáveis, comparáveis e ajustáveis.
 
 Plataformas de gestão e observabilidade de prompts, como ferramentas de tracing e avaliação, entram nesse ponto: elas ajudam a registrar versões, comparar respostas, medir custo e entender como o prompt se comporta em produção. O capítulo não aprofunda essas ferramentas, mas prepara o vocabulário necessário para estudá-las depois.
@@ -39,10 +39,10 @@ Plataformas de gestão e observabilidade de prompts, como ferramentas de tracing
 | Role Prompting | define papel, especialidade, tom ou contexto | quando a resposta depende muito de perspectiva ou público |
 | Zero-shot | usa apenas instrução, sem exemplos | quando a tarefa é simples ou barata de testar |
 | One-shot / Few-shot | ensina por demonstração | quando formato e padrão importam |
-| Chain of Thought | explicita raciocínio passo a passo | quando há lógica intermediária ou auditoria |
+| Chain of Thought | solicita passos intermediários textuais | quando a técnica melhora o resultado em avaliação; não prova fidelidade interna |
 | Self-Consistency | compara múltiplas cadeias de raciocínio | quando existe resposta objetiva e alta variância |
 | Tree of Thought | explora alternativas em árvore | quando há trade-offs e múltiplos caminhos plausíveis |
-| Skeleton of Thought | estrutura antes de expandir | quando a resposta longa precisa de organização |
+| Skeleton of Thought | estrutura e expande pontos em paralelo | quando as partes podem ser geradas separadamente e a latência pode melhorar |
 | ReAct | alterna raciocínio, ação e observação | quando a tarefa exige investigação iterativa |
 | Prompt Chaining | divide a solução em etapas sequenciais | quando há pipeline natural com saídas intermediárias |
 | Least-to-Most | resolve do mais simples ao mais complexo | quando a decomposição progressiva ajuda o modelo |
@@ -53,7 +53,7 @@ Há quatro perguntas úteis antes de escolher uma abordagem:
 
 1. A tarefa precisa de contexto ou persona específica?
 2. O formato da saída pode ser aprendido só por instrução, ou precisa de exemplos?
-3. O problema exige raciocínio intermediário auditável?
+3. O problema exige evidências intermediárias verificáveis, independentemente da explicação produzida?
 4. A solução precisa ser linear, em árvore ou em várias etapas encadeadas?
 
 Essas perguntas não substituem experimento, mas ajudam a evitar dois erros comuns:
@@ -165,7 +165,7 @@ Em modelos que já fazem raciocínio interno mais sofisticado, pedir uma cadeia 
 Quando usar:
 
 - em problemas com decomposição lógica, cálculo ou análise intermediária;
-- quando o processo precisa ser auditável;
+- quando resultados intermediários podem ser verificados independentemente;
 - quando o modelo tende a errar por pular etapas.
 
 Limitações:
@@ -201,7 +201,7 @@ Limitações:
 Exemplo:
 
 - pergunta: `Qual a melhor ordem para migrar este módulo sem quebrar compatibilidade?`
-- o sistema gera três raciocínios independentes;
+- o sistema coleta três amostras separadas; a separação não garante independência estatística;
 - depois compara as conclusões finais e escolhe a ordem mais recorrente ou mais consistente com os critérios definidos.
 
 ## Técnicas baseadas em exploração estruturada
@@ -247,7 +247,7 @@ Quando usar:
 Limitações:
 
 - um esqueleto ruim leva a uma expansão ruim;
-- há mais custo e latência por envolver múltiplas etapas;
+- múltiplas etapas podem aumentar custo; a expansão paralela pode reduzir latência quando os tópicos são separáveis, conforme overhead e capacidade;
 - tópicos ambíguos podem degradar a expansão final.
 
 Exemplo:
@@ -356,7 +356,7 @@ Não existe técnica universalmente melhor. Em produção, muitas vezes a melhor
 
 Para tangibilizar essa comparação, rode `examples/9-token-budget-tradeoff.py`. Ele usa uma estimativa local simples para mostrar como zero-shot, few-shot, Chain of Thought e self-consistency podem ter custos relativos muito diferentes para uma tarefa pequena.
 
-Para ReAct, rode também `examples/11-react-evidence-trace.py`. Ele força o modelo a usar o formato Thought/Action/Observation sobre evidências locais de código, schema e log para chegar a uma hipótese auditável.
+Para ReAct, rode também `examples/11-react-evidence-trace.py`. Ele solicita o formato Thought/Action/Observation sobre evidências locais de código, schema e log. As hipóteses devem ser verificadas contra essas evidências; o formato por si só não confirma a ação nem a conclusão.
 
 Os exemplos da pasta `examples/` usam chamadas reais de LLM para que diferenças de resposta, raciocínio, custo e tokens sejam observáveis. Configure `OPENAI_API_KEY` antes de executá-los.
 

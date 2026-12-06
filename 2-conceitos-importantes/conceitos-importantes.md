@@ -201,7 +201,7 @@ Esse cache é diferente de cache de aplicação, como salvar respostas ou dados 
 Exemplo:
 
 - um assistente jurídico usa sempre o mesmo bloco de políticas, tom e formato de saída;
-- se esse bloco for reaproveitado por cache, o sistema reduz custo e latência em chamadas repetidas.
+- se esse bloco for elegível e houver hit, o sistema pode reduzir custo e latência; confirme as métricas e tarifas do provedor.
 
 Veja também: `examples/3-cache-and-batch-patterns.py`.
 
@@ -300,4 +300,4 @@ Na pasta `examples/`, execute `python test_batch_results.py`. O teste usa a exec
 
 ## Revisão factual direcionada (06/12/2026)
 
-Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos didáticos foram preservados como material de estudo; a validação de resultados em lote foi acrescentada ao script original. Cobertura integral e avaliação independente pendentes.
