@@ -46,3 +46,7 @@ Na árvore atual deste capítulo, os exemplos executáveis ficam na raiz. Não e
 ## Importância do capítulo
 
 Este capítulo mostra que parte do ganho de qualidade em sistemas com LLM não vem apenas de responder melhor, mas de perguntar melhor e de refinar respostas de forma explícita.
+
+## Experimento offline adicional
+
+Execute `python 6-prompt-enriquecido/4-retrieval-comparison.py` na raiz do módulo. Compare recall@1 antes e depois de expansão controlada; cinco testes, sem dependências ou credenciais. Corpus sintético e sobreposição lexical, não uma implementação dos métodos de pesquisa.

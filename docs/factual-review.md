@@ -24,3 +24,6 @@ Python 3.13.5, PyYAML 6.0.3. Antes: 6/18 passam, 12 falham. Depois: 18/18 passam
 
 O teste de pareamento por ID rejeita divergência; não demonstra cobertura de runs ausentes em ambas as listas, nem comportamento de repetição do SDK. Validação de schema completo, critérios de juiz, versões fixadas dos prompts remotos, 4-pairwise-doc e demais integrações permanecem pendentes. Não houve avaliação independente ou auditoria integral de todas as afirmações. Não inventar números pretendidos na transcrição.
 
+## Experimento de recuperação (incremento)
+
+Python 3.13.5: `python 6-prompt-enriquecido/4-retrieval-comparison.py`, cinco testes aprovados. Blob 9c2f7380af1a87536662ed866e5de1f9d235d92f corresponde ao arquivo executado. Corpus e expansão sintéticos; ranking lexical por sobreposição de termos; recall@1 0→1 (expansão útil), 1→0 (desvio). Não reproduz os artigos ou mede desempenho real de LLM, BM25 ou embeddings.
