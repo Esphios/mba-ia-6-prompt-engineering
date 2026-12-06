@@ -74,7 +74,7 @@ Pontos importantes:
 
 ### Query2Doc
 
-Query2Doc gera um mini-documento neutro a partir da pergunta do usuário para enriquecer a consulta antes da busca. A utilidade principal está em aumentar o vocabulário disponível para mecanismos de busca léxica, como BM25, Elastic ou Lucene.
+Query2Doc gera um mini-documento neutro a partir da pergunta do usuário para enriquecer a consulta antes da busca. A expansão pode enriquecer a recuperação esparsa (por exemplo BM25) e a densa; ambas são avaliadas no artigo original. O exemplo do curso ilustra apenas geração do texto auxiliar para busca léxica, não mede retrieval.
 
 Ideia central:
 
@@ -93,7 +93,7 @@ Esse texto extra aumenta o vocabulário útil para a busca sem precisar virar re
 
 ### HyDE
 
-HyDE significa `Hypothetical Document Embedding`. A lógica é parecida com Query2Doc, mas o objetivo muda: em vez de gerar um texto neutro para enriquecer vocabulário, gera-se um documento hipotético parecido com uma resposta real para apoiar busca semântica.
+HyDE significa `Hypothetical Document Embeddings`. A lógica é parecida com Query2Doc, mas o objetivo muda: em vez de gerar um texto neutro para enriquecer vocabulário, gera-se um documento hipotético parecido com uma resposta real para apoiar busca semântica.
 
 Nesse caso:
 
@@ -112,7 +112,7 @@ Esse documento serve para produzir um embedding mais rico para retrieval semânt
 
 | Aspecto | Query2Doc | HyDE |
 | --- | --- | --- |
-| Foco principal | Busca léxica | Busca semântica |
+| Foco do artigo | Expansão para busca esparsa e densa | Recuperação densa via documento hipotético |
 | Tipo de texto gerado | Mini-documento neutro e explicativo | Resposta hipotética plausível |
 | Uso típico | BM25, Elastic, Lucene | Vetores, embeddings, dense retrieval |
 | Papel do texto gerado | Expandir vocabulário | Expandir contexto semântico |
@@ -120,7 +120,7 @@ Esse documento serve para produzir um embedding mais rico para retrieval semânt
 
 ### ITER-RETGEN
 
-ITER-RETGEN trabalha com um loop de geração e refinamento. Em vez de aceitar uma primeira resposta superficial, o sistema cria um rascunho com lacunas, transforma essas lacunas em novos pontos de investigação e volta ao texto para deixá-lo mais completo.
+ITER-RETGEN, no artigo original, alterna recuperação de documentos de um corpus e geração: a resposta anterior auxilia a recuperação seguinte. Um ciclo somente de identificação de lacunas e reescrita por LLM é uma adaptação didática de refinamento, não reprodução completa do método. Em vez de aceitar uma primeira resposta superficial, o sistema cria um rascunho com lacunas, transforma essas lacunas em novos pontos de investigação e volta ao texto para deixá-lo mais completo.
 
 Fluxo conceitual:
 
@@ -321,7 +321,7 @@ Para executar os exemplos, você precisa de `OPENAI_API_KEY` disponível no ambi
 - Enriquecer pergunta e expandir resposta são técnicas diferentes.
 - Mais contexto tende a melhorar resposta e recuperação, mas aumenta custo e latência.
 - Nem todo enriquecimento precisa de LLM; regras e cache também podem resolver parte do problema.
-- Query2Doc e HyDE aparecem como base conceitual para retrieval, mesmo sem script dedicado neste capítulo.
+- O script `3-query2doc-vs-hyde.py` gera textos auxiliares, mas não executa recuperação léxica nem vetorial. A demonstração não estabelece ganho de recall.
 - `1-ITER_RETGEN.py` mostra o loop de refinamento, mas sem retrieval externo real.
 - `2-query-enrichment.py` mostra como transformar uma solicitação vaga em uma pergunta operacionalizável.
 
@@ -330,3 +330,12 @@ Regra prática:
 - se o problema principal é a pergunta ruim, enriqueça a entrada;
 - se o problema principal é a resposta curta ou rasa, itere sobre a saída;
 - se ambos acontecem juntos, provavelmente o sistema precisa das duas camadas.
+
+
+## Referências primárias e verificação
+
+- [Query2doc, Wang et al. (2023)](https://aclanthology.org/2023.emnlp-main.585/).
+- [HyDE, Gao et al. (2023)](https://aclanthology.org/2023.acl-long.99/).
+- [ITER-RETGEN, Shao et al. (2023)](https://aclanthology.org/2023.findings-emnlp.620/).
+
+Compare pergunta original e texto auxiliar usando o mesmo corpus e conjunto de relevância; calcule recall@k e registre custo adicional. Não trate o texto hipotético como fonte factual. Este desenho de experimento ainda não foi executado. Leia a [transcrição anotada](transcricao-revisada.md).

@@ -70,12 +70,14 @@ def create_pairwise_evaluator(judge_prompt_obj, oai_client):
         decision = coerce_text_content(response.choices[0].message.content).strip().upper()
 
         # Parse decision
-        if "A" in decision and "B" not in decision:
+        if decision == "A":
             scores = {str(runs[0].id): 1.0, str(runs[1].id): 0.0}
-        elif "B" in decision and "A" not in decision:
+        elif decision == "B":
             scores = {str(runs[0].id): 0.0, str(runs[1].id): 1.0}
-        else:
+        elif decision == "TIE":
             scores = {str(runs[0].id): 0.5, str(runs[1].id): 0.5}
+        else:
+            raise ValueError("Judge must return exactly A, B or TIE")
 
         return {"key": "ranked_preference", "scores": scores}
 

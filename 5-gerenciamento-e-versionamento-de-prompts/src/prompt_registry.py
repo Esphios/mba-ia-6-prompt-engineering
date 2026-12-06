@@ -13,7 +13,7 @@ class PromptInfo(NamedTuple):
 
 class PromptRegistry:
     def __init__(self, prompts_dir: str = "prompts", registry_filename: str = "registry.yaml"):
-        self.prompts_dir = Path(__file__).parent.parent / prompts_dir
+        self.prompts_dir = (Path(__file__).parent.parent / prompts_dir).resolve()
         self.registry_path = self.prompts_dir / registry_filename
         self._load_registry()
 
@@ -24,7 +24,7 @@ class PromptRegistry:
         with open(self.registry_path, 'r', encoding='utf-8') as f:
             self.registry = yaml.safe_load(f)
 
-        if 'agents' not in self.registry:
+        if not isinstance(self.registry, dict) or not isinstance(self.registry.get('agents'), dict):
             raise ValueError("Registry must contain 'agents' key")
 
     def get_prompt(self, prompt_id: str) -> PromptInfo:
@@ -41,10 +41,22 @@ class PromptRegistry:
         if missing_fields:
             raise ValueError(f"Missing required fields for prompt '{prompt_id}': {missing_fields}")
 
-        prompt_path = self.prompts_dir / agent_config['path']
+        relative = Path(agent_config['path'])
+        if relative.is_absolute():
+            raise ValueError('Prompt path must be relative to prompts directory')
+        prompt_path = (self.prompts_dir / relative).resolve()
+        if not prompt_path.is_relative_to(self.prompts_dir):
+            raise ValueError('Prompt path escapes prompts directory')
 
-        if not prompt_path.exists():
+        if not prompt_path.is_file():
             raise FileNotFoundError(f"Prompt file does not exist: {prompt_path}")
+
+        with prompt_path.open('r', encoding='utf-8') as f:
+            prompt_data = yaml.safe_load(f)
+        if not isinstance(prompt_data, dict) or prompt_data.get('id') != prompt_id:
+            raise ValueError('Prompt ID does not match registry')
+        if prompt_data.get('version') != agent_config['current_version']:
+            raise ValueError('Prompt version does not match registry')
 
         return PromptInfo(
             id=prompt_id,

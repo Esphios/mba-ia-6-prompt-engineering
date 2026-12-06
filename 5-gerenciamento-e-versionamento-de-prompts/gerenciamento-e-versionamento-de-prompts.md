@@ -200,7 +200,7 @@ Exemplo:
 - modelo sugerido: `gpt-4o-mini`
 - status: `active`
 
-Com isso, a aplicação sabe exatamente qual prompt usar sem depender de strings soltas espalhadas no código.
+Com isso, a aplicação resolve o prompt ativo sem strings dispersas. A garantia depende de validar a identidade e versão declaradas no arquivo, limitar o caminho ao diretório de prompts e registrar o conteúdo/commit efetivamente usado. O registry original não validava essas condições; a versão revisada rejeita inconsistências, caminhos absolutos e escapes de diretório. Uma tag mutável não substitui um SHA imutável. Os testes estáticos verificam renderização, não qualidade da resposta do modelo.
 
 ### Exemplo de estrutura local
 
@@ -415,3 +415,8 @@ Quanto antes houver uma estratégia mínima de organização, melhor fica:
 - a manutenção;
 - a segurança de alterar comportamento;
 - a capacidade de evoluir sistemas com IA de forma previsível.
+
+
+## Laboratório factual e regressão
+
+Na raiz, execute `python -m pytest -q tests/test_factual_regressions.py` (Python 3.10+, PyYAML e pytest). Observe os casos de versão/ID conflitantes e caminhos fora do diretório. Para verificar o conjunto estático existente: `python -m pytest -q 5-gerenciamento-e-versionamento-de-prompts/tests/test_prompts.py`. Leia a [transcrição anotada](transcricao-revisada.md) e o [registro factual](../docs/factual-review.md).

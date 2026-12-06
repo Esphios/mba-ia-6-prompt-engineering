@@ -46,9 +46,14 @@ def calculate_precision_recall_f1(
         ...     extract_expected=lambda ex: set(ex.outputs["expected_issue_types"])
         ... )
     """
+    if not examples or len(outputs) != len(examples):
+        raise ValueError("Evaluation requires a nonempty, fully paired dataset")
     tp = fp = fn = 0
 
-    for output, example in zip(outputs, examples):
+    for output, example in zip(outputs, examples, strict=True):
+        if hasattr(output, "reference_example_id"):
+            if output.reference_example_id is None or str(output.reference_example_id) != str(example.id):
+                raise ValueError("Run and reference example IDs do not match")
         predicted = extract_predicted(output)
         expected = extract_expected(example)
 
@@ -113,14 +118,21 @@ def extract_findings_comparable(output: Dict) -> Set[tuple]:
         >>> extract_findings_comparable(output)
         {('sql_injection', 'critical'), ('missing_timeout', 'medium')}
     """
+    if not isinstance(output, dict):
+        if getattr(output, "error", None):
+            raise ValueError("Run failed; cannot evaluate findings")
+        output = getattr(output, "outputs", None)
+    if not isinstance(output, dict):
+        raise ValueError("Run has no output dictionary")
     data = parse_json_response(output.get("output", ""))
+    if not isinstance(data.get("findings"), list):
+        raise ValueError("Expected a JSON object with a findings list")
     findings = set()
-
-    for f in data.get("findings", []):
-        finding_tuple = (
-            f.get("type", ""),
-            f.get("severity", "").lower()  # Normalize to lowercase
-        )
-        findings.add(finding_tuple)
+    for f in data["findings"]:
+        if not isinstance(f, dict) or any(
+            not isinstance(f.get(k), str) or not f[k].strip() for k in ("type", "severity")
+        ):
+            raise ValueError("Finding requires nonempty type and severity")
+        findings.add((f["type"], f["severity"].lower()))
 
     return findings

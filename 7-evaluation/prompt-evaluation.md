@@ -699,7 +699,7 @@ f1 = 2 * (precision * recall) / (precision + recall)
 Interpretação:
 
 - alto F1: bom equilíbrio entre encontrar problemas e não inventar problemas;
-- baixo F1: desequilíbrio entre precisão e cobertura.
+- baixo F1: uma ou ambas as métricas podem ser baixas; não implica necessariamente desequilíbrio.
 
 Na explicação oral, o F1 era apresentado como a forma mais prática de observar o equilíbrio entre dois extremos:
 
@@ -797,7 +797,7 @@ A lógica central compara:
 - **false positives**: itens previstos, mas não esperados;
 - **false negatives**: itens esperados, mas não previstos.
 
-Esse cálculo é então resumido por um **summary evaluator**, que devolve o score agregado do dataset inteiro.
+Esse cálculo é então resumido por um **summary evaluator**, que devolve o score microagregado (soma de TP, FP e FN antes da divisão) do dataset pareado. O exemplo compara conjuntos de (tipo, severidade), portanto não distingue ocorrências repetidas em linhas diferentes. A convenção de denominador zero neste código é 0, não prova de erro ou acerto absoluto. Valide que o dataset não é vazio, que cardinalidade e IDs correspondem e que as respostas são válidas. Um run LangSmith expõe seus dados em outputs; não deve ser tratado automaticamente como dicionário. Erro de parsing não equivale a findings vazio.
 
 Isso evita olhar registro por registro quando o objetivo é medir o comportamento geral do prompt.
 
@@ -849,6 +849,8 @@ Esse juiz pode retornar:
 - A;
 - B;
 - empate.
+
+Aceite somente A, B ou TIE após normalização; saída inválida deve ser registrada como falha do juiz, nunca convertida em empate ou vitória. Controle viés de posição, compare ordens invertidas e registre resultados inconsistentes; o juiz não é referência factual independente por definição.
 
 Na explicação oral simplificada, isso era descrito como três chamadas:
 
@@ -1031,3 +1033,8 @@ Antes de começar a avaliar um prompt, confirme:
 Se você consegue definir objetivos, montar um dataset minimamente confiável e escolher as métricas certas, já tem a base para avaliar prompts com muito mais rigor do que simples tentativa e erro.
 
 Esse é o ponto mais importante do capítulo: prompt engineering maduro exige avaliação contínua. Sem isso, fica difícil saber se um prompt realmente melhorou, se apenas pareceu melhor em alguns testes isolados, ou se a mudança aumentou custo sem ganho real de qualidade.
+
+
+## Laboratório de regressão factual
+
+Na raiz: `python -m pytest -q tests/test_factual_regressions.py`. Os testes importam os helpers reais, substituindo apenas a fronteira SDK/modelo; sem credenciais. Compare o efeito de excluir uma previsão, usar IDs incompatíveis, fornecer JSON inválido ou emitir uma decisão diferente de A/B/TIE. Não são testes de LangSmith remoto. [Transcrição de evaluation](transcricao-revisada-evaluation.md) e [comparativa](transcricao-revisada-comparativa.md). Fontes: [Python zip](https://docs.python.org/3.13/library/functions.html#zip), [scikit-learn métricas](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html), [LangSmith evaluation types](https://docs.langchain.com/langsmith/evaluation-types).
