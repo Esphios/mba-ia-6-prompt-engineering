@@ -377,9 +377,9 @@ Com base no relatório de arquitetura, o coordenador deve:
 - Identificar todos os componentes listados
 - Iniciar um agente separado para cada componente
 - Executar essas tarefas em paralelo
-- Garantir cobertura de 100%
+- Conferir cobertura de 100% da lista de componentes conhecida, com IDs únicos, artefatos e status verificáveis; isso não prova que a lista inicial abrange todo o sistema.
 
-Se o relatório listar 10 componentes, devem ser executados 10 agentes, um para cada componente.
+Se o relatório listar 10 componentes, devem existir 10 unidades de análise rastreáveis; não necessariamente 10 processos concorrentes. Verifique capacidade, dependências e escopo de escrita, limite concorrência e registre falhas e itens não verificados.
 
 Depois da execução, é necessário:
 
@@ -425,8 +425,8 @@ Dentro da pasta, essa especificação está concretizada no arquivo `agents/orch
 O orquestrador:
 
 - Coordena o registro do trabalho multiagente
-- Garante estrutura e auditabilidade
-- Mantém o `manifest.md` como fonte única da verdade
+- Mantém estrutura e evidência de execução quando o manifesto é validado; não certifica correção factual de relatórios.
+- Mantém o `manifest.md` como registro operacional, reconciliado com artefatos, hashes e testes. Um status escrito pelo agente não prova conclusão.
 
 Ele não é o coordenador principal. Ele apenas sustenta o controle operacional do processo.
 
@@ -558,3 +558,8 @@ flowchart TD
     H --> I[Validação dos arquivos]
     I --> J[Geração de README final]
 ```
+
+
+## Revisão factual direcionada (06/12/2026)
+
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.

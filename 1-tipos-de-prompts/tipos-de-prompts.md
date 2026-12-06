@@ -156,7 +156,7 @@ Para observar esse risco, rode `examples/10-few-shot-ambiguity-audit.py`. O scri
 
 ### Chain of Thought
 
-Pede raciocínio passo a passo para melhorar tarefas com lógica intermediária.
+Pede uma explicação passo a passo, técnica que pode melhorar certas tarefas com lógica intermediária. A explicação produzida não é registro fiel garantido do processo interno: pode racionalizar uma resposta errada ou omitir fatores causais. Para modelos de raciocínio da OpenAI, a orientação atual é começar com instruções diretas, sem pedir cadeia de pensamento; exija evidências verificáveis, cálculos e testes em vez de uma suposta auditoria do pensamento. [Turpin et al., NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/ed3fea9033a80fea1376299fa7863f4a-Abstract.html); [Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices).
 
 É valioso quando o problema tem dependências internas, cálculo, comparação ou planejamento. Em contrapartida, aumenta custo e latência e pode produzir explicações convincentes, mas erradas.
 
@@ -182,7 +182,7 @@ Exemplo:
 
 ### Self-Consistency
 
-Gera várias amostras de raciocínio e escolhe a resposta mais consistente.
+Na formulação original, amostra diversas trajetórias de raciocínio e agrega respostas finais. Pedir três caminhos dentro de uma única resposta, como no exemplo `3.1-CoT-Self-consistency.py`, é uma aproximação didática, não três amostras independentes. Maioria não é prova de verdade; vieses correlacionados podem produzir consenso incorreto. [Wang et al.](https://arxiv.org/abs/2203.11171).
 
 O objetivo não é "pensar melhor" em abstrato, e sim reduzir variância quando uma cadeia única oscila demais. É especialmente útil em lógica e matemática, desde que exista um critério claro para extrair e comparar respostas finais.
 
@@ -208,7 +208,7 @@ Exemplo:
 
 ### Tree of Thought
 
-Explora caminhos alternativos como ramos de decisão antes de escolher uma solução.
+Na formulação de Tree of Thoughts, a busca explora estados intermediários, avalia candidatos e pode olhar adiante ou retroceder. O exemplo `4-ToT.py` pede alternativas em uma única chamada; é brainstorming inspirado em ToT, não uma busca externa que implementa o algoritmo. [Yao et al.](https://arxiv.org/abs/2305.10601).
 
 Essa técnica é indicada quando há múltiplas alternativas plausíveis e trade-offs relevantes. Sem critérios explícitos de avaliação, porém, a árvore vira apenas brainstorming mais caro.
 
@@ -234,7 +234,7 @@ Exemplo:
 
 ### Skeleton of Thought
 
-Cria um esqueleto inicial da resposta e expande depois.
+Cria um esqueleto inicial e expande pontos em paralelo (chamadas concorrentes ou decodificação em lote), agregando as saídas. Um outline seguido de expansão sequencial não reproduz o mecanismo de aceleração do trabalho original; medir latência e adequação depende da tarefa. [Ning et al., ICLR 2024](https://arxiv.org/abs/2307.15337).
 
 É uma técnica de estruturação, não apenas de raciocínio. Ajuda principalmente em documentos longos, respostas compostas ou materiais que exigem coerência entre seções.
 
@@ -262,7 +262,7 @@ Isso tende a produzir respostas mais organizadas do que pedir o ADR completo de 
 
 ### ReAct
 
-Alterna raciocínio, ação e observação em ciclos sucessivos.
+Alterna raciocínio, ação e observação em ciclos sucessivos. O ReAct original interage com o ambiente; escrever rótulos Thought/Action/Observation não executa ferramentas. O exemplo `6-ReAct.py` apenas pede o formato sobre evidências fornecidas e não implementa um loop externo de ação. [Yao et al.](https://arxiv.org/abs/2210.03629).
 
 É apropriada quando o agente precisa investigar, testar hipótese, observar evidência e então ajustar o próximo passo. O principal risco é simular ações ou observações que não ocorreram de fato.
 
@@ -364,6 +364,11 @@ Os exemplos da pasta `examples/` usam chamadas reais de LLM para que diferenças
 
 - role e zero-shot aumentam controle com baixo overhead;
 - few-shot aumenta aderência a padrões;
-- CoT e self-consistency aumentam auditabilidade e robustez em raciocínio;
+- CoT pode melhorar resultados em tarefas específicas e self-consistency pode reduzir variância; nenhum garante explicação fiel, independência das amostras ou correção;
 - ToT, SoT, ReAct, chaining e least-to-most entram quando o problema exige estrutura mais forte;
 - o segredo do capítulo não é decorar nomes, e sim entender qual mecanismo cada técnica adiciona.
+
+
+## Revisão factual direcionada (06/12/2026)
+
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.

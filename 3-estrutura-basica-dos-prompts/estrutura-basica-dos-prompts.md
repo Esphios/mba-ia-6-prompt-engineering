@@ -358,10 +358,10 @@ Exemplos:
 
 Nesse contexto:
 
-- mais token = mais custo;
-- mais regras = mais latência;
-- mais raciocínio = mais tempo de resposta;
-- mais contexto = maior chance de inviabilidade econômica.
+- maior uso de tokens faturáveis pode aumentar custo, conforme tarifas, cache e modo de execução;
+- mais regras podem elevar trabalho ou introduzir ambiguidades, mas não determinam latência por si;
+- esforço de raciocínio e tokens gerados podem elevar tempo de resposta;
+- contexto adicional exige avaliar qualidade, custo medido e restrições de capacidade.
 
 Aqui, o problema não é apenas técnico. É de produto e negócio.
 
@@ -559,7 +559,7 @@ Ele costuma responder perguntas como:
 - O que ele nunca deve fazer?
 - Quais princípios ele deve priorizar?
 
-Muitos modelos dão prioridade maior ao `System Prompt` do que ao pedido local, mas isso não elimina riscos como prompt injection, jailbreak ou instruções do usuário tentando sobrescrever regras globais. Separar as camadas melhora manutenção e previsibilidade, mas não substitui validação, controles de ferramenta e revisão humana em fluxos críticos.
+A hierarquia de instruções depende do modelo e da API. No Model Spec da OpenAI, instruções de developer têm prioridade sobre user; mensagens de system são da plataforma, e modelos de raciocínio usam developer para instruções da aplicação. O nome histórico `system` em outras APIs ou no exemplo não implica equivalência universal. Conteúdo de documentos, ferramentas e outros agentes não recebe autoridade apenas por estar no contexto. A hierarquia expressa comportamento esperado, não uma barreira de segurança infalível. [Model Spec](https://model-spec.openai.com/); [Guardrails](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals). Separar as camadas melhora manutenção e previsibilidade, mas não substitui validação, controles de ferramenta e revisão humana em fluxos críticos.
 
 ### Exemplo conceitual
 
@@ -1043,3 +1043,8 @@ No fim das contas, estruturar prompts bem é muito parecido com estruturar softw
 - comportamento previsível importa.
 
 E, exatamente por isso, prompt engineering bem feito não é perfumaria. É engenharia aplicada.
+
+
+## Revisão factual direcionada (06/12/2026)
+
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.

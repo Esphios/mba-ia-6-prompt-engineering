@@ -118,7 +118,7 @@ Essa dependência entre documentos é uma das razões pelas quais o workflow pre
 
 A automação ajuda, mas não salva um processo ruim. Se o workflow for ruim, você só automatiza um processo ruim.
 
-Um workflow definido garante:
+Um workflow definido busca os resultados abaixo, mas só pode demonstrá-los mediante validação das entradas, transições, artefatos e critérios de aceite:
 
 - consistência no resultado final;
 - previsibilidade entre execuções;
@@ -164,7 +164,7 @@ O nome muda entre ferramentas. Algumas chamam tudo de agente; outras chamam de s
 
 ### Modo agente não é necessariamente subagente
 
-Em algumas IDEs, "modo agente" significa que a ferramenta pode alterar arquivos e executar ações. Isso não quer dizer necessariamente que ela cria subagentes com janelas de contexto isoladas. O modo descreve comportamento da ferramenta; subagente descreve uma unidade de execução com contexto próprio.
+Em algumas IDEs, "modo agente" significa que a ferramenta pode alterar arquivos e executar ações. Isso não quer dizer necessariamente que ela cria subagentes com janelas de contexto isoladas. O modo descreve comportamento da ferramenta; subagente descreve uma unidade de execução com contexto próprio quando o runtime oferece essa separação. Contexto próprio não equivale a isolamento de segurança, credenciais ou checkout.
 
 ## Por que não analisar tudo o tempo todo
 
@@ -610,3 +610,10 @@ Eles não substituem uma ferramenta real de IA, mas ajudam a enxergar a estrutur
 
 
 
+
+
+## Notas factuais da gravação HTML (06/12/2026)
+
+- PE-22, 35:56–36:08: salvar um manifesto permite reconstruir estado registrado, mas não garante retomada correta após falha. Verifique hash da base, artefatos, dependências, operações em curso e critérios antes de pular etapas.
+- PE-23, 45:59: limitar iterações evita loop ilimitado, não garante aprovação. O script `4-bounded-report-review.py` verifica presença textual de cabeçalhos e usa fatos sintéticos; um relatório com cabeçalhos falsos pode passar. Não tratar o exemplo como auditor independente ou validação de fatos do código real.
+- PE-24, 52:06–52:59: disponibilidade de subagentes é uma afirmação histórica dependente da versão e ferramenta. Não inferir ausência atual no Gemini/Copilot a partir da gravação. Consulte a documentação da ferramenta instalada. [Claude Code](https://code.claude.com/docs/en/how-claude-code-works). HTML original preservado; revisão integral pendente.

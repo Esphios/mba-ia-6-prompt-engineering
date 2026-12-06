@@ -1,3 +1,5 @@
+import json
+
 from utils import estimate_tokens, invoke_messages, print_prompt, print_response
 
 
@@ -11,7 +13,8 @@ logs = [
 stable_system_prompt = """
 Voce e um classificador de logs para um workflow de agentes.
 Retorne exclusivamente JSONL, uma linha por log.
-Cada linha deve conter id, severity e should_open_issue.
+Cada linha deve conter exatamente id, severity e should_open_issue.
+Use severity INFO, WARN ou ERROR, e should_open_issue como booleano JSON.
 Nao explique raciocinio.
 Use should_open_issue=true apenas para erros que exigem investigacao.
 """.strip()
@@ -40,6 +43,34 @@ except RuntimeError as exc:
     print(f"\nErro: {exc}")
     raise SystemExit(1) from exc
 print_response(response)
+
+
+def validate_results(content, expected_ids):
+    """Validate the entire output before it is used downstream."""
+    results = {}
+    for line in content.splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if not isinstance(row, dict) or set(row) != {"id", "severity", "should_open_issue"}:
+            raise ValueError("invalid result fields")
+        identifier = row["id"]
+        if not isinstance(identifier, str) or identifier not in expected_ids or identifier in results:
+            raise ValueError("unknown or duplicate result id")
+        if row["severity"] not in ("INFO", "WARN", "ERROR") or type(row["should_open_issue"]) is not bool:
+            raise ValueError("invalid severity or decision")
+        results[identifier] = row
+    if set(results) != expected_ids:
+        raise ValueError("missing result ids")
+    return results
+
+
+try:
+    results = validate_results(response.content, {log["id"] for log in logs})
+except (TypeError, ValueError) as exc:
+    print(f"Resultado rejeitado: {exc}")
+    raise SystemExit(1) from exc
+print(f"{len(results)} resultados validados (estrutura e IDs; nao autoriza criar issues).")
 print(
     "\nLeitura:\n"
     "- o LLM classifica itens semelhantes em uma unica chamada;\n"

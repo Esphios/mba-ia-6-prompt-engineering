@@ -31,7 +31,7 @@ Esses conceitos valem tanto para produtividade no desenvolvimento quanto para ag
 
 ## 2. Janela de contexto
 
-Janela de contexto é a quantidade de tokens que o modelo consegue considerar de uma vez para produzir a próxima resposta. Esses tokens podem vir de:
+Janela de contexto é a capacidade de tokens do modelo para uma execução, sujeita aos limites específicos da API e do modelo. Reserve espaço para a saída (incluindo tokens de raciocínio quando aplicável); contabilize mensagens, esquemas e resultados de ferramentas. A janela não equivale a memória persistente. Consulte limites e métricas reais do provedor, pois os exemplos locais usam palavras como aproximação, não tokenizer nem medição de cobrança. Esses tokens podem vir de:
 
 - mensagem de sistema;
 - mensagem do usuário;
@@ -70,7 +70,7 @@ Quanto mais tokens entram no processamento, maior tende a ser:
 
 Em termos práticos, mais contexto não é grátis. Mesmo quando o modelo consegue processar tudo, isso normalmente custa mais e demora mais.
 
-Isso acontece porque a geração não é apenas "ler a última frase". O modelo usa os tokens disponíveis para prever o próximo token, e a relação entre tokens pode crescer de forma cara em termos computacionais. Uma simplificação útil é a frase "Go é...": a cada novo token gerado, o modelo considera novamente o contexto disponível para decidir a continuação. Na prática, implementações modernas usam otimizações e cache, mas ainda existe custo real quando o contexto cresce ou quando há cache miss.
+Isso acontece porque a geração não é apenas "ler a última frase". O modelo usa os tokens disponíveis para prever o próximo token, e a relação entre tokens pode crescer de forma cara em termos computacionais. Na geração autoregressiva, cada token depende do prefixo disponível. Isso não implica recomputar todo o prefixo do zero a cada token: implementações podem reaproveitar estados de atenção (KV cache), usar atenção esparsa ou outras otimizações. O exemplo `1-context-window-budget.py` usa n² apenas como ilustração de pares em atenção densa, não como estimativa de latência, custo de API ou trabalho real de geração. Meça por modelo e workload.
 
 Por isso, um dos objetivos do Prompt Engineering é buscar o melhor resultado possível com a menor quantidade útil de tokens. O problema não é usar contexto, e sim usar contexto sem intenção.
 
@@ -196,7 +196,7 @@ Quando esse conteúdo pode ser reutilizado via cache, o sistema tende a:
 
 Nem todo provedor trata cache da mesma forma. Alguns fazem isso automaticamente; outros exigem cache explícito. Em qualquer caso, a consequência para Prompt Engineering é a mesma: prompts recorrentes devem ser desenhados com intenção, e não montados de forma totalmente diferente a cada chamada.
 
-Esse cache é diferente de cache de aplicação, como salvar respostas ou dados em Redis. Aqui, o foco é reduzir retrabalho do modelo em partes repetidas do prompt. Se cada chamada muda o prefixo, a ordem ou o bloco fixo sem necessidade, a chance de reaproveitamento cai. Se um bloco grande se repete com frequência, ele pode justificar uma estratégia de cache; se quase nunca se repete, o custo de criar ou manter cache pode não compensar.
+Esse cache é diferente de cache de aplicação, como salvar respostas ou dados em Redis. Reutilização depende das regras do provedor e do prefixo efetivamente elegível; não é garantia de hit nem de resposta idêntica. Verifique uso de tokens cacheados nas métricas e a tabela de preços aplicável. [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching). Aqui, o foco é reduzir retrabalho do modelo em partes repetidas do prompt. Se cada chamada muda o prefixo, a ordem ou o bloco fixo sem necessidade, a chance de reaproveitamento cai. Se um bloco grande se repete com frequência, ele pode justificar uma estratégia de cache; se quase nunca se repete, o custo de criar ou manter cache pode não compensar.
 
 Exemplo:
 
@@ -207,7 +207,7 @@ Veja também: `examples/3-cache-and-batch-patterns.py`.
 
 ## 9. Batch Prompting
 
-Batch prompting é a estratégia de enviar múltiplos itens semelhantes em uma mesma chamada, em vez de executar uma chamada por item.
+Batch prompting, no sentido usado nesta aula, agrupa múltiplos itens semelhantes em uma chamada. É diferente da Batch API assíncrona da OpenAI, que recebe várias requisições individuais, associa resultados por custom_id e pode retornar resultados fora de ordem ou erros por requisição. Não transfira as condições de preço da Batch API automaticamente para uma chamada agrupada. [Batch API](https://developers.openai.com/api/docs/guides/batch).
 
 Isso costuma fazer sentido quando:
 
@@ -291,3 +291,13 @@ Os conceitos deste capítulo servem como base para capítulos mais práticos. Se
 - ignorar custo, latência e limites operacionais até o sistema começar a falhar.
 
 Entender contexto, memória operacional, cache e batch não substitui técnicas de prompt, mas muda completamente a qualidade das decisões que você toma ao aplicá-las.
+
+
+## Regressão de resultados em lote
+
+Na pasta `examples/`, execute `python test_batch_results.py`. O teste usa a execução real do script de classificação com fronteira LLM simulada. Nove casos: resposta completa fora de ordem, ausência, duplicação, ID desconhecido, tipo booleano inválido, severidade inválida, JSON malformado, campo extra e linha não-objeto. A validação não prova a classificação correta nem autoriza publicação. A execução remota do modelo requer credenciais e permanece não verificada.
+
+
+## Revisão factual direcionada (06/12/2026)
+
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.
