@@ -69,3 +69,7 @@ Regressão de batch prompting: Python 3.13.5, teste `python 2-conceitos-importan
 ## Incremento: proteção de reset
 
 [Contrato e evidência](factual-review-dataset-reset.md): 10/10 testes offline; dry-run padrão, confirmação nome/UUID, nenhum prompt deletado implicitamente. Integração e recuperação pendentes.
+
+## Incremento: contratos de evaluation Langfuse
+
+[Registro e evidência](factual-review-langfuse-evaluation.md): 30/30 testes novos, 19/19 anteriores reexecutados. Corrige score recall-only, juiz inválido e conversão de prompt; compartilhamento de rubrica entre plataformas. Integrações, proveniência de prompts remotos e avaliação independente pendentes.

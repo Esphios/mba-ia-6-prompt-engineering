@@ -1,5 +1,6 @@
-"""Correctness evaluation for Go code analyzer using Langfuse with LangChain."""
-from datetime import datetime
+"""Set-based findings evaluation; not general code correctness."""
+from datetime import datetime, timezone
+import json
 from pathlib import Path
 import sys
 
@@ -8,87 +9,87 @@ PARENT_DIR = BASE_DIR.parent
 if str(PARENT_DIR) not in sys.path:
     sys.path.insert(0, str(PARENT_DIR))
 
-from langfuse.langchain import CallbackHandler
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
-from shared.clients import get_langfuse_client
-from shared.parsers import coerce_text_content, parse_json_response
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-import yaml
-import os
-
-load_dotenv()
-
-langfuse = get_langfuse_client()
+from langfuse_helpers import complete_text, distinct_trace_ids
+from shared.rubric import _text, _unique_object
 
 DATASET_NAME = "go-ds"
 PROMPT_FILE = "prompts/1-correctness-langfuse.yaml"
-timestamp = datetime.now().strftime("%H%M")
-
-script_dir = os.path.dirname(os.path.abspath(__file__))
+SEVERITIES = {'critical', 'high', 'medium', 'low'}
 
 
-def load_prompt_from_yaml(filename):
-    """Load prompt from YAML file and convert to ChatPromptTemplate."""
-    with open(os.path.join(script_dir, filename), "r", encoding="utf-8") as f:
-        config = yaml.safe_load(f)
-
-    messages = [(msg["role"], msg["content"]) for msg in config["messages"]]
-    return ChatPromptTemplate.from_messages(messages)
+def _reject_constant(value):
+    raise ValueError(f'Non-standard JSON constant: {value}')
 
 
-# Load prompt from YAML
-prompt = load_prompt_from_yaml(PROMPT_FILE)
-
-# Create LLM and chain
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-chain = prompt | llm
+def finding_set(rows):
+    if not isinstance(rows, list):
+        raise ValueError('Expected findings list')
+    result = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError('Expected finding object')
+        kind = _text(row.get('type'))
+        severity = _text(row.get('severity'))
+        if severity not in SEVERITIES:
+            raise ValueError('Unknown severity')
+        result.add((kind, severity))
+    return result
 
 
 def compare_findings(predicted, expected):
-    """Compare findings by type and severity only."""
-    pred_set = {(f.get("type", ""), f.get("severity", "")) for f in predicted}
-    exp_set = {(f.get("type", ""), f.get("severity", "")) for f in expected}
+    """Per-example set metrics; undefined ratios use 0; exact match separate."""
+    pred, exp = finding_set(predicted), finding_set(expected)
+    tp = len(pred & exp)
+    precision = tp / len(pred) if pred else 0.0
+    recall = tp / len(exp) if exp else 0.0
+    f1 = 2 * tp / (len(pred) + len(exp)) if pred or exp else 0.0
+    return {'precision': precision, 'recall': recall, 'f1': f1,
+            'exact_set_match': float(pred == exp)}
 
-    matched = len(pred_set & exp_set)
-    total = len(exp_set)
 
-    return matched / total if total > 0 else 0
+def evaluate_item(item, chain, handler_factory, client, run_name):
+    if not isinstance(item.expected_output, dict):
+        raise ValueError('Expected reference object')
+    expected = item.expected_output.get('findings')
+    finding_set(expected)
+    if not isinstance(item.input, dict):
+        raise ValueError('Expected input object')
+    _text(item.input.get('code'))
+    handler = handler_factory()
+    response = chain.invoke(item.input, config={'callbacks': [handler], 'run_name': run_name})
+    parsed = json.loads(complete_text(response), object_pairs_hook=_unique_object,
+                        parse_constant=_reject_constant)
+    if not isinstance(parsed, dict) or set(parsed) != {'findings'}:
+        raise ValueError('Expected JSON object containing only findings')
+    scores = compare_findings(parsed['findings'], expected)
+    trace_id, = distinct_trace_ids(handler)
+    for key, value in scores.items():
+        client.create_score(trace_id=trace_id, name=f'findings_{key}', value=value, data_type='NUMERIC')
+    return scores
 
 
-if __name__ == "__main__":
-    dataset = langfuse.get_dataset(DATASET_NAME)
+def main():
+    import yaml
+    from langfuse.langchain import CallbackHandler
+    from langchain_openai import ChatOpenAI
+    from langchain_core.prompts import ChatPromptTemplate
+    from shared.clients import get_langfuse_client
 
-    for idx, item in enumerate(dataset.items, 1):
-        langfuse_handler = CallbackHandler()
+    client = get_langfuse_client()
+    with (BASE_DIR / PROMPT_FILE).open(encoding='utf-8') as handle:
+        config = yaml.safe_load(handle)
+    prompt = ChatPromptTemplate.from_messages([(msg['role'], msg['content']) for msg in config['messages']])
+    chain = prompt | ChatOpenAI(model='gpt-4o-mini', temperature=0, use_responses_api=False)
+    timestamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    items = list(client.get_dataset(DATASET_NAME).items)
+    if not items:
+        raise ValueError('Empty dataset')
+    try:
+        for idx, item in enumerate(items, 1):
+            evaluate_item(item, chain, CallbackHandler, client, f'findings_{timestamp}_{idx}')
+    finally:
+        client.flush()
 
-        response = chain.invoke(
-            item.input,
-            config={
-                "callbacks": [langfuse_handler],
-                "run_name": f"1-correctness-eval_{timestamp}_item_{idx}"
-            }
-        )
 
-        # Parse findings
-        parsed = parse_json_response(coerce_text_content(response.content))
-        predicted_findings = parsed.get("findings", []) if parsed else []
-        expected_output = item.expected_output or {}
-        expected_findings = expected_output.get("findings", [])
-
-        # Calculate score
-        score = compare_findings(predicted_findings, expected_findings)
-
-        # Register score using the trace created by the handler
-        trace_id = langfuse_handler.last_trace_id
-        if trace_id:
-            langfuse.create_score(
-                trace_id=trace_id,
-                name="Code findings",
-                value=score,
-                data_type="NUMERIC"
-            )
+if __name__ == '__main__':
+    main()

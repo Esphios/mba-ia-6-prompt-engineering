@@ -61,7 +61,7 @@ docker-compose up -d
 python 5-langfuse/create_prompts.py
 ```
 
-Isso criará 2 prompts no Langfuse:
+O script tenta criar quatro prompts no Langfuse (A, B, juiz e analisador Go); confirme cada criação no servidor.
 - `prompt_doc_a`: Documentação técnica estruturada com detalhes de implementação
 - `prompt_doc_b`: Documentação de alto nível sem especificidades técnicas
 
@@ -86,12 +86,12 @@ Isso executará:
   2. Executa Prompt B → output_b
   3. Executa Pairwise Judge → compara A vs B
   4. Adiciona scores aos runs originais
-- Cria 3 runs por item no dataset
+- Invoca três chains por item; exige três trace IDs distintos antes de registrar scores
 
 **Resultado:**
-- Decision: A, B, ou TIE
+- Decision: A, B ou TIE somente após validar rubrica; erro não é empate
 - Scores atribuídos aos traces
-- Reasoning detalhado do judge
+- Justificativas do juiz (não certificação factual independente)
 
 ### 4. Visualizar no Langfuse UI
 
@@ -114,3 +114,7 @@ Isso executará:
 - [Langfuse Python SDK](https://langfuse.com/docs/sdk/python)
 - [Prompt Management](https://langfuse.com/docs/prompt-management)
 - [Evaluation Methods](https://langfuse.com/docs/evaluation/overview)
+
+## Contratos corrigidos e testes offline
+
+O fluxo Go mede quatro métricas de conjuntos de (tipo, severidade): precision, recall, F1 e exact_set_match. Denominador zero vale 0, e ambos vazios têm exact_set_match=1; duplicatas são colapsadas. O juiz de documentação usa cinco notas inteiras, pesos iguais, empate se diferença absoluta <5. Saídas inválidas, truncadas ou traces ausentes/duplicados interrompem avaliação antes dos scores do item. Use get_langchain_prompt para converter variáveis do SDK Langfuse, não o texto cru. O juiz local usa configuração de temperatura 0, sem garantia de repetibilidade. Antes de chamadas reais, revise versões dos prompts/labels, configuração, custo e dados. O teste offline não precisa de credenciais: python 7-evaluation/test_langfuse_contract.py na raiz. [Registro](../../docs/factual-review-langfuse-evaluation.md).

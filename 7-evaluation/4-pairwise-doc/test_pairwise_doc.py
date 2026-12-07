@@ -18,6 +18,7 @@ def load_helper():
         'shared.clients': types.ModuleType('shared.clients'),
         'shared.parsers': types.ModuleType('shared.parsers'),
     }
+    stubs['shared'].__path__ = [str(Path(__file__).resolve().parent.parent / 'shared')]
     stubs['langsmith.evaluation'].comparison_evaluator = lambda fn: fn
     stubs['langsmith.schemas'].Run = types.SimpleNamespace
     stubs['langsmith.schemas'].Example = types.SimpleNamespace

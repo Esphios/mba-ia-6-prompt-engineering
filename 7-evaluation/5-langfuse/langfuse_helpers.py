@@ -1,5 +1,6 @@
 """Langfuse-specific helper functions."""
 from shared.parsers import coerce_text_content
+from shared.rubric import _text, validate_judgment
 
 
 def run_with_chat_prompt(prompt_obj, inputs, oai_client):
@@ -55,25 +56,22 @@ def run_with_text_prompt(prompt_obj, oai_client, **kwargs):
 
 
 def parse_judge_response(response_text: str):
-    """
-    Parse JSON response from judge, handling markdown blocks.
+    """Reject invalid judge output instead of inventing a tie."""
+    return validate_judgment(response_text)
 
-    Args:
-        response_text: Raw judge response
 
-    Returns:
-        Tuple of (decision, reasoning)
-        decision: "A", "B", or "TIE"
-        reasoning: Dictionary of reasoning details
-    """
-    from shared.parsers import parse_json_response
+def complete_text(response):
+    """Chat Completions contract; require stop metadata and nonempty text."""
+    if response.response_metadata.get('finish_reason') != 'stop':
+        raise ValueError('Incomplete model response')
+    return _text(response.content)
 
-    result = parse_json_response(response_text)
 
-    if result:
-        return result.get("decision", "TIE"), result.get("reasoning", {})
-    else:
-        return "TIE", {"error": "Failed to parse JSON"}
+def distinct_trace_ids(*handlers):
+    ids = tuple(_text(handler.last_trace_id) for handler in handlers)
+    if len(set(ids)) != len(ids):
+        raise ValueError('Trace IDs must be distinct')
+    return ids
 
 
 def format_reasoning_summary(reasoning: dict) -> str:
