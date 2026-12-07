@@ -7,6 +7,6 @@ agents:
 
   agent-pull-request-creator:
     description: "Agente para criação de pull requests profissionais"
-    current_version: "1.0.1"
-    path: "agent-pull-request-creator/v1.0.1/prompt.yaml"
+    current_version: "1.0.2"
+    path: "agent-pull-request-creator/v1.0.2/prompt.yaml"
     model: gpt-5-nano

@@ -4,7 +4,6 @@ Validates structure, syntax and rendering without using LLM.
 """
 
 import pytest
-import re
 import string
 from pathlib import Path
 from typing import Dict, List, Any, Tuple
@@ -30,6 +29,12 @@ def load_yaml_file(filepath: Path) -> Dict[str, Any]:
     """Load and return the contents of a YAML file."""
     with open(filepath, 'r', encoding='utf-8') as f:
         return yaml.safe_load(f)
+
+
+OPTIONAL_INPUT_DEFAULTS = {
+    'agent-code-reviewer': {'language': 'python', 'repo_rules': 'Apply general best practices', 'security_level': 'standard', 'review_focus': 'general'},
+    'agent-pull-request-creator': {'issue_number': '', 'branch_name': '', 'breaking_changes': 'No', 'testing_done': ''},
+}
 
 
 def test_registry_yaml_syntax(registry_data: Dict[str, Any]):
@@ -105,7 +110,7 @@ def test_template_variables_consistency(all_prompts):
 
         template = prompt_data['template']
         declared_vars = set(prompt_data['input_variables'])
-        template_vars = set(re.findall(r'\{(\w+)\}', template))
+        template_vars = {field for _, field, _, _ in string.Formatter().parse(template) if field is not None}
 
         undeclared = template_vars - declared_vars
         if undeclared:
@@ -113,7 +118,7 @@ def test_template_variables_consistency(all_prompts):
 
         unused = declared_vars - template_vars
         if unused:
-            print(f"\nWarning: Prompt {prompt_id} has unused variables: {unused}")
+            pytest.fail(f"Prompt {prompt_id} has unused variables: {unused}")
 
 
 def test_fstring_syntax(all_prompts):
@@ -137,8 +142,9 @@ def prompts_with_tests(prompts_dir: Path, registry_data: Dict[str, Any]) -> List
         prompt_path = prompts_dir / agent_data['path']
         test_path = prompt_path.parent / "prompt.tests.yaml"
 
-        if prompt_path.exists() and test_path.exists():
-            prompts_with_tests.append((agent_id, prompt_path, test_path))
+        if not prompt_path.is_file() or not test_path.is_file():
+            pytest.fail(f"Missing prompt or test file for {agent_id}")
+        prompts_with_tests.append((agent_id, prompt_path, test_path))
 
     return prompts_with_tests
 
@@ -164,7 +170,7 @@ def test_test_cases_structure(prompts_with_tests):
         test_data = load_yaml_file(test_path)
 
         assert 'cases' in test_data, f"Tests for {prompt_id} must have 'cases' key"
-        assert isinstance(test_data['cases'], list), f"'cases' must be a list in {prompt_id}"
+        assert isinstance(test_data['cases'], list) and test_data['cases'], f"'cases' must be a nonempty list in {prompt_id}"
 
         for i, case in enumerate(test_data['cases']):
             case_name = case.get('name', f'case_{i}')
@@ -188,9 +194,16 @@ def test_prompt_rendering_with_test_cases(all_test_cases):
 
         invalid_vars = provided_vars - required_vars
         if invalid_vars:
-            print(f"\nWarning: Case {case_id} provides unused variables: {invalid_vars}")
+            pytest.fail(f"Case {case_id} provides unused variables: {invalid_vars}")
 
-        render_vars = {var: test_case['inputs'].get(var, '') for var in required_vars}
+        defaults = OPTIONAL_INPUT_DEFAULTS.get(prompt_data.get('id'), {})
+        missing_vars = required_vars - provided_vars - defaults.keys()
+        if missing_vars:
+            pytest.fail(f"Case {case_id} missing required variables: {missing_vars}")
+        expected = test_case['expect_contains']
+        if not isinstance(expected, list) or not expected or any(not isinstance(text, str) or not text.strip() for text in expected):
+            pytest.fail(f"Case {case_id} requires nonempty expect_contains strings")
+        render_vars = {var: test_case['inputs'][var] if var in provided_vars else defaults[var] for var in required_vars}
 
         try:
             rendered = prompt_data['template'].format(**render_vars)

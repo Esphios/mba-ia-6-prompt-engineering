@@ -172,7 +172,7 @@ Uma forma útil de organizar o repositório é categorizar por finalidade.
 
 ### Observação importante
 
-Prompts especializados em linguagem, framework e infraestrutura aumentam bastante a assertividade da IA porque embutem regras, restrições e boas práticas do contexto técnico real.
+Prompts especializados podem melhorar a adequação ao contexto; meça resultados e custos com tarefas representativas. Não há percentual universal de melhoria.
 
 ## Prompts Usados em Aplicações de IA
 
@@ -191,7 +191,7 @@ A ideia é manter um índice central com os prompts usados pela aplicação. Ess
 - modelo associado;
 - status ou metadados adicionais.
 
-No capítulo, esse conceito aparece de forma concreta no arquivo [`prompt_registry.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\prompt_registry.py), que carrega o registro central e resolve qual prompt está ativo.
+No capítulo, esse conceito aparece de forma concreta no arquivo [`prompt_registry.py`](src/prompt_registry.py), que carrega o registro central e resolve qual prompt está ativo.
 
 Exemplo:
 
@@ -256,8 +256,8 @@ O capítulo mostra um fluxo em que:
 
 No material deste capítulo, esse fluxo aparece em:
 
-- [`langsmith_push.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\langsmith_push.py)
-- [`langsmith_client.py`](d:\Docs\Workspace\mba-ia-prompt-engineering\5-gerenciamento-e-versionamento-de-prompts\src\langsmith_client.py)
+- [`langsmith_push.py`](src/langsmith_push.py)
+- [`langsmith_client.py`](src/langsmith_client.py)
 
 ### Tags de prompt vs. tags de commit
 
@@ -322,12 +322,12 @@ Ao fazer push de um prompt para uma plataforma externa, normalmente você envia:
 - metadados, como descrição e modelo;
 - tags auxiliares.
 
-O sistema pode usar hash do conteúdo para identificar versões publicadas. Isso impede reenviar exatamente o mesmo conteúdo como se fosse uma nova revisão.
+O sistema pode usar hash do conteúdo para identificar versões publicadas. A deduplicação e o resultado de um push repetido dependem do serviço e da versão do SDK; não suponha uma regra universal de hash.
 
 Exemplo:
 
 - se alguém muda apenas o nome do arquivo local, mas o conteúdo do prompt é idêntico, o hash continua igual;
-- isso evita criar “versão nova” sem mudança real de comportamento.
+- a identidade do conteúdo precisa ser conferida no serviço; igualdade textual não prova igualdade de comportamento em modelos diferentes.
 
 ## Prompt Tags vs. Commit Tags
 
@@ -420,3 +420,16 @@ Quanto antes houver uma estratégia mínima de organização, melhor fica:
 ## Laboratório factual e regressão
 
 Na raiz, execute `python -m pytest -q tests/test_factual_regressions.py` (Python 3.10+, PyYAML e pytest). Observe os casos de versão/ID conflitantes e caminhos fora do diretório. Para verificar o conjunto estático existente: `python -m pytest -q 5-gerenciamento-e-versionamento-de-prompts/tests/test_prompts.py`. Leia a [transcrição anotada](transcricao-revisada.md) e o [registro factual](../docs/factual-review.md).
+
+
+## Complemento factual e contrato do laboratório (07/12/2026)
+
+- Links simbólicos são referências de filesystem, não isolamento de segurança. `.gitignore` não deixa de rastrear arquivos já versionados. Verifique o destino, escopo de leitura e revisão dos prompts compartilhados. AGENTS.md/CLAUDE.md e outros nomes dependem da ferramenta.
+- SemVer pressupõe um contrato público definido; versões já publicadas não devem ser alteradas. A versão histórica v1.0.1 do criador de descrição de PR declarava 1.0.0, em conflito com o registry. Preservamos ambos os arquivos históricos e criamos v1.0.2 candidata, com o mesmo template e testes de v1.0.1, corrigindo a declaração de versão. O registry local candidato aponta a nova versão; isso não é publicação LangSmith ou promoção de produção.
+- Registry: YAML com chaves string únicas, campos obrigatórios não vazios, identidade/versão coerentes, caminhos confinados à raiz de prompts e formato f-string restrito a placeholders nomeados simples. Chaves duplicadas, formatos não suportados, variáveis duplicadas/ausentes/sobrando e acesso a atributos são rejeitados. Chaves literais escapadas usam {{ e }}. É contrato local para arquivos confiáveis; não é sandbox de templates arbitrários nem garantia contra alteração concorrente de arquivos.
+- Os testes estáticos não invocam LLM. Validam fixtures, entradas obrigatórias, defaults opcionais alinhados às dataclasses, placeholders e texto renderizado. Não confundam aprovação sintática com qualidade, segurança ou estabilidade semântica. Os scripts continuam selecionando gpt-4o-mini explicitamente, enquanto o registry informa gpt-5-nano: o metadado model não governa a execução atual. A escolha de modelo efetivo, parâmetros, contrato de saída e avaliação precisa de decisão e evidência próprias.
+- YAML _type: prompt é a convenção da demonstração LangChain, não esquema universal de LangSmith. O exemplo de criação de PR apenas produz descrição. SDK, modelo, permissões e versão efetiva precisam ser verificados antes de execução; nenhuma inferência ou publicação remota faz parte da regressão offline.
+- Em LangSmith, tags de prompt são metadados; commit tags como dev/prod são referências potencialmente mutáveis. Fixe commit hash para reprodução, registre workspace/owner, identificador, versão efetivamente usada e digest; cache por identidade e revisão, com atualização explícita, política de falha, rollback e controle de acesso. Não desserialize configurações de prompts públicos sem revisão de confiança. Tracing pode conter dados sensíveis; defina minimização e retenção. As regras de nomes, UI, números de downloads, preço e comportamento de push da gravação não são garantias atuais.
+- Verifique tanto contratos de dados quanto avaliação representativa e revisão independente antes de rollout. A curadoria por outras áreas não transfere a responsabilidade pelos controles de segurança e integração.
+
+Evidência: [revisão por seção](../docs/factual-review-prompt-management.md).

@@ -68,3 +68,8 @@ O README passou a registrar explicitamente a transcrição `5. Transcript - Gest
 - A revisão usou `5. Transcript - Gestão e versionamento de prompt.md` como fonte de conferência, sem alterar a transcrição.
 - O material principal passou a detalhar a diferença entre `prompt tags` e tags de commit no LangSmith.
 - Também foram reforçados cache de prompts remotos, escolha da fonte da verdade e separação de responsabilidades entre engenharia e curadoria de prompts.
+
+
+## Incremento 90 (07/12/2026)
+
+Versões históricas preservadas; v1.0.2 candidata corrige metadado de versão, registry e testes estáticos reforçados. Modelo dos scripts permanece explícito, sem publicação externa. Consulte o registro factual por seção.

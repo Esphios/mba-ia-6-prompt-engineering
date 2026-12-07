@@ -30,33 +30,15 @@ O capítulo aprofunda:
 
 Para a explicação completa, leia `gerenciamento-e-versionamento-de-prompts.md`.
 
-## Como executar
+## Como executar (da raiz do módulo)
+
+Validação local, sem chave de API nem chamadas de modelo:
 
 ```powershell
-python .\src\agent_code_reviewer.py
-python .\src\agent_pull_request.py
-python .\src\langsmith_push.py
-pytest .\tests\test_prompts.py -v
+python -m pytest -q 5-gerenciamento-e-versionamento-de-prompts/tests
 ```
 
-## Setup local
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-Variáveis de ambiente mais importantes:
-
-```env
-OPENAI_API_KEY=
-LANGCHAIN_TRACING_V2=false
-LANGCHAIN_ENDPOINT=https://api.smith.langchain.com
-LANGCHAIN_API_KEY=
-LANGCHAIN_PROJECT=prompt-management-system
-```
+Use ambiente virtual e dependências da raiz (`requirements.txt` e `.env.example`); não sobrescreva um arquivo .env existente. Os scripts em src são demonstrações de inferência (podem ter custo) ou publicação externa (push altera o serviço remoto). Não execute sem credenciais apropriadas, consentimento e destino conferido. O script de PR gera texto, não cria PR. A configuração atual do modelo nos scripts é explícita, não derivada do registry. O pull com :dev usa alias mutável; para reprodução use commit hash conferido. Consulte a documentação da versão instalada para LANGSMITH_API_KEY e configuração de endpoint/workspace.
 
 ## Importância do capítulo
 
