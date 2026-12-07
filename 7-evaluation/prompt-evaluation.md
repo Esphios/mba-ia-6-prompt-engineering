@@ -211,8 +211,8 @@ Exemplo:
 
 Exemplo ilustrativo de exact match:
 
-- pergunta: "Qual banco de dados mais utilizado no mundo?"
-- referência esperada no exemplo didático: `PostgreSQL`
+- pergunta: "Qual banco de dados este exemplo configura?"
+- referência do fixture: `PostgreSQL`
 - se a saída for exatamente `PostgreSQL`, o evaluator retorna match completo; se divergir, o score cai.
 
 ### LLM-as-Judge
@@ -1038,3 +1038,9 @@ Esse é o ponto mais importante do capítulo: prompt engineering maduro exige av
 ## Laboratório de regressão factual
 
 Na raiz: `python -m pytest -q tests/test_factual_regressions.py`. Os testes importam os helpers reais, substituindo apenas a fronteira SDK/modelo; sem credenciais. Compare o efeito de excluir uma previsão, usar IDs incompatíveis, fornecer JSON inválido ou emitir uma decisão diferente de A/B/TIE. Não são testes de LangSmith remoto. [Transcrição de evaluation](transcricao-revisada-evaluation.md) e [comparativa](transcricao-revisada-comparativa.md). Fontes: [Python zip](https://docs.python.org/3.13/library/functions.html#zip), [scikit-learn métricas](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html), [LangSmith evaluation types](https://docs.langchain.com/langsmith/evaluation-types).
+
+## Contrato do laboratório de documentação comparativa
+
+Em `4-pairwise-doc`, os sete critérios individuais são seis alinhamentos com referência (concisão, detalhe, tom/estilo, estrutura, cobertura, terminologia) e fidelidade ao código. Não são sete provas de veracidade. A rubrica pairwise separada tem cinco notas inteiras por candidato, pesos iguais, soma até 50; diferença absoluta inferior a 5 é empate, caso contrário vence maior soma. Resposta inválida, run falho, referência ausente ou totais incoerentes interrompem avaliação, não recebem empate. O helper exige ID de exemplo correspondente e IDs de runs distintos. O mapa de arquivos é serializado como JSON. A decisão é conferida no código, mas a qualidade das notas/justificativas ainda depende de avaliação independente. O dataset desta pasta contém um caso, não uma amostra representativa. [Regressão](4-pairwise-doc/README.md) e [registro factual](../docs/factual-review-evaluation-comparativa.md).
+
+Precisão alta com recall baixo significa poucos falsos positivos entre as previsões e muitos positivos de referência omitidos, não o inverso. F1 baixo não exige desequilíbrio. O helper de classificação trabalha com conjuntos de tipo/severidade por exemplo: não mede multiplicidade ou localização dos findings, nem valida a verdade da referência. A política de denominador zero deve ser declarada. Avaliar posições invertidas, cobertura e conjunto holdout; as justificativas do juiz não são prova de correção.

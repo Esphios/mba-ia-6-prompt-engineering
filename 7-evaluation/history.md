@@ -707,3 +707,5 @@ Também foram corrigidas referências desatualizadas em READMEs, incluindo:
 - O `AGENTS.md` foi normalizado novamente para instruções operacionais curtas, mantendo setup detalhado e explicações conceituais fora do arquivo operacional.
 - O `README.md` passou a explicitar que `prompt-evaluation.md` é o material conceitual completo e que os exemplos dependem de OpenAI, LangSmith ou Langfuse conforme a pasta.
 - Em nova revisão item a item, o `AGENTS.md` passou a listar responsabilidades curtas para `1-basic/`, `2-precision/`, `3-pairwise/`, `4-pairwise-doc/`, `5-langfuse/` e `shared/`, sem restaurar a documentação longa que pertence ao README e ao material principal.
+
+- 2026-12-06: 14 proposições selecionadas em 12 seções comparativas; corrige interpretação precision/recall/F1, contrato de juiz, README e rubrica. 19/19 testes offline, original preservado; avaliação integral/independente/SDK pendentes.

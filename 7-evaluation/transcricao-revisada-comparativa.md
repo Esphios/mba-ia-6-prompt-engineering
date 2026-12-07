@@ -4,6 +4,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Precision
 
+> **Nota editorial (06/12/2026).** Omitir bugs reais reduz recall; precision depende de falsos positivos. 5 acertos sem FP em 10 positivos: P=1, R=0,5. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
+
 00:01 Bom pessoal, agora que a gente entendeu pontos um pouco mais básicos em relação a evaluations, eu queria falar especificamente de precisão, recall e F1. Isso aí são métricas extremamente importantes e esse tipo de métrica não é apenas necessariamente para validar
 00:23 Mas aqui eu vou conseguir mostrar pra vocês como a mudança de prompt consegue afetar a parte de precisão, recall e F1. Beleza? Então, eu queria começar com um cara de cada vez pra ficar um pouco mais claro aí pra vocês. E daí, na hora que a gente for ver na prática, a gente vai conseguir verificar isso ali no lang.smith e eu também vou mostrar código fonte aqui pra vocês. Beleza?
 00:51 Então é o seguinte, a primeira coisa que a gente tem que pensar é em relação à precision. Você vai perceber que precisão, no final das contas, para esse tipo de métrica é tudo que o modelo consegue detectar e analisar.
@@ -20,6 +23,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:54 ou e também quanto que o modelo errou trazendo coisas que ele não deveria dizer que eram, tá? Então, essa que é a ideia de precisão, você vai perceber que rapidamente a gente vai evoluir para os outros pontos e você vai conseguir ver na prática como é que isso aí funciona. Maravilha? Então, vamos nessa. Próximo vídeo aí pra gente.
 
 ## Recall
+
+> **Nota editorial (06/12/2026).** Recall mede cobertura; decidir custo aceitável de falsos positivos e negativos. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 00:01 Bom, pessoal, no vídeo anterior a gente falou sobre precisão, né? Então, a precisão, ela fala pra gente o quanto que o modelo estava correto, né? E quando ele fala em estar correto, é o quê? O quanto que ele não errou em relação a falsos positivos, tá? Ou seja, ele encontrou cinco logs, né, que...
 00:21 não eram, de fato, bugs. Então, isso é um falso positivo, é quando ele erra. O recall é um pouco diferente. O recall, a gente pensa o seguinte, de tudo que o modelo devia ter detectado, quanto que ele encontrou, não é o quanto que ele errou nesse aspecto de falso positivo, do que ele pensou que era e não é mais. Aqui, no caso do recall, eu tenho o falso negativo.
@@ -42,6 +48,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## F1
 
+> **Nota editorial (06/12/2026).** Números inconsistentes: recall 0,07 ou 0,7 não são equivalentes. F1 baixo pode ocorrer com P=R. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
+
 > **Nota editorial PE-07 (06/12/2026; não é fala do professor).** F1 baixo não implica necessariamente desequilíbrio: precisão e recall igualmente baixos também produzem F1 baixo. F1 alto não garante cobertura de categorias raras, segurança ou ausência de erros. A passagem com 0,61 e 0,07 não corresponde a F1 de 0,65 (valor seria cerca de 0,126). Sem áudio, não inferir quais números eram pretendidos.
 
 00:00 Pessoal, no vídeo anterior eu falei pra vocês sobre o recall e eu tentei fazer uma espécie de uma recapitulação, vamos dizer assim, entre a precisão e o recall, a relação entre que esses caras têm. O grande ponto que no final das contas acaba acontecendo é o seguinte, se toda hora eu ficar pensando só no recall ou só na precisão,
@@ -56,6 +65,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 03:22 verificar um código se ele tem bugs. E se ele tiver bugs, como que eu consigo acertar? Então, isso aí é um ponto importante. Agora, uma coisa que é interessante eu falar para vocês, e eu vou falar já daqui a pouquinho, é que... Que tipo de métrica é essa? Quando que eu devo usar? Então, eu vou falar com vocês sobre isso no próximo vídeo, e depois, em seguida, a gente vai ver código e ver esses caras funcionando em ação.
 
 ## Quando usar no mundo real
+
+> **Nota editorial (06/12/2026).** F1 não mede desequilíbrio; escolha métrica pelo risco de erro. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 00:00 Bom, pessoal, para a gente terminar, então, essa linha de raciocínio, quando que eu devo usar esses tipos de métrica para fazer algum tipo de validação? Novamente, esse tipo de métrica não é necessariamente focado apenas em prompt. A gente está falando de prompt engineer. Por que a galera de prompt engineer tem que se preocupar com isso? Mas o grande ponto aqui que eu quero que vocês entendam é que esse tipo de métrica é uma métrica objetiva.
 00:30 Se você perceber, eu tenho uma fórmula. Não tem algo, no final das contas, que é subjetivo. Ou o quanto esse conteúdo é tóxico. O quanto esse conteúdo ajudou alguém. Ou o quanto eu achei bom a qualidade do código que aquele desenvolvedor fez.
@@ -73,6 +85,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Entendendo 3 tipos de prompt
 
+> **Nota editorial (06/12/2026).** Conservador visa precision, agressivo recall; confiança escrita não é calibração. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
+
 00:01 Bom pessoal, então indo para o lado agora de código, eu quero trazer aqui para vocês como que eu organizei o dataset que a gente vai trabalhar. Então, nesse nosso caso aqui, eu tenho um input que eu tenho um código em Go, aqui colocado tudo numa linha. E aqui eu tenho o meu Ground Truth. Então, basicamente, o que eu estou esperando de output em relação a esse código.
 00:22 Porque a IA vai analisar esse código, ela vai trazer um resultado nesse formato aqui, e a gente vai verificar se o formato que ela está trazendo bate com o que a gente está esperando. É basicamente isso, e é o que a gente tem feito inclusive nos exemplos anteriores. Então, aqui somente para você entender a ideia do dataset.
 00:43 Agora, eu quero mostrar para você em relação à parte de prompt, que é uma das coisas que a gente está aqui para isso, certo? Então, o que acontece aqui é o seguinte, eu tenho três prompts diferentes aqui que eu quero mostrar para você. Um primeiro prompt, ele é um prompt bem agressivo. E por que eu estou chamando ele de agressivo? Eu estou falando o seguinte, o cara é um esperto em segurança, em code review, ele vai tentar identificar qualquer tipo de erro, mesmo que seja um erro bem remoto.
@@ -89,6 +104,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 05:10 esses tipos de coisa. No próximo vídeo eu vou mostrar como que a gente vê isso um pouco mais na prática.
 
 ## Calculando as métricas
+
+> **Nota editorial (06/12/2026).** Microagregação de conjuntos tipo/severidade; denominador zero é convenção; não mede cada ocorrência/localização. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 > **Nota editorial PE-06 (06/12/2026; não é fala do professor).** zip sem strict=True trunca listas de tamanhos diferentes. Verifique cardinalidade e IDs de referência antes de agregar. Neste código, findings são conjuntos de (tipo, severidade), não ocorrências; o resultado é microagregado. [Python zip](https://docs.python.org/3.13/library/functions.html#zip); [scikit-learn métricas](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html).
 
@@ -114,6 +132,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 06:57 E aqui, basicamente, como eu estava extraindo aquelas informações dos exemplos que eu estava colocando aqui, não vem ao caso. O importante é você entender isso aqui, que às vezes dá um nó na nossa cabeça. Beleza? Então, agora que a gente entendeu um pouco melhor de como essas métricas são calculadas, no próximo vídeo a gente vai fazer o upload do nosso dataset, a gente vai executar esses nossos caras e a gente vai ver como tudo vai ficar.
 
 ## Comparação na prática
+
+> **Nota editorial (06/12/2026).** P=1 e R=0,13 indicam poucos positivos encontrados sem FP no conjunto comparável. Não inverter. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 00:00 Bom, pessoal, agora que a gente entendeu um pouco das métricas, a gente vai começar a executar as coisas, tá? Somente pra você ver.
 00:09 Tenho três arquivos. Um arquivo que usa a parte mais conservadora, o mais agressivo, e o outro mais balanceado. Então, esse foi o nosso objetivo, usar aqueles prompts. Somente para passar rapidamente aqui pelo script, depois você pode ver com calma. Mas, basicamente, o que eu faço é... Eu carrego o prompt que eu quero, nesse caso, que é o mais conservador,
@@ -142,6 +163,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Entendendo Pairwise Evaluator vs Evaluation
 
+> **Nota editorial (06/12/2026).** Três chamadas são exemplo mínimo, não garantia; pairwise offline não equivale a A/B online. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
+
 > **Nota editorial PE-08 (06/12/2026; não é fala do professor).** Empate é uma decisão válida explícita, não fallback para texto inválido. Saída fora de A/B/TIE deve invalidar o julgamento; posição e critérios podem influenciar o juiz. [LangSmith: tipos de avaliação](https://docs.langchain.com/langsmith/evaluation-types).
 
 00:01 Bom, pessoal, e agora a gente vai falar de um assunto que é muito importante, principalmente nós nesse momento onde a gente está focando bastante em prompt, que é a parte de pairwise. Então, se você olhar, você vai encontrar pairwise em alguns contextos. Um contexto aqui é o pairwise evaluator, ou seja, é realmente fazer a comparação
@@ -154,6 +178,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 02:48 a requisição da opção 2 e a rodada número 3, onde ele gruda os dois e faz essa evaluação. Basicamente, é isso que acaba acontecendo. No próximo vídeo, eu vou mostrar para vocês como é que a gente faz isso aqui na prática com os nossos exemplos. Vamos nessa!
 
 ## Contexto do nosso experimento
+
+> **Nota editorial (06/12/2026).** Empate é decisão válida; erro ou saída inválida não são empate. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 00:01 Bom pessoal, no vídeo anterior a gente acabou falando isso de pairwise evaluator e evaluation. Então vamos que nós temos um exemplo aqui bem tranquilo para conseguir mostrar aqui para vocês. Então eu vou aqui nesse meu terceiro exemplo que é chamado de pairwise e esse exemplo basicamente é o seguinte.
 00:19 eu vou criar dois prompts. Eu poderia rodar os prompts na minha máquina, mas aqui eu vou mostrar para vocês que você também é capaz de criar prompts lá no Langsmith. E nós temos um dataset também, eu tenho alguns helpers, que são algumas funções que me ajudam com o script, depois você pode olhar com calma. Eu tenho um arquivo run, que vai executar o processo, mas uma coisa interessante que você vai ver é que eu tenho um update prompt versão 2.
@@ -171,6 +198,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:59 Então, esse é o juiz que vai executar isso, tá? Então, esse aí que é o nosso ponto agora mais importante. Então, a gente vai passar um código, vai ter code review, e aí a gente vai ver quem vai ganhar aqui nesse nosso ponto. Beleza? Então, próximo vídeo, só pra esse vídeo não ficar muito grande, eu vou executar esses caras e daí a gente faz essa discussão. Vamos nessa!
 
 ## Executando Pairwise
+
+> **Nota editorial (06/12/2026).** Fixar versões de prompt, dataset e modelo, não apenas nomes. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 00:01 Bom pessoal, agora que a gente já entendeu essa pegada, nós vamos fazer o seguinte nesse momento, tá? Nós vamos fazer a execução. E somente para você ver a execução aqui, é um run. E como é que funciona no final das contas? Eu tenho um dataset, que eu fiz o upload, eu já fiz o upload do dataset, tenho que verificar. Tenho o prompt A, o prompt B,
 00:28 Tenho o prompt do meu juiz, tá? E se você olhar aqui, eu estou dando um pull prompt. O que é pull prompt? Porque o prompt A e o prompt B, eu estou pegando ele lá do lang.smith, que eu queria mostrar pra vocês um exemplo de que você pode também criar por API um prompt lá no lang.smith, onde você pode fazer o versionamento. Inclusive, a gente já viu isso.
@@ -198,6 +228,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Refazendo evaluation com prompt otimizado
 
+> **Nota editorial (06/12/2026).** Melhoria esperada é hipótese; medir holdout, falhas, custo e viés. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
+
 00:01 Bom pessoal, no vídeo anterior a gente teve essa pegada aqui, o prompt A ganhou do prompt B, baseado com os critérios que a gente passou para o nosso juiz, legal? Agora, o que eu vou fazer? Eu vou executar novamente esse cara, mas olha só o que eu vou fazer, eu vou dar um update
 00:20 prompt v2 e vou dar um enter aqui para o nosso prompt ele ser alterado. O que acontece? Esse nosso prompt v2, o que ele tem aqui? Antes eu tinha o security expert v1
 00:38 E agora, o que eu tenho? Eu tenho o Security Expert V2. E o Security Expert V2 também consegue verificar vulnerabilidade de segurança e problemas de performance. Ou seja, analise o código, e aí eu trouxe instruções para ele verificar a segurança.
@@ -213,6 +246,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:37 ele, apesar de não ser tão preciso, resolve um problema e isso fica muito mais barato para mim. Então, a gente tem esses aspectos aqui também. Beleza?
 
 ## Pairwise com justificativa do LLM-as-Judge
+
+> **Nota editorial (06/12/2026).** Rubrica não ponderada com limiar explícito; validar respostas e totais em código. Justificativa não prova correção nem raciocínio interno. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
+
 
 00:01 Bom pessoal, a gente fez essas avaliações, eu acho que ficou claro para vocês mudando o prompt e tudo mais, mas eu tenho mais um exemplo aqui de pairwise, baseado num dataset de documentação. Inclusive, esse tipo de coisa eu acredito que até em aulas ao vivo eu já mostrei esse tipo de exemplo. O grande ponto aqui é o seguinte, se eu olhar essa outra versão aqui de pairwise, você vai olhar dois prompts aqui para mim.
 00:29 É um prompt que é focado em fazer documentações. Então, você é um experto em fazer documentação especializada em Python e IA, a sua documentação tem que ser high-level, tem que ter uma descrição, explanação, há um sumário e etc. Os dados têm que ser factuais e concisos, usar markdown e tudo mais. E aqui tem os arquivos do projeto para você verificar.

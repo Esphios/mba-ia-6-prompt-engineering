@@ -13,33 +13,25 @@ Este exemplo demonstra como combinar **avaliação pairwise** (LLM-as-Judge) com
 ```
 run.py
   |
-  +-- evaluate(prompt_a, evaluators=[6 métricas])  → Experiment A com scores
+  +-- evaluate(prompt_a, evaluators=[7 métricas])  → Experiment A com scores
   |
-  +-- evaluate(prompt_b, evaluators=[6 métricas])  → Experiment B com scores
+  +-- evaluate(prompt_b, evaluators=[7 métricas])  → Experiment B com scores
   |
   +-- evaluate_comparative([A, B], judge)          → Pairwise: qual ganhou?
 ```
 
 **Resultado**: 3 experiments no LangSmith dashboard:
-1. `DocPromptA_HHMM`: Prompt A com 6 métricas individuais
-2. `DocPromptB_HHMM`: Prompt B com 6 métricas individuais
+1. `DocPromptA_HHMM`: Prompt A com 7 métricas individuais
+2. `DocPromptB_HHMM`: Prompt B com 7 métricas individuais
 3. `DocPairwise_HHMM`: Comparação head-to-head (apenas juiz)
 
 ## Métricas Avaliadas
 
 ### 1. Métricas Individuais (Built-in + Custom)
 
-Cada prompt (A e B) é avaliado separadamente com 6 métricas:
+Cada prompt (A e B) é avaliado separadamente com 7 métricas:
 
-**Built-in LangChain**:
-- **conciseness** (0.0-1.0): Documentação não é verbosa ou redundante
-- **coherence** (0.0-1.0): Estrutura clara e lógica
-- **detail** (0.0-1.0): Nível de detalhe técnico adequado
-- **helpfulness** (0.0-1.0): Útil para desenvolvedores
-
-**Custom Domain-specific**:
-- **faithfulness** (0.0-1.0): Baseada apenas no código fornecido (não inventa funcionalidades)
-- **completeness** (0.0-1.0): Documenta todos aspectos relevantes (classes, funções, parâmetros)
+**Critérios efetivamente implementados em doc_evaluators.py:** conciseness_alignment, detail_alignment, tone_style_alignment, structure_alignment, content_coverage, terminology_consistency (comparação com referência), e faithfulness (código como evidência). São julgamentos de LLM normalizados por 10; alinhamento de estilo não equivale a correção.
 
 ### 2. Métricas do Juiz Pairwise (LLM-as-Judge)
 
@@ -82,7 +74,7 @@ O juiz compara A vs B usando **documentação de referência (ground truth)** e 
 
 **Regras de Decisão do Juiz**:
 - Score total = soma das 5 métricas (máximo 50 pontos)
-- Prioridade: Precisão Técnica e Alinhamento com Referência (peso maior)
+- As cinco dimensões têm peso igual; não há desempate por justificativa.
 - Decisão: diferença < 5 pontos = EMPATE, >= 5 pontos = vencedor
 
 ## Dataset
@@ -257,7 +249,7 @@ completeness:  0.95
 | Dataset | Code snippets (Go) | Codebases (múltiplos arquivos Python) |
 | Ground Truth | Não | Sim (documentação de referência) |
 | Prompts | Especialistas (security vs performance) | Abordagens de documentação |
-| Métricas Individuais | Não | Sim (6 métricas: conciseness, coherence, detail, helpfulness, faithfulness, completeness) |
+| Métricas Individuais | Não | Sim (7 métricas: conciseness, coherence, detail, helpfulness, faithfulness, completeness) |
 | Métricas do Juiz | Simples (A/B/EMPATE) | Robustas (5 dimensões com scores 0-10 + justificativas) |
 | Output do Juiz | String ("A", "B", "EMPATE") | JSON estruturado (scores + reasoning detalhado) |
 | Insights | "A ou B ganhou?" | "A ou B ganhou? Por quê? Scores por métrica? Trade-offs? Correlação com ground truth?" |
@@ -284,3 +276,7 @@ completeness:  0.95
 - `create_prompt.py`: Cria prompts A e B no LangSmith
 - `dataset.jsonl`: Exemplos de codebases Python
 - `prompts/llm_judge_pairwise.yaml`: Template do juiz (LLM-as-Judge)
+
+## Regressão offline e limites
+
+Nesta pasta: `python -m unittest -v test_pairwise_doc`. Python 3.13.5, 19/19 métodos após correção. A versão anterior passou 3/19 (16 métodos falharam, 20 falhas contando subtestes). O teste executa o helper real com stubs de LangSmith, cliente/modelo e parser legado. O helper novo usa json.loads diretamente e exige JSON puro, sem duplicatas, cinco notas inteiras, totais coerentes e decisão derivada; referência e runs válidos. O mapa de arquivos do dataset é serializado como JSON ordenado. Resposta incompleta/erro não vira empate. A rubrica igualitária e limiar 5 são escolha explícita de contrato para resolver instruções contraditórias, não peso histórico comprovado. Nenhuma chamada remota. Não testa viés, segurança contra injeção, qualidade factual do juiz ou semântica de erro do SDK real. Não remover falhas do denominador sem registrar cobertura.
