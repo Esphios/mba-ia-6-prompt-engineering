@@ -1,139 +1,83 @@
-"""Dataset upload utilities with metadata support."""
-from pathlib import Path
+"""Create-only upload of validated course datasets; no automatic replacement."""
 import json
+from pathlib import Path
 from typing import Optional
 
 
-def upload_langsmith_dataset(
-    dataset_file: Path,
-    dataset_name: str,
-    description: str,
-    langsmith_client
-) -> int:
-    """
-    Upload dataset to LangSmith with metadata support.
+def _reject_constant(value):
+    raise ValueError(f"Non-standard JSON constant: {value}")
 
-    IMPORTANT: Extracts and uploads the 'metadata' field from JSONL.
 
-    Dataset JSONL format:
-    {
-        "inputs": {...},
-        "outputs": {...},
-        "metadata": {...}  # <- Extracted and uploaded
-    }
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
 
-    Args:
-        dataset_file: Path to JSONL file
-        dataset_name: Name for dataset in LangSmith
-        description: Dataset description
-        langsmith_client: LangSmith client instance
 
-    Returns:
-        Number of examples uploaded
+def load_dataset(dataset_file: Path) -> list[dict]:
+    """Validate the entire UTF-8 JSONL file before any remote operation."""
+    records = []
+    with dataset_file.open(encoding="utf-8") as handle:
+        for number, line in enumerate(handle, 1):
+            try:
+                row = json.loads(line, parse_constant=_reject_constant,
+                                 object_pairs_hook=_unique_object)
+                if not isinstance(row, dict) or not {"inputs", "outputs"} <= row.keys():
+                    raise ValueError("Expected an object with inputs and outputs")
+                if row.keys() - {"inputs", "outputs", "metadata"}:
+                    raise ValueError("Unknown record fields")
+                if not all(isinstance(row[key], dict) for key in ("inputs", "outputs")):
+                    raise ValueError("inputs and outputs must be objects")
+                if not isinstance(row.get("metadata", {}), dict):
+                    raise ValueError("metadata must be an object")
+                # Reject overflow to infinity and ensure re-serialization is possible.
+                json.dumps(row, allow_nan=False, ensure_ascii=False).encode("utf-8")
+            except (ValueError, RecursionError) as exc:
+                raise ValueError(f"Invalid dataset record at line {number}") from exc
+            records.append(row)
+    if not records:
+        raise ValueError("Dataset must contain at least one record")
+    return records
 
-    Example:
-        >>> from shared.clients import get_langsmith_client
-        >>> client = get_langsmith_client()
-        >>> count = upload_langsmith_dataset(
-        ...     Path("dataset.jsonl"),
-        ...     "my_dataset",
-        ...     "My evaluation dataset",
-        ...     client
-        ... )
-    """
-    # Load examples from JSONL
-    with open(dataset_file, 'r') as f:
-        examples = [json.loads(line) for line in f if line.strip()]
 
-    # Try to read existing dataset, or create new one
+def upload_langsmith_dataset(dataset_file: Path, dataset_name: str,
+                             description: str, langsmith_client) -> int:
+    """Create a new dataset. Existing-name or transport errors propagate."""
+    records = load_dataset(dataset_file)
+    if langsmith_client.has_dataset(dataset_name=dataset_name):
+        raise ValueError("Dataset already exists; choose a new name")
+    dataset = langsmith_client.create_dataset(dataset_name=dataset_name,
+                                             description=description)
+    for row in records:
+        langsmith_client.create_example(inputs=row["inputs"], outputs=row["outputs"],
+                                        metadata=row.get("metadata", {}), dataset_id=dataset.id)
+    return len(records)
+
+
+def upload_langfuse_dataset(dataset_file: Path, dataset_name: str,
+                            description: str, langfuse_client,
+                            metadata_override: Optional[dict] = None) -> int:
+    """Create a new dataset; only a typed lookup 404 permits creation."""
+    records = load_dataset(dataset_file)
+    if metadata_override is not None:
+        if not isinstance(metadata_override, dict):
+            raise ValueError("Dataset metadata must be an object")
+        json.dumps(metadata_override, allow_nan=False, ensure_ascii=False).encode("utf-8")
+    from langfuse.api.resources.commons.errors.not_found_error import NotFoundError
+
     try:
-        dataset = langsmith_client.read_dataset(dataset_name=dataset_name)
-
-        # Delete all existing examples
-        for example in langsmith_client.list_examples(dataset_name=dataset_name):
-            langsmith_client.delete_example(example.id)
-
-    except Exception:
-        # Dataset doesn't exist, create it
-        dataset = langsmith_client.create_dataset(
-            dataset_name=dataset_name,
-            description=description
-        )
-
-    # Upload examples with metadata
-    for example in examples:
-        inputs = example["inputs"]
-        outputs = example["outputs"]
-        metadata = example.get("metadata", {})  # Extract metadata
-
-        langsmith_client.create_example(
-            inputs=inputs,
-            outputs=outputs,
-            metadata=metadata,  # Upload metadata!
-            dataset_id=dataset.id
-        )
-
-    return len(examples)
-
-
-def upload_langfuse_dataset(
-    dataset_file: Path,
-    dataset_name: str,
-    description: str,
-    langfuse_client,
-    metadata_override: Optional[dict] = None
-) -> int:
-    """
-    Upload dataset to Langfuse with metadata support.
-
-    IMPORTANT: Extracts and uploads the 'metadata' field from JSONL.
-
-    Args:
-        dataset_file: Path to JSONL file
-        dataset_name: Name for dataset in Langfuse
-        description: Dataset description
-        langfuse_client: Langfuse client instance
-        metadata_override: Optional metadata to add to dataset itself
-
-    Returns:
-        Number of examples uploaded
-
-    Example:
-        >>> from shared.clients import get_langfuse_client
-        >>> client = get_langfuse_client()
-        >>> count = upload_langfuse_dataset(
-        ...     Path("dataset.jsonl"),
-        ...     "my_dataset",
-        ...     "My evaluation dataset",
-        ...     client
-        ... )
-    """
-    # Load examples from JSONL
-    with open(dataset_file, 'r') as f:
-        examples = [json.loads(line) for line in f if line.strip()]
-
-    # Try to create dataset (may already exist)
-    try:
-        langfuse_client.create_dataset(
-            name=dataset_name,
-            description=description,
-            metadata=metadata_override or {"source": "upload_script"}
-        )
-    except Exception:
-        pass  # Dataset already exists
-
-    # Upload items with metadata
-    for example in examples:
-        inputs = example["inputs"]
-        outputs = example["outputs"]
-        metadata = example.get("metadata", {})  # Extract metadata
-
-        langfuse_client.create_dataset_item(
-            dataset_name=dataset_name,
-            input=inputs,
-            expected_output=outputs,
-            metadata=metadata  # Upload metadata!
-        )
-
+        langfuse_client.api.datasets.get(dataset_name=dataset_name)
+    except NotFoundError:
+        pass
+    else:
+        raise ValueError("Dataset already exists; choose a new name")
+    langfuse_client.create_dataset(name=dataset_name, description=description,
+                                  metadata=metadata_override if metadata_override is not None else {"source": "upload_script"})
+    for row in records:
+        langfuse_client.create_dataset_item(dataset_name=dataset_name, input=row["inputs"],
+                                            expected_output=row["outputs"], metadata=row.get("metadata", {}))
     langfuse_client.flush()
-    return len(examples)
+    return len(records)

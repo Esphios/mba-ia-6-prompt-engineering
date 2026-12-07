@@ -7,7 +7,7 @@ Este diretório contém exemplos de evaluation usando **Langfuse** como alternat
 ```
 5-langfuse/
 ├── create_prompts.py         # Cria prompts no Langfuse
-├── upload_dataset.py         # Faz upload do dataset.jsonl
+├── upload_dataset.py         # Faz upload do dataset2.jsonl (go-ds)
 ├── run.py                    # Executa pairwise evaluation
 ├── dataset.jsonl             # Dataset com exemplos
 ├── prompts/
@@ -71,11 +71,7 @@ Isso criará 2 prompts no Langfuse:
 python 5-langfuse/upload_dataset.py
 ```
 
-Isso criará o dataset `dataset_docgen` com exemplos de projetos Python para documentar:
-- 1 exemplo no `dataset.jsonl` (Text2SQL project)
-- Input: Arquivos Python do projeto
-- Expected Output: Documentação de referência
-- Metadata: project, version
+O script padrão cria `go-ds`, com 18 casos de code review Go em `dataset2.jsonl`, para `1-correctness-langfuse.py`. Para o fluxo pairwise de documentação em `run.py`, prepare separadamente `code-ds` com `dataset.jsonl` (um exemplo), ajustando explicitamente DATASET_FILE e DATASET_NAME do uploader. O helper recusa nome existente; não executar reset ou reupload automático. [Contrato](../../docs/factual-review-dataset-upload.md).
 
 ### 3. Run Pairwise Evaluation
 
@@ -109,7 +105,7 @@ Isso executará:
 
 **Dataset:**
 1. Navegue para **Datasets** no menu lateral
-2. Clique em `dataset_docgen`
+2. Selecione `go-ds` ou `code-ds` conforme o fluxo preparado
 3. Visualize os items com inputs, expected outputs e metadata
 
 ## Recursos

@@ -309,4 +309,4 @@ python 6-embedding-distance-eval.py
 
 ## Segurança e regressão offline
 
-O upload compartilhado pode apagar exemplos remotos antes de validar todos os registros. Não execute upload/reset em dataset existente sem revisar a política de substituição e backup. O validador customizado exige texto JSON estrito, campos declarados e linha inteira não negativa; passar não demonstra correção factual. Execute `python test_format_eval.py` nesta pasta sem credenciais. Veja [registro factual](../../docs/factual-review-evaluation-basica.md).
+O helper de upload agora valida todos os registros e recusa dataset existente. Não execute reset para contornar a proteção; falhas parciais exigem reconciliação. [Contrato](../../docs/factual-review-dataset-upload.md). O validador customizado exige texto JSON estrito, campos declarados e linha inteira não negativa; passar não demonstra correção factual. Execute `python test_format_eval.py` nesta pasta sem credenciais. Veja [registro factual](../../docs/factual-review-evaluation-basica.md).

@@ -61,3 +61,7 @@ Regressão de batch prompting: Python 3.13.5, teste `python 2-conceitos-importan
 ## Incremento: fundamentos de evaluation
 
 [Registro detalhado](factual-review-evaluation-basica.md): revisão direcionada, 18/18 regressões offline de schema; integração, upload seguro e dependências fixadas pendentes.
+
+## Incremento: segurança de upload
+
+[Contrato e evidência](factual-review-dataset-upload.md): 22/22 regressões offline, pré-validação e criação sem substituição automática. Concorrência, falhas parciais, reset e integração permanecem pendentes.

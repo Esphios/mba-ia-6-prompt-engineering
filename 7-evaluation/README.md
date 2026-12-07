@@ -261,3 +261,7 @@ python run.py
 - **LangSmith Dashboard:** <https://smith.langchain.com/>
 - **Langfuse Docs:** <https://langfuse.com/docs>
 - **LangChain Evaluation Guide:** <https://python.langchain.com/docs/guides/productionization/evaluation/>
+
+## Upload seguro de datasets
+
+Os helpers compartilhados agora recusam nomes existentes; valide o JSONL integralmente antes de chamadas remotas. Não use reset para contornar a proteção. Para nova versão, use nome novo e alinhe o consumidor. Falhas parciais exigem reconciliação; não há garantia transacional ou de concorrência. Teste offline: `python 7-evaluation/test_datasets.py` na raiz. [Contrato e evidência](../docs/factual-review-dataset-upload.md).
