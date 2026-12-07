@@ -4,12 +4,16 @@
 
 ## Revisitando Conceitos
 
+> **Nota complementar (07/12/2026; não é fala do professor).** O objetivo é qualidade sob orçamento e limites medidos, não otimização cega de tokens. [Registro](../docs/factual-review-core-concepts.md).
+
 00:01 Bom, pessoal, seguinte, agora eu quero revisitar com você alguns pontos que vão se encaixar quando a gente está falando em Prompt Engineering. Então, somente para a gente alinhar as expectativas aqui, eu não quero me aprofundar muito nesse aspecto que eu quero trazer aqui para vocês, principalmente porque numa disciplina, por exemplo, como arquitetura, na era da IA,
 00:25 a gente pode ver todos esses aspectos de uma forma muito mais fundamentada. Por outro lado, quando a gente está falando em Prompt Engineering, nós temos que entender alguns aspectos básicos de como o modelo funciona, porque uma vez que a gente entende isso, independente se a gente vai trabalhar desenvolvendo aplicações no dia a dia para ajudar
 00:48 a nossa velocidade e produtividade, ou se a gente for criar agentes de A, entender isso vai mudar completamente, porque isso vai fazer com que a sua aplicação fique mais rápida ou fique mais lenta, que tudo fique muito mais custoso, menos custoso. Então, é importantíssimo a gente voltar e revisitar
 01:07 de forma geral, esses tipos de assuntos. E agora, eu quero tratar com você assuntos que vão focar tanto em janelas de contexto, limite de tokens, a gente vai falar sobre caching, a gente vai falar sobre batch prompting e diversos aspectos que vão realmente fazer diferença na hora que você for montar o seu prompt de forma geral. Fechou? Então, vamos nessa. Até o nosso próximo vídeo para a gente começar e entrar nesse assunto.
 
 ## Context Window para Prompt Engineering
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Janela e limite de saída são distintos; excesso pode gerar rejeição ou truncamento configurado. Tokens não são palavras. [Registro](../docs/factual-review-core-concepts.md).
 
 00:01 Vamos nessa então, pessoal. Seguinte, janela de contexto e limite de tokens. Então, o que a gente precisa revisitar? O que a gente precisa entender claramente? A janela de contexto, toda vez que a gente falar em janela de contexto, eu vou estar falando sobre a quantidade máxima de mensagens na nossa conversa, documento ou código que o modelo consegue utilizar de uma vez para gerar a próxima resposta.
 00:27 Então, basicamente, o que acontece aqui é que eu tenho um espaço, vamos dizer aqui, que o modelo consegue fazer o processamento das mensagens. Então, quando eu mando uma mensagem do sistema, uma mensagem do usuário, aí eu tenho a resposta do LLM, tudo isso aqui
@@ -25,6 +29,8 @@
 04:09 Legal? Então, isso aí é importantíssimo para que você consiga entender. No próximo vídeo, a gente vai falar um pouquinho mais sobre esse assunto, inclusive, como o LLM trata isso aí e por que isso acaba importando bastante para a gente entender um pouquinho por baixo dos panos. Vamos nessa!
 
 ## Context Window vs memória, custo e latência
+
+> **Nota complementar (07/12/2026; não é fala do professor).** O(n²) é crescimento quadrático, não exponencial; atenção densa não descreve custo completo nem decode com KV cache. [Registro](../docs/factual-review-core-concepts.md).
 
 > **Nota editorial PE-14 (06/12/2026; não é fala do professor).** Não inferir custo quadrático de geração a partir de atenção densa: KV cache e arquitetura alteram trabalho efetivo. Estimativas por palavras não são tokens medidos. Janela e limite de saída são distintos; consulte especificação do modelo e contabilize a saída.
 
@@ -46,6 +52,8 @@
 
 ## Janela de contexto vs parâmetros
 
+> **Nota complementar (07/12/2026; não é fala do professor).** O maior GPT-3 de 2020 tinha 175 bilhões de parâmetros; não extrapole capacidade, qualidade ou contexto por parâmetros. [Registro](../docs/factual-review-core-concepts.md).
+
 00:01 Bom, pessoal, a gente falou aí um pouco sobre custo, latência, a gente falou da janela de contexto, mas também, para a gente relembrar uma outra coisa que é importante, é que você tem que ter em mente que janela de contexto é diferente de número de parâmetros do modelo.
 00:18 Isso aqui eu quero passar rapidamente com você, mas é importante você sempre ter em mente, o nosso foco aqui é Prompt Engineering, desenvolvimento e tudo mais, mas somente para você não confundir quando alguém for falar com você, tá? Janela de contexto é o quanto da quantidade de tokens que o modelo consegue trabalhar para fazer o processamento.
 00:39 Parâmetros já é outra coisa, tá? Os parâmetros são os pesos. É como se fosse uma memória do modelo que ele foi treinado, ou seja, é onde ele guarda o que ele aprendeu. Então, é como se fosse a memória que o modelo tem, ok? Então, toda vez que eu tenho um modelo, esse modelo, ele é estático, tá? Esse modelo, ele não muda de forma geral, a não ser se ele esteja em treinamento. Agora, tudo aquilo que ele pegou de informação, que ele aprendeu,
@@ -63,6 +71,8 @@
 
 ## Truncamento
 
+> **Nota complementar (07/12/2026; não é fala do professor).** O trecho que fala em cortar a mensagem mais nova contradiz o objetivo de preservar mensagens recentes; política de corte é explícita e deve preservar instruções obrigatórias. [Registro](../docs/factual-review-core-concepts.md).
+
 00:01 Bom, pessoal, agora a gente vai começar a entrar em aspectos que envolvem ali, mas, assim, muito diretamente a parte de Pronto Engineering, tá? E isso aí acabam virando como se fossem técnicas e algo muito comum que você vai ver o tempo todo
 00:19 na hora de você desenvolver um software trabalhando com inteligência artificial, que são técnicas, uma delas é chamada de truncamento, o truncate, no final das contas. Basicamente, um truncamento vai remover parte menos relevante do contexto quando ele fica muito grande. E por que ele faz isso? Para a gente não encher a nossa janela de contexto e perder informação.
 00:43 O grande ponto aqui de quando a gente trabalha com truncamento, a gente, no final das contas, está truncando, ou seja, a gente está cortando mensagem. E, normalmente, as mensagens que a gente corta são as mensagens mais antigas no início da conversa, tá? Então, basicamente, quando a gente fala em truncamento, a gente está falando em tentar cortar pedaços
@@ -76,6 +86,8 @@
 03:42 esses termos para a gente poder falar a mesma língua, porque quando a gente vai para a prática, eu vou começar a falar de truncamento, a gente vai falar de sumarização, esse tipo de coisa, e você precisa ter isso bem claro, bem ali sharp na sua cabeça, para você não ter problema de não conseguir acompanhar o curso ou ficar com dúvida no meio aí do processo, beleza? Próximo vídeo, a gente vai falar aqui de sumarização. Vamos nessa!
 
 ## Sumarização
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Sumarização é compressão com perdas e pode introduzir erros; guarde fonte autorizada e verifique fatos, restrições e pendências. [Registro](../docs/factual-review-core-concepts.md).
 
 00:01 Bom, pessoal, no vídeo anterior a gente falou sobre truncamento, tá? Agora eu quero falar com você sobre sumarização. Essa é uma técnica bem inteligente, tá? Que é muito utilizada. Ela é utilizada a pacas, inclusive, grande parte das IDEs, inclusive, que você trabalha no dia a dia, hoje em dia elas acabam fazendo o processo de sumarização automaticamente, tá? O que isso significa? Significa o seguinte,
 00:30 que, ao invés de eu utilizar uma técnica de truncamento, o que vai acontecer? Eu vou usar uma outra técnica de sumarização. Ou seja, ao invés de eu cortar ou perder a informação, eu posso fazer um resumo
@@ -96,6 +108,8 @@
 
 ## Sliding window
 
+> **Nota complementar (07/12/2026; não é fala do professor).** Janela deslizante da aplicação não é o mesmo que sliding-window attention; arquivamento exige autorização, retenção e proteção. [Registro](../docs/factual-review-core-concepts.md).
+
 00:01 E agora, pessoal, que a gente falou em sumarização, eu queria falar rapidamente, isso é bem rápido mesmo, porque é algo que acaba sendo até óbvio, mas eu não posso deixar de citar, tá? Toda vez que você ouvir falar em sliding window, tá?
 00:17 janela deslizante, o windowing, tá? Isso significa o quê? É tratar o histórico de mensagem que a gente tem como uma janela móvel que ela vai se deslizando, né? Deixa eu até dar um enter aqui pra ficar melhor pra você ler o texto completo.
 00:35 ela vai deslizar sobre o conteúdo conforme ele vai crescendo. Esse conceito de slide on window, na realidade, ele não foi criado por conta de Al Prompt em Engineer ou qualquer coisa desse tipo. Esse conceito é muito antigo e serve para diversas áreas da computação o tempo todo. Ele é um padrão. Desde um rate limiter tem slide on window, como outros tipos de aplicabilidade.
@@ -108,6 +122,8 @@
 03:20 ou no Google Cloud Storage, por exemplo, também, e esses dados ficam armazenados de uma forma bem barata, não ficam ocupando espaço gigante, porque cada dia a mais a gente vai ter mais informação. Então, rotinas desse tipo cada vez vão ficando mais comuns de você ver aí no dia a dia. Beleza? Então, somente para constar, falamos aqui rapidamente de Sliding Window. Vamos nessa!
 
 ## Prompt Caching
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Percentuais e comparação histórica não são regra atual: OpenAI dispõe de breakpoints explícitos em combinações compatíveis; Gemini possui cache implícito e, em algumas combinações, explícito. [Registro](../docs/factual-review-core-concepts.md).
 
 > **Nota editorial PE-15 (06/12/2026; não é fala do professor).** Prefixo recorrente é candidato a cache, sujeito a elegibilidade, retenção e disponibilidade do provedor. Não é cache de respostas nem economia garantida. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching).
 
@@ -136,6 +152,8 @@
 
 ## Batch Prompting
 
+> **Nota complementar (07/12/2026; não é fala do professor).** Agrupar itens numa chamada não é Batch API; ganhos não garantidos e outputs precisam de validação. [Registro](../docs/factual-review-core-concepts.md).
+
 > **Nota editorial PE-16 (06/12/2026; não é fala do professor).** Agrupar itens no prompt difere da Batch API assíncrona. [OpenAI](https://developers.openai.com/api/docs/guides/batch). A identidade, completude e esquema de cada resultado devem ser validados; JSONL e IDs solicitados no prompt não garantem isso.
 
 00:01 Galera, e agora aqui por último e não menos importante, eu quero falar com vocês sobre Batch Prompting. Então, para que serve Batch Prompting e por que isso é importante? Batch Prompting, basicamente, é uma estratégia focada no envio de prompts em lote. A gente pode criar múltiplas perguntas
@@ -154,6 +172,8 @@
 05:08 com que você caia em algumas pegadinhas aqui pra você, tá? Então, vamos ver esse exemplo. Eu vou gravar ele num outro vídeo, somente pra esse vídeo aqui também, não ficar muito grande e coisas do tipo. Beleza? Então, vamos nessa!
 
 ## Demonstração prática para batch prompting
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Dez logs de até 100 caracteres não significam 1.000 tokens mínimos. Não remover regras sem avaliação; logs não confiáveis, buffers com tempo limite e ações externas autorizadas. [Registro](../docs/factual-review-core-concepts.md).
 
 00:01 Bom pessoal, vamos para um exemplo mais prático aqui para que você consiga entender essa parte de batching, porque ela é realmente muito importante mesmo. O lance é o seguinte, toda vez, vamos imaginar que eu estou fazendo um sistema, e esse meu sistema fica verificando se tem logs de erro no meu servidor.
 00:26 Caso encontre um erro, ele vai abrir uma ishu no meu GitHub. Basicamente, é isso. Eu tenho um agente de A, ou vários agentes de A, que acabam trabalhando em conjunto para fazer essas detecções. Então, vamos imaginar que eu tenho o seguinte. Eu tenho esse log aqui.

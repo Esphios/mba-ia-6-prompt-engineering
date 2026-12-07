@@ -65,3 +65,7 @@ Mesmo não sendo o estado final desejado, vale registrar que este capítulo já 
 - explica por que `lesson.md` apareceu temporariamente nos logs;
 - justifica a regra atual de verificar backups e histórico local antes de assumir ausência de conteúdo;
 - reduz a chance de repetir a mesma perda de informação em futuras reorganizações.
+
+## Revisão complementar 07/12/2026
+
+Dez seções lidas e agrupadas; corrigidos O(n²), orçamento de saída, política de cupom, semântica de cache e lote, caracteres versus tokens e validação JSONL. Comparações históricas de fornecedores permanecem como registro, não condições atuais. Dois testes de orçamento e cinco novos de batch corrigidos; sem chamadas pagas ou parecer independente.

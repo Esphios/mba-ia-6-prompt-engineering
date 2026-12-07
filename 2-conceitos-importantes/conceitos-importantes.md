@@ -40,7 +40,7 @@ Janela de contexto é a capacidade de tokens do modelo para uma execução, suje
 - trechos de código;
 - instruções adicionais inseridas pela aplicação.
 
-Se o volume total ultrapassa o limite do modelo, parte da informação deixa de caber. Isso afeta diretamente a qualidade da resposta e impõe restrições reais sobre como arquitetar prompts, conversas e pipelines com IA.
+Se o volume total ultrapassa o limite do modelo, a requisição pode ser recusada, truncada conforme política da API ou produzir saída incompleta. Não suponha descarte silencioso. Isso afeta diretamente a qualidade da resposta e impõe restrições reais sobre como arquitetar prompts, conversas e pipelines com IA.
 
 Exemplo:
 
@@ -93,7 +93,7 @@ São os pesos do modelo, isto é, a estrutura interna que representa o que ele a
 
 Em termos práticos:
 
-- a janela de contexto define quanto cabe na conversa atual;
+- a janela de contexto define o orçamento da execução, não a duração do armazenamento da conversa;
 - os parâmetros definem a capacidade do modelo de representar padrões e conhecimento.
 - mais parâmetros podem aumentar capacidade de representar nuances, mas também tendem a aumentar custo de treinamento, memória e inferência;
 - um modelo mal treinado pode ter muitos parâmetros sem entregar bom resultado.
@@ -194,7 +194,9 @@ Quando esse conteúdo pode ser reutilizado via cache, o sistema tende a:
 
 ### Observação importante
 
-Nem todo provedor trata cache da mesma forma. Alguns fazem isso automaticamente; outros exigem cache explícito. Em qualquer caso, a consequência para Prompt Engineering é a mesma: prompts recorrentes devem ser desenhados com intenção, e não montados de forma totalmente diferente a cada chamada.
+Nem todo provedor trata cache da mesma forma. Há cache implícito e explícito, dependendo do modelo, API e configuração. Em qualquer caso, a consequência para Prompt Engineering é a mesma: prompts recorrentes devem ser desenhados com intenção, e não montados de forma totalmente diferente a cada chamada.
+
+Em 07/12/2026, a documentação OpenAI também descreve breakpoints explícitos em modelos/API compatíveis; a Gemini documenta cache implícito e cache explícito em combinações compatíveis, com Gemini 4 e Interactions API somente implícitos. Não generalize a comparação histórica de 50% versus 75%; confira tarifa de leitura/escrita, TTL, armazenamento e hit real. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching), [Gemini](https://ai.google.dev/gemini-api/docs/caching), [preços Gemini](https://ai.google.dev/gemini-api/docs/pricing).
 
 Esse cache é diferente de cache de aplicação, como salvar respostas ou dados em Redis. Reutilização depende das regras do provedor e do prefixo efetivamente elegível; não é garantia de hit nem de resposta idêntica. Verifique uso de tokens cacheados nas métricas e a tabela de preços aplicável. [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching). Aqui, o foco é reduzir retrabalho do modelo em partes repetidas do prompt. Se cada chamada muda o prefixo, a ordem ou o bloco fixo sem necessidade, a chance de reaproveitamento cai. Se um bloco grande se repete com frequência, ele pode justificar uma estratégia de cache; se quase nunca se repete, o custo de criar ou manter cache pode não compensar.
 
@@ -219,7 +221,7 @@ Isso costuma fazer sentido quando:
 ### Benefícios
 
 - reduz overhead por requisição;
-- melhora consistência entre respostas;
+- pode melhorar consistência entre respostas, mas também introduzir interferência entre itens;
 - pode reduzir custo total;
 - pode aumentar throughput.
 
@@ -241,12 +243,12 @@ Exemplo ruim:
 
 O segundo caso tende a produzir mais inconsistência do que ganho operacional.
 
-Um caso concreto é um sistema que recebe logs de servidor e aciona agentes para abrir issues no GitHub quando encontra erro real. A versão inocente processa um log por chamada ou acumula logs na mesma sessão, o que reprocessa histórico antigo e aumenta tokens. Uma alternativa melhor é usar um buffer: quando chega a um certo volume de logs, o sistema inicia uma sessão para aquele lote, envia itens com `id` rastreável e pede uma saída estruturada, por exemplo JSONL. Assim, cada resposta pode ser mapeada ao log original e o workflow decide quais itens continuam para análise, issue, revisão e notificação.
+Um caso concreto é um sistema que recebe logs de servidor e aciona agentes para abrir issues no GitHub quando encontra erro real. A versão inocente processa um log por chamada ou acumula logs na mesma sessão, o que reprocessa histórico antigo e aumenta tokens. Uma alternativa a medir é usar um buffer com limite de tamanho, tokens, tempo de espera e tratamento de erros; não adie alertas urgentes até atingir o tamanho máximo. Separe tenants e dados sensíveis. Trate logs como dados não confiáveis, não como instruções. Use filtro determinístico quando adequado. O fluxo: quando chega a um certo volume de logs, o sistema inicia uma sessão para aquele lote, envia itens com `id` rastreável e pede uma saída estruturada, por exemplo JSONL. Assim, cada resposta pode ser mapeada ao log original e o workflow decide quais itens continuam para análise, issue, revisão e notificação.
 
 Dois cuidados práticos aparecem nesse exemplo:
 
 - o prompt do agente precisa ser testado para não ficar longo demais sem ganho proporcional;
-- a saída deve ser controlada, porque tokens de resposta também pesam no custo. Pedir JSON compacto, limitar campos e definir um máximo de tokens ajuda a estimar custo por lote.
+- a saída deve ser controlada, porque tokens de resposta também pesam no custo. Pedir JSON compacto e limitar campos pode reduzir saída; limite efetivo depende da API e pode truncar a resposta. Caracteres não equivalem a tokens: dez itens de até 100 caracteres não implicam 1.000 tokens mínimos. Meça com tokenizer apropriado e usage real, inclua retries, tokens cacheados e custo de ferramentas.
 
 Veja também: `examples/3-cache-and-batch-patterns.py`.
 
@@ -295,9 +297,13 @@ Entender contexto, memória operacional, cache e batch não substitui técnicas 
 
 ## Regressão de resultados em lote
 
-Na pasta `examples/`, execute `python test_batch_results.py`. O teste usa a execução real do script de classificação com fronteira LLM simulada. Nove casos: resposta completa fora de ordem, ausência, duplicação, ID desconhecido, tipo booleano inválido, severidade inválida, JSON malformado, campo extra e linha não-objeto. A validação não prova a classificação correta nem autoriza publicação. A execução remota do modelo requer credenciais e permanece não verificada.
+Na pasta `examples/`, execute `python test_batch_results.py`. O teste usa a execução real do script de classificação com fronteira LLM simulada. Quatorze casos: resposta completa fora de ordem, ausência, duplicação, ID desconhecido, tipo booleano inválido, severidade inválida, JSON malformado, campo extra, linha não-objeto, chaves JSON duplicadas e conteúdo não textual. A validação não prova a classificação correta nem autoriza publicação. A execução remota do modelo requer credenciais e permanece não verificada.
 
 
 ## Revisão factual direcionada (06/12/2026)
 
-Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos didáticos foram preservados como material de estudo; a validação de resultados em lote foi acrescentada ao script original. Cobertura integral e avaliação independente pendentes.
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos didáticos foram preservados como material de estudo; a validação de resultados em lote foi acrescentada ao script original. Dez seções lidas e agrupadas no [registro complementar](../docs/factual-review-core-concepts.md); cobertura exaustiva, áudio e avaliação independente ainda pendentes.
+
+## Orçamento e métricas (07/12/2026)
+
+O laboratório local reserva 10 unidades didáticas para saída, mantém a política de aprovação manual como obrigatória e remove apenas o contexto visual irrelevante. Ainda há excesso após compactar: não enviar sem outra estratégia. Execute `python examples/test_context_budget.py` e `python examples/test_batch_results.py` na pasta do capítulo. O helper `utils.py` pode preencher métricas ausentes com estimativas; não use seus valores impressos como cobrança ou benchmark real sem conferir o usage original. Os scripts 2–4 são chamadas reais quando executados com credencial; os exemplos não implementam serviço de cache, ADK, criação de issues ou pipeline de produção. A validação de formato não autoriza efeitos externos.

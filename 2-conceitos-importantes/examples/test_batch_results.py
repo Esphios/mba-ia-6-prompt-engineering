@@ -67,5 +67,24 @@ class BatchResultsTests(unittest.TestCase):
         self.assertNotEqual(run_example([None] + VALID[1:])[0], 0)
 
 
+    def test_duplicate_id_key(self):
+        raw = '{"id":"unknown","id":"log-1","severity":"INFO","should_open_issue":false}'
+        self.assertNotEqual(run_example([], raw=raw + '\n' + '\n'.join(map(json.dumps, VALID[1:])))[0], 0)
+
+    def test_duplicate_severity_key(self):
+        raw = '{"id":"log-1","severity":"ERROR","severity":"INFO","should_open_issue":false}'
+        self.assertNotEqual(run_example([], raw=raw + '\n' + '\n'.join(map(json.dumps, VALID[1:])))[0], 0)
+
+    def test_duplicate_decision_key(self):
+        raw = '{"id":"log-1","severity":"INFO","should_open_issue":true,"should_open_issue":false}'
+        self.assertNotEqual(run_example([], raw=raw + '\n' + '\n'.join(map(json.dumps, VALID[1:])))[0], 0)
+
+    def test_bytes_content(self):
+        self.assertNotEqual(run_example([], raw='\n'.join(map(json.dumps, VALID)).encode())[0], 0)
+
+    def test_list_content(self):
+        self.assertNotEqual(run_example([], raw=VALID)[0], 0)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

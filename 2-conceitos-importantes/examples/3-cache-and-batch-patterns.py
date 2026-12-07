@@ -45,13 +45,24 @@ except RuntimeError as exc:
 print_response(response)
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
 def validate_results(content, expected_ids):
     """Validate the entire output before it is used downstream."""
+    if not isinstance(content, str):
+        raise ValueError("result content must be text")
     results = {}
     for line in content.splitlines():
         if not line.strip():
             continue
-        row = json.loads(line)
+        row = json.loads(line, object_pairs_hook=unique_object)
         if not isinstance(row, dict) or set(row) != {"id", "severity", "should_open_issue"}:
             raise ValueError("invalid result fields")
         identifier = row["id"]

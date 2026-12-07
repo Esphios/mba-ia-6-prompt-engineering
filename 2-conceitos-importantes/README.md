@@ -47,3 +47,7 @@ python .\examples\4-model-choice-tradeoffs.py
 ## Importância do capítulo
 
 Este é o capítulo que impede Prompt Engineering de virar apenas redação de instruções. Ele introduz as restrições reais que passam a orientar capítulos mais práticos do curso.
+
+## Evidência de revisão
+
+[Registro factual complementar](../docs/factual-review-core-concepts.md). Testes locais sem chave: `python examples/test_context_budget.py` e `python examples/test_batch_results.py`. Chamadas reais dos demais exemplos podem gerar cobrança.

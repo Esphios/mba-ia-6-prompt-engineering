@@ -18,7 +18,9 @@ def attention_work_units(tokens: int) -> int:
     return tokens * tokens
 
 
-def print_budget(parts: list[ContextPart], window_limit: int) -> None:
+def print_budget(parts: list[ContextPart], window_limit: int, output_reserve: int = 10) -> None:
+    if type(window_limit) is not int or type(output_reserve) is not int or not 0 <= output_reserve <= window_limit:
+        raise ValueError("invalid didactic budget")
     print(f"Limite didatico da janela: {window_limit} tokens aproximados\n")
     total = 0
     for part in parts:
@@ -27,10 +29,11 @@ def print_budget(parts: list[ContextPart], window_limit: int) -> None:
         marker = "obrigatorio" if part.required else "opcional"
         print(f"{part.name:>12}: {count:>3} tokens ({marker})")
 
-    overflow = max(total - window_limit, 0)
-    print(f"\nTotal aproximado: {total} tokens")
+    overflow = max(total + output_reserve - window_limit, 0)
+    print(f"\nEntrada aproximada: {total} tokens")
+    print(f"Reserva didatica de saida: {output_reserve} tokens")
     print(f"Excesso sobre a janela: {overflow} tokens")
-    print(f"Unidades de trabalho relativas: {attention_work_units(total):,}")
+    print(f"Pares de atencao densa ilustrativos: {attention_work_units(total):,}")
 
 
 parts = [
@@ -61,8 +64,12 @@ parts = [
         ).strip(),
     ),
     ContextPart(
-        "doc_extra",
+        "politica",
         "Politica comercial: cupons podem ser aplicados depois do trial somente com aprovacao manual.",
+    ),
+    ContextPart(
+        "doc_extra",
+        "A interface de demonstracao usa um tema visual azul.",
         required=False,
     ),
     ContextPart(
@@ -81,6 +88,6 @@ print_budget(compact_parts, window_limit=70)
 print(
     "\nLeitura:\n"
     "- a pergunta isolada e pequena, mas a soma do contexto pode estourar a janela;\n"
-    "- reduzir tokens tambem reduz trabalho relativo, custo e latencia;\n"
-    "- o objetivo nao e remover contexto util, e sim cortar o que nao ajuda a tarefa atual."
+    "- a contagem de palavras e a reserva de saida sao didaticas, nao medem tokens ou latencia reais;\n"
+    "- preserve a politica obrigatoria; se ainda houver excesso, nao envie o prompt sem nova estrategia."
 )
