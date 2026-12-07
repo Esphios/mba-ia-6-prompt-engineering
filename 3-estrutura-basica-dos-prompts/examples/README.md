@@ -27,3 +27,7 @@ Os scripts dependem de `OPENAI_API_KEY` no ambiente e usam a stack Python já pr
 | `4-zero-shot-vs-few-shot.py` | comparação entre zero-shot e few-shot |
 | `5-cost-latency-quality.py` | trade-off entre custo, latência e qualidade |
 | `utils.py` | utilitário local para `.env`, chamada LLM, erros, prompt, resposta e métricas |
+
+## Regressão local sem credenciais
+
+Na pasta `examples`, execute `python test_structured_result.py`. O script 3 recebe fronteira LLM simulada somente no teste. 3 métodos, 16 cenários; 15 falhas inéditas no contrato deste script corrigidas. Status ok é candidato; saída não é gravada/executada. Não certifica código, cobertura ou provider. Exemplos reais são potencialmente pagos, imprimem entradas e saídas; usar somente dados sintéticos autorizados. Exemplo 5 registra uma observação de latência e tokens, sem preço/avaliação de qualidade, não benchmark. `utils.py` mede duração de invoke, não tempo total do workflow; metadata e limites dependem da API.

@@ -33,7 +33,7 @@ Eles chamam LLMs reais para que o efeito da estrutura apareça na resposta, nas 
 
 # 1. O problema real não é a IA “errar”: é a ambiguidade
 
-Uma parte significativa da frustração com IA no desenvolvimento de software não vem do fato de ela “ser ruim”, mas do fato de que ela frequentemente recebe **instruções ambíguas, incompletas ou permissivas demais**.
+Instruções ambíguas, incompletas ou permissivas são uma possível causa de saída ruim. Modelo, ferramentas, contexto, contratos, dependências e avaliações também podem falhar; não atribuir todos os erros ao prompt.
 
 Quando isso acontece, o modelo não necessariamente falha de forma óbvia. Muitas vezes ele faz algo que **parece bom**, mas que é inadequado para o contexto real de trabalho.
 
@@ -108,7 +108,7 @@ Um modelo mais “obediente” hoje pode virar um modelo mais “proativo” ama
 
 Isso significa que, se você trabalha com prompts “inocentes”, o seu fluxo fica vulnerável à mudança de comportamento do modelo.
 
-Esse risco também vale para upgrades de modelo. Uma versão mais contida pode obedecer ao escopo com pouca instrução, enquanto uma versão mais proativa pode alterar arquivos, padrões e testes além do pedido. O prompt precisa funcionar como barreira de comportamento, não apenas como descrição da tarefa.
+Esse risco também vale para upgrades de modelo. Uma versão mais contida pode obedecer ao escopo com pouca instrução, enquanto uma versão mais proativa pode alterar arquivos, padrões e testes além do pedido. O prompt declara limites de comportamento, mas não é barreira de segurança. Use permissões, escopo de edição, revisão do diff e testes independentes vinculados ao commit.
 
 ### Conclusão prática
 
@@ -198,13 +198,13 @@ Ela pode ser capaz, rápida e produtiva, mas:
 
 Se você parte desse princípio, fica mais fácil entender por que ela erra e, principalmente, como reduzir esses erros.
 
-Cada novo chat pode ser tratado como uma nova entrada no time: ele não carrega naturalmente todo o histórico de decisões, frustrações, padrões e restrições do projeto. Por isso, regras de comportamento, exemplos e critérios precisam estar em ativos reutilizáveis, não apenas na memória de uma conversa anterior.
+A analogia de novo chat como onboarding é útil, mas ferramentas podem recuperar memória, regras e histórico conforme configuração. Verifique contexto carregado; instruções não treinam pesos automaticamente. Por isso, regras de comportamento, exemplos e critérios precisam estar em ativos reutilizáveis, não apenas na memória de uma conversa anterior.
 
 ### Exemplo de refinamento
 
 Se a IA usou uma biblioteca antiga, você pode adicionar algo como:
 
-> “Antes de utilizar bibliotecas dessa família, verifique a documentação atual e utilize a versão mais recente compatível com o projeto.”
+> “Antes de utilizar bibliotecas dessa família, confira manifesto, lockfile e documentação da versão realmente instalada. Proponha atualização compatível separadamente se necessária e autorizada.”
 
 Se ela criou arquivos grandes demais:
 
@@ -216,7 +216,7 @@ Se ela criou funções desnecessárias:
 
 Se ela interrompeu um fluxo e deixou um arquivo incompleto:
 
-> “Se precisar mudar de direção durante a implementação, finalize o estado consistente do arquivo atual antes de continuar.”
+> “Se precisar mudar de direção durante a implementação, reconcilie o diff e registre pendências antes de continuar; não finalize alteração que perdeu autorização nem descarte trabalho existente.”
 
 Perceba o padrão: você está transformando erro em **regra operacional reutilizável**.
 
@@ -337,7 +337,7 @@ Se a tarefa é:
 
 ... normalmente **não faz sentido ser obcecado por economia de tokens**.
 
-O importante é evitar desperdício estrutural, não amputar contexto útil.
+O importante é evitar desperdício estrutural, não amputar contexto útil. Mesmo tarefa pontual tem orçamento de tokens, saída, latência, franquia e privacidade. Novo chat só recupera contexto se artefatos e estado forem reintroduzidos. Não presumir que assinatura é ilimitada nem que API é sempre mais cara; verificar plano, modelo e uso.
 
 Uma estratégia útil é navegar o projeto por recortes. Em vez de enviar o codebase inteiro, forneça a árvore relevante: módulo, componente, folha, contrato e arquivos diretamente relacionados. Projetos modularizados ajudam mais nesse fluxo porque permitem instruir a IA a ficar dentro de uma “bolha” de contexto sem atravessar partes desconectadas do sistema.
 
@@ -409,6 +409,8 @@ A pergunta correta é:
 
 > “Quanto custa cada ponto percentual adicional de qualidade?”
 
+Se a base hipotética custa US$ 10.000/mês e a alternativa US$ 12.000/mês para o mesmo volume e conjunto representativo, 90% − 86% = 4 pontos percentuais (não 4% relativos). US$ 2.000 ÷ 4 = US$ 500/mês por ponto percentual. Taxa de erro cai de 14% para 10%, redução relativa de aproximadamente 28,6%, se a métrica for acurácia binária. Não supor distribuição de gravidade igual; decisão depende de incerteza amostral, falsos positivos/negativos e custo de falha.
+
 Essa é uma pergunta de produto, operação e engenharia, não apenas de desenvolvimento.
 
 ---
@@ -464,18 +466,13 @@ Isso costuma funcionar bem quando a tarefa é:
 
 ### Exemplos de tarefas que tendem a funcionar bem com zero-shot
 
-- validar uma estrutura;
+- para validação sintática de JSON ou schema, preferir parser/validador determinístico a LLM; reservar LLM para tarefa semântica;
 - classificar algo simples;
 - resumir um pequeno trecho;
 - identificar um elemento específico;
 - fazer uma transformação direta.
 
-Em cenários de alto volume, zero-shot tende a ser a escolha natural porque:
-
-- usa menos tokens;
-- responde mais rápido;
-- custa menos;
-- é mais simples de operar.
+Zero-shot é uma baseline a medir. Pode ter entrada menor; custo e latência dependem de cache, output, modelo, retries e ferramenta. Em alto volume, use avaliação representativa e escolha a alternativa que cumpre qualidade e risco sob orçamento.
 
 ---
 
@@ -500,14 +497,7 @@ Isso tende a ser útil quando você trabalha com:
 
 ### Custo do few-shot
 
-Few-shot tende a ser:
-
-- mais caro;
-- mais lento;
-- mais pesado em tokens;
-- mais complexo de manter.
-
-Mas, em compensação, pode aumentar muito a consistência da saída.
+Few-shot acrescenta exemplos, aumentando entrada bruta; não garante aumento de custo ou latência (cache, saída e retries influem). Pode melhorar ou piorar qualidade, especialmente com exemplos enviesados, errados ou inadequados. Compare no mesmo dataset, modelo e critério.
 
 ---
 
@@ -525,7 +515,7 @@ Você está ensinando:
 
 Por isso, few-shot é poderoso.
 
-Mas exatamente por isso ele também é caro: **você está pagando contexto para comprar previsibilidade**.
+Mas exatamente por isso ele também é caro: **você usa contexto adicional para tentar melhorar previsibilidade; não há garantia de resultado**.
 
 Veja também: `examples/4-zero-shot-vs-few-shot.py`.
 
@@ -647,10 +637,7 @@ Ela responde perguntas como:
 > Você é um assistente especializado em Node.js e testes com Jest.
 > Não faça refatorações no código original.
 
-Esse bloco já faz duas coisas ao mesmo tempo:
-
-- especializa o comportamento;
-- restringe a atuação.
+Esse bloco declara papel, comportamento esperado e restrições. Não muda pesos, competência real ou permissões.
 
 E isso, na prática, reduz bastante a chance de “proatividade indevida”.
 
@@ -712,7 +699,7 @@ Isso é importante porque, quando tudo vem misturado, o modelo pode confundir:
 > // código aqui
 > ```
 
-Essa separação simples já melhora muito a legibilidade do prompt para o modelo.
+Essa separação ajuda na legibilidade, mas não é fronteira de confiança: trate entradas, código e documentos como dados não confiáveis e controle ferramentas/efeitos externos.
 
 ---
 
@@ -736,9 +723,10 @@ E isso costuma gerar:
 
 > Responda apenas com um objeto JSON contendo:
 >
-> - `test_file`
-> - `coverage_notes`
-> - `assumptions`
+> - `status: "ok"` (candidato, não teste executado)
+> - `test_file`: conteúdo textual, não caminho
+> - `coverage_notes`: texto
+> - `assumptions`: lista de textos
 
 Isso é muito útil quando você quer:
 
@@ -758,7 +746,7 @@ Mas formatos estruturados tendem a funcionar melhor quando você precisa de:
 - comunicação entre agentes ou sistemas;
 - validação programática.
 
-Quando agentes ou etapas automatizadas consomem a saída, um formato estruturado também reduz risco operacional: fica mais fácil rejeitar resposta fora de contrato, detectar erro, mapear campos obrigatórios e impedir que explicações soltas entrem em um pipeline como se fossem dados.
+Quando agentes consomem saída, valide JSON, esquema, completude e semântica antes de qualquer ação. Pedir JSON não garante formato; Structured Outputs, quando suportado, impõe schema mas não garante correção factual, nem elimina recusas ou respostas incompletas. Nunca executar código ou gravar caminho retornado sem validação e autorização. [OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 ---
 
@@ -768,7 +756,7 @@ Depois de dizer o que quer e como quer a saída, você precisa dizer:
 
 > “O que caracteriza uma boa resposta?”
 
-Essa seção ajuda o modelo a entender **como deve se autoavaliar** durante a geração da resposta.
+Essa seção declara critérios para avaliação. Autorrevisão não prova execução ou aprovação; registrar resultado independente de testes no ambiente e versão reais.
 
 ### Exemplo conceitual
 
@@ -792,14 +780,13 @@ Em muitos casos, a IA não terá todas as informações necessárias.
 Nessas situações, você tem duas opções:
 
 1. deixar o modelo improvisar silenciosamente;
-2. instruí-lo a **assumir explicitamente certas coisas e declarar isso**.
+2. declarar hipóteses não críticas, ou bloquear quando faltar contrato, autorização ou informação essencial.
 
-A segunda opção é muito melhor.
+A segunda opção é preferível quando as hipóteses são reversíveis, não alteram critérios e não implicam ação não autorizada.
 
 ### Exemplo conceitual
 
-> Se faltar a versão do Node.js, assuma Node 18.
-> Liste todos os pressupostos no campo `assumptions`.
+> Confira versão do runtime, configuração e dependências do projeto; se faltar informação essencial, declare erro. Para proposta independente de versão, liste limitações em `assumptions`. Node 18 é histórico e está EOL (fonte: https://nodejs.org/en/about/previous-releases).
 
 Esse bloco é extremamente útil porque evita que hipóteses implícitas passem despercebidas.
 
@@ -858,7 +845,7 @@ Abaixo está uma forma consolidada de estruturar esse tipo de prompt técnico.
 
 ## Persona e escopo
 
-Você é um assistente especializado em Node.js 18 e testes com Jest.
+Você é um assistente especializado em Node.js e testes com Jest.
 Não faça refatorações no código original.
 
 ## Objetivo
@@ -875,11 +862,7 @@ Função:
 
 ## Formato de saída
 
-Responda apenas com um objeto JSON contendo:
-
-- `test_file`
-- `coverage_notes`
-- `assumptions`
+Responda com exatamente um objeto JSON para candidato: `status` igual a `ok`, `test_file` como conteúdo textual não vazio, `coverage_notes` como texto não vazio e `assumptions` como lista de textos não vazios (pode ser vazia). Status não comprova execução.
 
 ## Critérios de qualidade
 
@@ -889,7 +872,7 @@ Responda apenas com um objeto JSON contendo:
 
 ## Tratamento de ambiguidades
 
-Se faltar a versão do Node.js, assuma Node 18 e registre isso em `assumptions`.
+Use versão suportada e configuração do projeto. Se faltar dado não essencial, declare em `assumptions`; se faltar contrato essencial, declare erro.
 
 ## Instruções negativas
 
@@ -897,7 +880,7 @@ Não inclua explicações ou comentários fora do JSON.
 
 ## Tratamento de erro
 
-Se não for possível cumprir a tarefa, retorne um JSON com erro e a explicação do motivo.
+Se não for possível cumprir a tarefa, retorne exatamente `{"status":"error","reason":"descrição não vazia"}`. Não inclua campos de sucesso nem invente execução.
 
 ---
 
@@ -1047,4 +1030,8 @@ E, exatamente por isso, prompt engineering bem feito não é perfumaria. É enge
 
 ## Revisão factual direcionada (06/12/2026)
 
-Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.
+Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Nove seções da fonte lidas e agrupadas no [registro complementar](../docs/factual-review-prompt-structure.md). Cobertura exaustiva, fidelidade ao áudio e avaliação independente permanecem pendentes.
+
+## Limites dos exemplos e dados datados (07/12/2026)
+
+A fonte cita GPT-5 com cerca de 500 mil tokens; o [modelo GPT-5 na API](https://developers.openai.com/api/docs/models/gpt-5) especifica janela 400.000 e saída máxima 128.000, sem garantia de velocidade. Limites Gemini variam por ID e API. Preços e quotas narrados de Claude Code e Gemini CLI são registros históricos, não oferta atual ou uso ilimitado. [Claude Code custos](https://code.claude.com/docs/en/costs), [Gemini CLI quotas](https://geminicli.com/docs/resources/quota-and-pricing/). Pesquisas externas não devem enviar código privado ou segredos sem autorização. Comparações de uma resposta não são benchmark, nem o formato de saída é prova de qualidade. A função validateAge tem coerção JavaScript: entradas inválidas precisam de contrato, não inventar restrições. O exemplo 3 valida somente candidato textual e ramo de erro; execute `python examples/test_structured_result.py` no capítulo. Não grava nem executa código gerado. Os outros scripts apenas demonstram prompts, não implementam bugfix/revisão real. Não mostrar prompts ou métricas de dados sensíveis.

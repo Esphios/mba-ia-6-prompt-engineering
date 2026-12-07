@@ -67,9 +67,9 @@ for name, prompt, response in results:
         prompt,
         response,
         notes=(
-            "- observe como o aumento de estrutura altera a resposta e o custo.\n"
-            "- a pergunta útil não é apenas qual resposta parece melhor, mas qual ganho compensa no contexto."
+            "- observe diferenças nas respostas e nos tokens reportados; não é medição de preço.\n"
+            "- não há gabarito de qualidade, controle de cache ou repetição; não inferir causalidade."
         ),
     )
 
-print_metric_table("Comparação De Custo, Latência E Tamanho", metric_rows)
+print_metric_table("Observação Única De Latência E Tokens (Não É Benchmark)", metric_rows)

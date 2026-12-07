@@ -44,3 +44,5 @@ python .\examples\5-cost-latency-quality.py
 ## Importância do capítulo
 
 Este é o ponto em que o curso sai de técnicas isoladas e passa a discutir design de instruções com rigor de software. Ele prepara o terreno para workflows, versionamento e avaliação.
+
+[Registro factual complementar](../docs/factual-review-prompt-structure.md). Regressão local sem credenciais: `python examples/test_structured_result.py`. Exemplos 1–5 com LLM podem gerar cobrança; não executam código produzido nem comprovam qualidade.

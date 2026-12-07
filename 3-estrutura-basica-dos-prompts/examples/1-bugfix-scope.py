@@ -61,6 +61,6 @@ print_llm_result(
     scoped_response,
     notes=(
         "- o prompt forte restringe comportamento, formato e foco.\n"
-        "- a comparação deixa mais claro por que limites explícitos reduzem ruído operacional."
+        "- uma comparação ilustrativa permite observar possível ruído; não prova aderência, patch correto ou teste executado."
     ),
 )

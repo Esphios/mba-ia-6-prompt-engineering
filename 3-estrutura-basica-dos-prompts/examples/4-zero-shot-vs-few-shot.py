@@ -36,8 +36,8 @@ print_llm_result(
     zero_shot,
     zero_shot_response,
     notes=(
-        "- zero-shot é menor, mais barato e mais direto.\n"
-        "- ele funciona melhor quando a tarefa é simples e o padrão já é claro para o modelo."
+        "- zero-shot usa menos contexto bruto neste exemplo; custo e latência precisam ser medidos.\n"
+        "- um único ticket não comprova qualidade superior."
     ),
 )
 
@@ -46,7 +46,7 @@ print_llm_result(
     few_shot,
     few_shot_response,
     notes=(
-        "- few-shot compra previsibilidade usando exemplos.\n"
-        "- a comparação mostra por que exemplos ajudam quando o formato ou o domínio importam mais."
+        "- few-shot fornece exemplos; pode melhorar ou piorar resultados.\n"
+        "- compare com gabarito representativo, mesmas condições e múltiplos casos."
     ),
 )

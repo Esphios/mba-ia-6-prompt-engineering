@@ -60,7 +60,7 @@ print_llm_result(
     messages_separated,
     separated_response,
     notes=(
-        "- a divisão deixa explícito o comportamento-base e a tarefa do momento.\n"
+        "- a divisão explicita comportamento-base e tarefa; autoridade efetiva depende da API, não é segurança.\n"
         "- o exemplo ajuda a enxergar prompt como arquitetura de instrução, não só texto."
     ),
 )

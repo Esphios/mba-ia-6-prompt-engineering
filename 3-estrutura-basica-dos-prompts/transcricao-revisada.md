@@ -4,6 +4,8 @@
 
 ## Estruturação de Prompts
 
+> **Nota complementar (07/12/2026; não é fala do professor).** Estrutura depende da tarefa; não há formato universal. [Registro](../docs/factual-review-prompt-structure.md).
+
 00:01 Bom, pessoal, agora chegou a hora de a gente falar sobre estruturação de prompts e estratégias de utilização. A primeira coisa que eu já quero começar deixando claro aqui pra você, tá? Independente da estratégia que você vá utilizar pra estruturar os seus prompts,
 00:16 Essas estratégias não conseguem ser coringas, ou seja, uma estratégia vai fazer com que você consiga resolver todos os seus problemas da sua vida com prompts e você sempre vai ter o melhor resultado. Entenda que quando você quer trabalhar com um processo de workflow de desenvolvimento, provavelmente você vai usar um tipo de estrutura. Se você precisa desenvolver um agente que precisa, vamos dizer assim, processar qualquer tipo de informação para responder ao cliente final, você vai ter uma outra estrutura.
 00:46 Se você quiser fazer uma exploração e entender melhores estratégias para chegar na arquitetura do software que você quer, novamente, é um outro tipo de prompt. Eu preciso gerar um documento, outro tipo de prompt também.
@@ -12,6 +14,8 @@
 01:47 prontos para que você consiga identificar esses tipos de padrão. Maravilha? Então, vamos nessa, pessoal, porque a gente vai falar sobre estruturação de prompts agora.
 
 ## Uma simples correção de Bug
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Mudanças de modelo são possíveis; relatos de Sonnet não são benchmark. Limite prompt e valide diff e testes. [Registro](../docs/factual-review-prompt-structure.md).
 
 > **Nota editorial PE-17 (06/12/2026; não é fala do professor).** Solicitar versão mais recente no prompt não garante dependência correta nem compatibilidade. Confira documentação, versão instalada, lockfile e testes. A afirmação de resolver 100% não deve ser entendida como garantia.
 
@@ -46,6 +50,8 @@
 10:34 Eu, no próximo vídeo, vou dar mais um exemplo de coisas parecidas que podem acontecer com você no dia a dia, e depois, em seguida, eu vou caminhar para os conceitos e depois a gente vai para a prática. Eu vou te mostrar alguns prompts que eu tenho, vou liberar para vocês, quero que vocês façam testes e tudo mais. Fechou? Então, vamos nessa!
 
 ## Minha IA produziu um lixo
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Use versões instaladas/lockfile; latest não garante compatibilidade. Erros podem ter causas além do prompt; poucos exemplos e revisão não são treinamento ou CoT automaticamente. [Registro](../docs/factual-review-prompt-structure.md).
 
 00:01 Bom, pessoal, no vídeo anterior, eu passei aqui para você uma situação comum que pode acontecer com você no dia de desenvolvimento, principalmente quando você está desenvolvendo em equipe. Esse tempo atrás, eu tive o prazer de conversar com algumas pessoas, alguns desenvolvedores, e eu acabo percebendo que tem muitos desenvolvedores que realmente possuem uma frustração muito grande com a OEA.
 00:29 E eu não vou tirar a legitimidade disso, porque, em tese, ele está pedindo algo e a IA não está fazendo da forma como ele espera. Então, a gente tem um problema de expectativa aí, tá? Mas, chega um momento do seu trabalho, do seu dia a dia, com o seu estresse, que você acaba falando a seguinte coisa. Eu vou escrever assim, ó... O código que a IA
@@ -90,6 +96,8 @@
 
 ## Prompts no processo de desenvolvimento
 
+> **Nota complementar (07/12/2026; não é fala do professor).** GPT-5 API: 400.000 contexto e 128.000 saída. Planos e quotas são históricos, não uso ilimitado. Contexto útil deve respeitar orçamento e confidencialidade. [Registro](../docs/factual-review-prompt-structure.md).
+
 00:01 Bom pessoal, agora que eu acho que a gente está na mesma página e eu acho que deu para a gente dar uma contextualizada da importância que é você ter uma estrutura clara ali de prompt, eu quero agora chegar e ir um pouco mais para essas estruturações. Então é o seguinte, a gente tem alguns casos importantes.
 00:22 Quando o problema não será respondido pela IA em larga escala, não economize em tokens?" Essa é uma pergunta muito comum que acontece. Quando eu começo a desenvolver e eu coloco um prompt gigante lá, a primeira coisa que algumas pessoas torcem o nariz para mim, pelo meu comportamento, é o seguinte.
 00:47 Meu, e a janela de contexto? E a quantidade de tokens? Não vai dar certo isso que você está fazendo. E o que eu tenho percebido, pessoal, e novamente eu não sou o rei da verdade, é que quando a gente vai trabalhar com código e desenvolvimento, se a gente economizar em tokens, e codificação é algo extremamente complexo, então se a gente
@@ -114,6 +122,8 @@
 
 ## Utilização e larga escala
 
+> **Nota complementar (07/12/2026; não é fala do professor).** Novo chat não preserva todo contexto automaticamente. Custo/latência dependem de tarifa, cache, saída e workload. [Registro](../docs/factual-review-prompt-structure.md).
+
 00:01 Bom pessoal, no vídeo anterior ele ficou até meio grandinho, mas eu precisava passar esse posicionamento que pelo menos é meu, tá? Então, pra resumir, se eu tenho
 00:13 estou desenvolvendo software, eu não vou economizar com tokens. Eu não estou preocupado com isso. Se eu ficar me limitando a isso, eu estou enrolado. O que eu vou sempre fazer é tentar fazer com que o meu chat, a minha comunicação com o IA, ela não ultrapasse a janela de tokens. Se ela ultrapassar, eu vou criar um novo chat para ela não perder contexto, informação e tudo mais, tá? Agora,
 00:36 O grande ponto aqui é casos importantes. Quando o problema não será respondido pela IA em larga escala, você também não vai economizar tokens, porque você vai pegar a melhor informação
@@ -128,6 +138,8 @@
 03:51 pagar mil dólares a mais por mês para eu ter 91% de assertividade. A gente já falou sobre isso, tá? Então, seguinte, pessoal, algumas guidelines que eu queria passar para você, e eu vou falar isso no próximo vídeo, porque eu estou dizendo que são guidelines, mas não estou dizendo que é uma regra escrita em pedra. Então, vamos falar sobre isso.
 
 ## Guidelines e trade-offs
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Zero-shot/few-shot são hipóteses; JSON sintático é melhor validado por parser. 86→90 são 4 pontos percentuais; US$ 500/ponto no cenário hipotético. [Registro](../docs/factual-review-prompt-structure.md).
 
 00:01 Então, vamos lá falar de guidelines. Uma ideia que eu vejo com a experiência e vejo também com a experiência de outros devs que estão trabalhando o tempo inteiro com o IA é o seguinte, se você tem uma tarefa simples, um senso comum de alguma coisa, ou seja, valide, identifique, sumarize, faça qualquer coisa desse tipo,
 00:24 você vai utilizar zero shots. Você não precisa trazer exemplos a maioria das vezes. Por quê? Porque são coisas que acabam sendo bem simples. Por exemplo, valide-se esse JSON é válido. Cara, a IA vai conseguir identificar. Identifique o sujeito dessa frase. Resuma esse parágrafo em cinco palavras.
@@ -151,6 +163,8 @@
 
 ## System vs User Prompt
 
+> **Nota complementar (07/12/2026; não é fala do professor).** Autoridade depende da API; separar system/user não impede injection, controle ferramentas e permissões. [Registro](../docs/factual-review-prompt-structure.md).
+
 > **Nota editorial PE-18 (06/12/2026; não é fala do professor).** A separação de papéis melhora organização; não torna a aplicação imune a injeção. Na OpenAI, developer tem autoridade acima de user, e dados recuperados não têm autoridade própria. Valide autorização de ferramentas em código e mantenha dados não confiáveis fora das instruções privilegiadas. [Model Spec](https://model-spec.openai.com/); [Guardrails](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals).
 
 00:01 Bom, pessoal, agora que a gente passou um pouquinho por essas guidelines, somente para você sentir um pouco mais o quão profundo é toda essa parte de Prompt Engineering, não é só os tipos de prompt, mas como ele afeta a vida e o ciclo de vida do software, é importante que a gente consiga revisitar alguns conceitos para que a gente entre numa linha de raciocínio aqui,
@@ -167,6 +181,8 @@
 03:42 Tudo isso é na teoria, porque quando a gente começa a falar de aspectos como Prompt Injection, existem diversas formas que você tenta dar um trick, que você tenta meio que enganar um pouco o modelo para ele ir ignorando e mudando ao longo do tempo e perdendo essa essência aí do System Prompt, tá? Então, isso aí é um ponto mais do que importante para você ter em mente. Aí, fechou?
 
 ## Exemplo estruturado de prompts
+
+> **Nota complementar (07/12/2026; não é fala do professor).** JSON pedido não garante schema; Node 18 EOL, confira runtime real. Candidato não é teste executado; status e campos validados. [Registro](../docs/factual-review-prompt-structure.md).
 
 00:01 Bom, pessoal, e agora a gente começou a chegar finalmente, depois de eu ter passado um pouco esse overview, à forma de como você pode estruturar prompts mais elaborados. E uma coisa importante, normalmente, esses tipos de prompt não são executados em alta escala. Vai depender muito mesmo do que você vai querer.
 00:25 Mas, normalmente, uma escala muito grande de milhões, centenas de milhares de requisições, normalmente, você não vai ter algo tão grande ou tão elaborado de uma forma, a não ser quando você tem uma especificidade muito grande. Às vezes, você acaba fazendo diversas chamadas para um modelo, com prompts menores, do que fazer ele ler uma quantidade enorme de tokens. Mas, nada é regra. Realmente, você só vai decidir isso na hora, no momento que você está com o problema na mão.
@@ -203,6 +219,8 @@
 11:26 é que os seus prompts vão poder ser reutilizados em diversos programas e que você não vai mais precisar partir do zero. Fechou? Então, é isso aí, galera. Ficou meio grande esse vídeo, mas eu queria passar esse tipo de estrutura somente para você ter uma ideia de como você pode fazer.
 
 ## Finalizando com regras de ouro
+
+> **Nota complementar (07/12/2026; não é fala do professor).** Checklist é orientação; aceite precisa de evidência, versão e avaliação independente. [Registro](../docs/factual-review-prompt-structure.md).
 
 00:01 Então, pessoal, só para a gente concluir o nosso raciocínio do que a gente viu dessa estruturação anterior.
 00:07 Notas mentais, eu chamo isso de regras de ouro, quando você vai estruturar qualquer tipo de prompt, são coisas que você tem que pensar e que, normalmente, tem que ter no seu prompt. Se não tiver, tem que ter uma justificativa muito clara para não ter. Mas, normalmente, você vai ver coisas parecidas com essa. Então, antes de rodar um prompt, revise se ele define em persona o escopo,
