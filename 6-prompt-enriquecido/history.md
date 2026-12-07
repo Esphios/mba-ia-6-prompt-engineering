@@ -82,3 +82,7 @@ A documentação foi normalizada para seguir o padrão do restante do curso:
 - A revisão usou `6. Transcript - Query reformulation e prompt enrichment.md` como fonte de conferência, sem alterar a transcrição.
 - Foi adicionado `3-query2doc-vs-hyde.py` para demonstrar com LLM a diferença prática entre mini-documento neutro de Query2Doc e documento hipotético de HyDE.
 - A documentação passou a deixar explícito que o novo script demonstra a geração dos textos auxiliares, mas não integra busca léxica, embeddings ou banco vetorial.
+
+## Revisão factual de 2026-12-07
+
+Preservada a transcrição original e corrigida a distinção entre métodos publicados e exemplos. Removida a declaração de completude não verificada, preservadas as lacunas sem fonte e explicitado o argumento legado. Confirmações por campo agora são determinísticas; erro de parsing não é convertido em pergunta. Ver registro factual e testes offline.

@@ -67,7 +67,7 @@ Pontos importantes:
 
 - A camada de enriquecimento pode ser um LLM menor, mais barato e mais rápido.
 - Em cenários repetitivos, regras, palavras-chave e cache podem substituir uma chamada extra de modelo.
-- Cada chamada adicional aumenta custo e latência.
+- Cada chamada adicional tem custo e latência próprios; o efeito total depende de paralelismo, cache, tamanho e redução de retrabalho.
 - Em aplicações com IA, arquitetura de prompts é parte da arquitetura do sistema.
 
 ## Técnicas teóricas abordadas
@@ -99,7 +99,7 @@ Nesse caso:
 
 - o documento hipotético é usado para gerar embeddings;
 - a busca acontece em um banco vetorial;
-- a resposta final continua vindo da fonte de verdade recuperada, não do documento hipotético em si.
+- a resposta final deve se apoiar em evidências recuperadas e verificadas, não do documento hipotético em si.
 
 Exemplo:
 
@@ -187,8 +187,8 @@ O arquivo define quatro prompts:
 
 - `draft_prompt`: gera um rascunho inicial com até cinco marcadores `[MISSING: ...]`.
 - `query_prompt`: pede informações para preencher cada lacuna encontrada.
-- `fill_prompt`: reescreve o texto substituindo de um a dois marcadores por iteração.
-- `expansion_prompt`: adiciona novas lacunas quando a resposta fica completa cedo demais.
+- `fill_prompt`: reescreve o texto, preservando lacunas que não têm evidência suficiente.
+- `expansion_prompt`: pode adicionar lacunas quando os marcadores explícitos se esgotam; isso não comprova completude.
 
 Depois, o script cria uma chain para cada prompt e usa a função `iter_retgen_multi()` para controlar o loop.
 
@@ -212,7 +212,7 @@ Em outras palavras:
 
 - a teoria fala em retrieval;
 - o código atual demonstra a mecânica do loop;
-- mas a recuperação está simulada por novas chamadas ao modelo.
+- mas há somente sugestões geradas pelo modelo, sem recuperação de documentos ou validação factual.
 
 Isso não invalida o exemplo. Apenas mostra que ele é uma simplificação didática, e não uma implementação completa de retrieval externo.
 
@@ -257,15 +257,15 @@ O script exige seis campos para o cenário de revisão de PR:
 - style guide
 - test requirements
 
-Enquanto esses campos não forem fornecidos explicitamente, o sistema continua gerando clarificações.
+São requisitos configuráveis do exemplo, não requisitos universais. O programa registra confirmações explícitas, mesmo quando um campo já aparece na pergunta inicial; não usa a lista de clarificações do modelo como prova de completude. Ao atingir o limite ou interromper a coleta, registra status parcial.
 
 ### Como o fluxo funciona
 
 1. o usuário entra com uma pergunta inicial;
-2. o LLM devolve um JSON com lacunas e entidades identificadas;
+2. a saída textual do LLM é analisada por JSON estrito, rejeitando chaves duplicadas, e validada com Pydantic v2;
 3. a sessão coleta respostas do usuário;
 4. a pergunta é reconstruída com o contexto acumulado;
-5. ao final, o sistema gera uma versão final em linguagem natural.
+5. registra os campos confirmados, faltantes e status; a reescrita é uma sugestão que deve ser conferida com a intenção original.
 
 ### Ponto de atenção sobre o exemplo
 
@@ -308,10 +308,10 @@ O script não integra Elastic, BM25, banco vetorial ou embeddings. Ele demonstra
 Os comandos que correspondem aos arquivos reais desta pasta são:
 
 ```bash
-python .\0-No-expansion.py
-python .\1-ITER_RETGEN.py
-python .\2-query-enrichment.py
-python .\3-query2doc-vs-hyde.py
+python 0-No-expansion.py
+python 1-ITER_RETGEN.py
+python 2-query-enrichment.py
+python 3-query2doc-vs-hyde.py
 ```
 
 Para executar os exemplos, você precisa de `OPENAI_API_KEY` disponível no ambiente.
@@ -319,7 +319,7 @@ Para executar os exemplos, você precisa de `OPENAI_API_KEY` disponível no ambi
 ## Síntese para revisão
 
 - Enriquecer pergunta e expandir resposta são técnicas diferentes.
-- Mais contexto tende a melhorar resposta e recuperação, mas aumenta custo e latência.
+- Contexto adicional pode ajudar ou provocar desvio de consulta; compare qualidade, custo e latência ponta a ponta.
 - Nem todo enriquecimento precisa de LLM; regras e cache também podem resolver parte do problema.
 - O script `3-query2doc-vs-hyde.py` gera textos auxiliares, mas não executa recuperação léxica nem vetorial. A demonstração não estabelece ganho de recall.
 - `1-ITER_RETGEN.py` mostra o loop de refinamento, mas sem retrieval externo real.
@@ -339,3 +339,16 @@ Regra prática:
 - [ITER-RETGEN, Shao et al. (2023)](https://aclanthology.org/2023.findings-emnlp.620/).
 
 Compare pergunta original e texto auxiliar usando o mesmo corpus e conjunto de relevância; calcule recall@k e registre custo adicional. Não trate o texto hipotético como fonte factual. O [experimento controlado](4-retrieval-comparison.py) executa essa comparação em corpus sintético com contagem de termos compartilhados, sem LLM, embeddings ou BM25. Execute `python 6-prompt-enriquecido/4-retrieval-comparison.py` a partir da raiz. Cinco testes passaram: expansão útil recuperou o documento relevante (recall@1 de 0 para 1); expansão desviada deslocou o documento relevante (1 para 0). Esses resultados são de casos construídos, não estimativas de desempenho dos métodos publicados. Leia a [transcrição anotada](transcricao-revisada.md).
+
+## Revisão factual e limites de execução (2026-12-07)
+
+- Preserve a intenção original. Não transforme uma pergunta sobre Python em Go/REST/CRUD sem confirmação; os exemplos de PR, repositório e branch são fictícios e só entram após confirmação. Personalização depende de contexto autorizado, atualizado e relevante, não implica treinamento do modelo.
+- Query2doc (Wang et al.) avalia expansão em retrieval esparso e denso. O artigo usa pseudo-documentos e exemplos few-shot; o mini-documento neutro deste capítulo é uma escolha didática. BM25 pondera frequência de termos, raridade e normalização de comprimento; não é mera contagem.
+- HyDE (Gao et al.) gera documentos hipotéticos, representa-os com encoder e recupera documentos reais próximos; concatenar obrigatoriamente a pergunta original não é definição do método. Zero-shot refere-se à recuperação sem treinamento supervisionado de relevância para a tarefa-alvo, não à ausência de modelos treinados.
+- ITER-RETGEN (Shao et al.) alterna recuperação e geração; marcadores [MISSING: ...] e quatro prompts são uma adaptação local. A versão narrada do LangChain é explicitamente indicada como desatualizada na própria aula. Não reutilize como fato nem interprete a substituição do marcador como validação.
+- Nenhum documento recuperado é automaticamente verdadeiro. Verifique fonte, data, permissões, relevância e conflitos; texto hipotético não é evidência. Cache de respostas e reescritas precisa respeitar tenant, permissões, versão e expiração.
+- No baseline, o modelo configurado é gpt-4o-mini, não uma designação genérica GPT-4.0. A razão de caracteres do rascunho pela pergunta não mede tokens, ganho sobre a resposta baseline ou qualidade. Temperatura não garante criatividade.
+- O limite de iterações é explícito; target_completeness permanece apenas por compatibilidade, sem medir completude. Piora no número de marcadores também conta como ausência de progresso. A saída permanece não verificada mesmo sem marcadores.
+- O código de enriquecimento valida estrutura, não semântica, identidade, autorização ou cobertura de testes real. A coleta determinística de campos confirmados é deliberadamente conservadora: não confia na extração do LLM; complete significa somente que campos configurados receberam texto não vazio. A reescrita ainda pode desviar da intenção.
+- Os scripts 3 e 4 demonstram, respectivamente, geração de textos auxiliares com modelo e ranking lexical sintético. Nenhum reproduz os pipelines completos dos artigos. Não há execução de PR, autorização de ferramentas ou retrieval real nestes exemplos.
+- Teste offline, na raiz do capítulo: `python test_enrichment_guards.py` (Python 3.13.5, Pydantic 2.13.5 no ambiente testado). LangChain e modelo são substituídos por doubles; não há chamadas externas. Ver [registro factual](../docs/factual-review-enriched-prompt.md).

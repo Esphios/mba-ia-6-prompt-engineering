@@ -265,3 +265,19 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 17:57 Provavelmente, muitas dessas perguntas aqui, essas entidades, já vão vir mais prontas para ele gerar a minha pergunta final. Então, isso aí é uma coisa interessante, porque você não precisa começar do zero. Quando isso roda no seu sistema,
 18:13 Você vai conseguir pegar as entidades, você vai entender aquele contexto e vai trazer ou perguntar somente informações que você acha interessante, ou você reformula a pergunta de uma forma mais bonitinha, gramaticalmente correta, escrito certinho, com as informações que você conseguiu pegar do usuário final. Então, está aqui mais um exemplo bem simples de como você pode utilizar.
 18:38 Fechou, galera? Então, era isso que eu queria trazer. Esse capítulo é importante. Não tem como a gente falar de prompt sem falar de enriquecimento de query e também de melhoramento das respostas e tudo mais. Fechou? Então, é isso aí, meu povo. Até mais!
+
+
+## Notas de auditoria (2026-12-07)
+
+## Revisão factual e limites de execução (2026-12-07)
+
+- Preserve a intenção original. Não transforme uma pergunta sobre Python em Go/REST/CRUD sem confirmação; os exemplos de PR, repositório e branch são fictícios e só entram após confirmação. Personalização depende de contexto autorizado, atualizado e relevante, não implica treinamento do modelo.
+- Query2doc (Wang et al.) avalia expansão em retrieval esparso e denso. O artigo usa pseudo-documentos e exemplos few-shot; o mini-documento neutro deste capítulo é uma escolha didática. BM25 pondera frequência de termos, raridade e normalização de comprimento; não é mera contagem.
+- HyDE (Gao et al.) gera documentos hipotéticos, representa-os com encoder e recupera documentos reais próximos; concatenar obrigatoriamente a pergunta original não é definição do método. Zero-shot refere-se à recuperação sem treinamento supervisionado de relevância para a tarefa-alvo, não à ausência de modelos treinados.
+- ITER-RETGEN (Shao et al.) alterna recuperação e geração; marcadores [MISSING: ...] e quatro prompts são uma adaptação local. A versão narrada do LangChain é explicitamente indicada como desatualizada na própria aula. Não reutilize como fato nem interprete a substituição do marcador como validação.
+- Nenhum documento recuperado é automaticamente verdadeiro. Verifique fonte, data, permissões, relevância e conflitos; texto hipotético não é evidência. Cache de respostas e reescritas precisa respeitar tenant, permissões, versão e expiração.
+- No baseline, o modelo configurado é gpt-4o-mini, não uma designação genérica GPT-4.0. A razão de caracteres do rascunho pela pergunta não mede tokens, ganho sobre a resposta baseline ou qualidade. Temperatura não garante criatividade.
+- O limite de iterações é explícito; target_completeness permanece apenas por compatibilidade, sem medir completude. Piora no número de marcadores também conta como ausência de progresso. A saída permanece não verificada mesmo sem marcadores.
+- O código de enriquecimento valida estrutura, não semântica, identidade, autorização ou cobertura de testes real. A coleta determinística de campos confirmados é deliberadamente conservadora: não confia na extração do LLM; complete significa somente que campos configurados receberam texto não vazio. A reescrita ainda pode desviar da intenção.
+- Os scripts 3 e 4 demonstram, respectivamente, geração de textos auxiliares com modelo e ranking lexical sintético. Nenhum reproduz os pipelines completos dos artigos. Não há execução de PR, autorização de ferramentas ou retrieval real nestes exemplos.
+- Teste offline, na raiz do capítulo: `python test_enrichment_guards.py` (Python 3.13.5, Pydantic 2.13.5 no ambiente testado). LangChain e modelo são substituídos por doubles; não há chamadas externas. Ver [registro factual](../docs/factual-review-enriched-prompt.md).

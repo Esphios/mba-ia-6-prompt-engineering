@@ -31,7 +31,7 @@ draft_prompt = PromptTemplate(
         "- Future roadmap and upcoming features\n\n"
         "Be thorough in identifying what specific information would make the answer complete.\n"
         "Start with a basic overview but mark MANY specific details as missing.\n\n"
-        "Do not generate more than 5 MISSING Markers."
+        "Do not generate more than 5 MISSING Markers.\n"
         "Question: {question}\n\n"
         "Answer:"
     ),
@@ -43,9 +43,9 @@ query_prompt = PromptTemplate(
     template=(
         "You received the following draft with gaps:\n{draft}\n\n"
         "For each [MISSING: ...] marker, provide information to fill that gap.\n"
-        "Format each as: 'For [MISSING: topic]: provide the actual information'\n"
-        "Be specific and provide real data when possible.\n"
-        "Example: 'For [MISSING: version numbers]: LangChain is at version 0.1.0, LangGraph at 0.2.0'\n"
+        "Format each as: 'For [MISSING: topic]: provide an explicitly unverified suggestion or mark unknown'\n"
+        "Do not invent facts, dates or versions; no external retrieval is available.\n"
+        "Example: 'For [MISSING: version numbers]: requires an authoritative source'\n"
         "List information for each gap, maximum 5 items."
     ),
 )
@@ -58,16 +58,16 @@ fill_prompt = PromptTemplate(
         "Current draft (iteration {iteration}):\n{draft}\n\n"
         "Information to help fill the gaps:\n{queries}\n\n"
         "CRITICAL INSTRUCTIONS:\n"
-        "1. You MUST replace AT LEAST 1-2 [MISSING: ...] markers with concrete information\n"
-        "2. ACTUALLY REPLACE the text '[MISSING: xyz]' with real content - don't keep the marker\n"
-        "3. Use the information above to guide what content to add\n"
+        "1. Replace a marker only when sufficient evidence is available; otherwise retain it\n"
+        "2. When evidence supports a replacement, replace the marker with the supported content\n"
+        "3. Treat model-generated suggestions above as unverified, not as evidence\n"
         "4. Do NOT add any new [MISSING:] markers - only fill or keep existing ones\n"
         "5. If you cannot fill a gap with certainty, keep it as [MISSING: ...]\n\n"
-        "Example of what to do:\n"
-        "- WRONG: '[MISSING: version numbers and release dates]' (keeping the marker)\n"
-        "- RIGHT: 'LangChain version 0.1.0 was released in January 2024' (replacing with content)\n\n"
-        "Important: This is iteration {iteration}. You MUST make progress by filling gaps.\n\n"
-        "Rewrite the ENTIRE answer with the [MISSING:] markers replaced:"
+        "Example of preserving uncertainty:\n"
+        "- Do not remove a marker merely to reduce its count.\n"
+        "- Keep [MISSING: version numbers and release dates] without a reliable source.\n\n"
+        "Important: This is iteration {iteration}. Do not force progress or fabricate evidence.\n\n"
+        "Rewrite the ENTIRE answer, retaining unresolved markers:"
     ),
 )
 
@@ -97,17 +97,20 @@ expansion_chain = expansion_prompt | llm | StrOutputParser()
 
 def iter_retgen_multi(question: str, max_iters: int = 10, target_completeness: float = 0.95):
     """
-    Perform iterative retrieval and generation with multiple natural rounds.
-    Continues until all gaps are filled or max iterations reached.
+    Demonstrate bounded iterative draft refinement without external retrieval.
+    Marker counts do not measure factual accuracy or semantic completeness.
 
     Args:
         question: The question to answer
         max_iters: Maximum number of iterations to refine the answer
-        target_completeness: Target completeness (0-1), stops when achieved
+        target_completeness: Legacy compatibility argument; unused, not a completeness threshold
 
     Returns:
-        The final refined answer
+        The unverified refined draft
     """
+
+    if type(max_iters) is not int or max_iters < 1:
+        raise ValueError("max_iters must be a positive integer")
 
     # Generate initial draft with many gaps
     draft = draft_chain.invoke({"question": question})
@@ -128,7 +131,7 @@ def iter_retgen_multi(question: str, max_iters: int = 10, target_completeness: f
 
         # Check if we've reached completion
         if current_gaps == 0:
-            print("\n All gaps filled!")
+            print("\n No explicit gap markers remain; factual accuracy unverified.")
 
             # Only expand in early iterations, not indefinitely
             if iteration < 2:  # Only expand in first couple iterations
@@ -137,13 +140,13 @@ def iter_retgen_multi(question: str, max_iters: int = 10, target_completeness: f
                 current_gaps = draft.count("[MISSING:")
 
                 if current_gaps == 0:
-                    print(" Answer is comprehensive and complete!")
+                    print(" No new gap markers; completeness and accuracy unverified.")
                     break
                 else:
                     print(f" Identified {current_gaps} new areas for expansion")
                     consecutive_no_progress = 0  # Reset counter
             else:
-                print("✅ Answer is complete after multiple refinements!")
+                print("Stopping with no explicit gap markers; factual accuracy unverified.")
                 break  # Stop after filling all gaps in later iterations
 
         print(f"\n{'='*60}")
@@ -151,9 +154,9 @@ def iter_retgen_multi(question: str, max_iters: int = 10, target_completeness: f
         print(f" Current gaps to address: {current_gaps}")
         print('='*60)
 
-        # Generate queries for missing information
+        # Generate unverified suggestions for missing information
         queries = query_chain.invoke({"draft": draft})
-        print("\n=== Generated Queries ===")
+        print("\n=== Unverified Model Suggestions ===")
         queries_list = queries.split('\n')
         for i, query in enumerate(queries_list[:10], 1):  # Show max 10 queries
             if query.strip():
@@ -179,7 +182,7 @@ def iter_retgen_multi(question: str, max_iters: int = 10, target_completeness: f
         print(f"\nProgress: Filled {filled} gaps, {new_gaps} remaining")
 
         # Check if we're making progress
-        if filled == 0:
+        if filled <= 0:
             consecutive_no_progress += 1
             if consecutive_no_progress >= 3:
                 print("\nNo progress in 3 consecutive iterations. Stopping.")
@@ -188,7 +191,7 @@ def iter_retgen_multi(question: str, max_iters: int = 10, target_completeness: f
             consecutive_no_progress = 0
 
     print(f"\n{'='*60}")
-    print(f" REFINEMENT COMPLETE after {actual_iterations} iterations")
+    print(f" REFINEMENT STOPPED after {actual_iterations} iterations")
     print(f"{'='*60}")
 
     return draft
@@ -209,7 +212,7 @@ if __name__ == "__main__":
     final_answer = iter_retgen_multi(demonstration_question, max_iters=10)
 
     print("\n" + "="*60)
-    print("FINAL COMPLETE ANSWER:")
+    print("FINAL UNVERIFIED DRAFT:")
     print("="*60)
     print(final_answer)
 
@@ -221,5 +224,5 @@ if __name__ == "__main__":
     print("\n" + "="*60)
     print(f"FINAL STATISTICS:")
     print(f"   - Remaining gaps: {final_gaps}")
-    print(f"   - Answer expansion: {final_length / initial_length:.1f}x original question length")
+    print(f"   - Draft/question character ratio: {final_length / initial_length:.1f}x original question length")
     print("="*60)

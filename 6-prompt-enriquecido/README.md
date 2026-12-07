@@ -50,3 +50,7 @@ Este capítulo mostra que parte do ganho de qualidade em sistemas com LLM não v
 ## Experimento offline adicional
 
 Execute `python 6-prompt-enriquecido/4-retrieval-comparison.py` na raiz do módulo. Compare recall@1 antes e depois de expansão controlada; cinco testes, sem dependências ou credenciais. Corpus sintético e sobreposição lexical, não uma implementação dos métodos de pesquisa.
+
+## Validação offline
+
+Na pasta do capítulo, execute `python test_enrichment_guards.py`. Requer Pydantic v2; doubles substituem LangChain e modelo. Os scripts reais com LLM dependem das credenciais e das dependências do ambiente. Confirmação de campos não equivale a revisão da PR.

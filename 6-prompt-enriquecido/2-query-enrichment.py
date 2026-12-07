@@ -1,7 +1,7 @@
 import json
 from dataclasses import dataclass
 from typing import List, Dict, Any, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 try:
     from dotenv import load_dotenv
 except ImportError:
@@ -9,7 +9,7 @@ except ImportError:
         return False
 from langchain.chat_models import init_chat_model
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
+from langchain_core.output_parsers import StrOutputParser
 
 # Load environment variables
 load_dotenv()
@@ -38,11 +38,33 @@ class EnrichmentConfig:
                 {"field": "test_requirements", "question": "What are the test requirements?"},
             ]
 
+        if type(self.max_rounds) is not int or self.max_rounds < 1:
+            raise ValueError("max_rounds must be a positive integer")
+        fields = set()
+        if not isinstance(self.required_information, list):
+            raise ValueError("required_information must be a list")
+        for item in self.required_information:
+            if not isinstance(item, dict) or any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("field", "question")):
+                raise ValueError("Each requirement needs a field and question")
+            if item["field"] in fields:
+                raise ValueError("Duplicate requirement field")
+            fields.add(item["field"])
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON key")
+        result[key] = value
+    return result
+
 
 # ========= Models =========
 
 class EnrichedQuery(BaseModel):
     """Structure for enriched query output"""
+    model_config = ConfigDict(strict=True, extra="forbid")
     is_complex: bool = Field(description="Whether the query is complex")
     sub_queries: List[str] = Field(description="Breakdown into specific tasks")
     clarifications: List[str] = Field(description="Questions needing clarification")
@@ -75,15 +97,7 @@ class QueryEnricher:
 
 Your task is to identify missing information and generate clarifying questions.
 
-CRITICAL: You MUST ask for ALL 6 required pieces of information. Do NOT stop early.
-
-Required information (ALL must be explicitly provided):
-1. PR ID
-2. Repository name
-3. Branch name
-4. Specific concerns
-5. Style guide
-6. Test requirements
+Suggest clarifications for the configured requirements below; do not invent answers.
 
 Output STRICT JSON with this structure:
 {{{{
@@ -96,17 +110,16 @@ Output STRICT JSON with this structure:
 Rules:
 - clarifications: MUST include questions for ANY of these that are NOT explicitly mentioned in the query:
 {questions_text}
-  IMPORTANT: Keep the clarifications list populated until ALL 6 items above are provided.
-  Even if you have PR ID, repository, and branch, you MUST still ask for concerns, style guide, and test requirements.
+  The application independently tracks explicitly confirmed fields.
 - sub_queries: Break down the request into specific tasks
 - entities: Extract ONLY the information that was actually provided
 - is_complex: true if multiple sub-tasks are needed
 
-NEVER set clarifications to empty [] unless ALL 6 required items are explicitly present in the query."""),
+Return suggestions only; do not claim completion or authorization."""),
             ("user", "{question}")
         ])
 
-        parser = JsonOutputParser(pydantic_object=EnrichedQuery)
+        parser = StrOutputParser()
         return enrichment_prompt | self.llm | parser
 
     def _create_rewrite_chain(self):
@@ -121,15 +134,11 @@ NEVER set clarifications to empty [] unless ALL 6 required items are explicitly 
     def enrich(self, query: str) -> Dict[str, Any]:
         """Enrich a query with clarifications"""
         try:
-            return self.enrichment_chain.invoke({"question": query})
-        except Exception as e:
-            print(f"Error during enrichment: {e}")
-            return {
-                "is_complex": False,
-                "sub_queries": [],
-                "clarifications": ["Error processing query"],
-                "entities": []
-            }
+            raw = self.enrichment_chain.invoke({"question": query})
+            parsed = json.loads(raw, object_pairs_hook=unique_object)
+            return EnrichedQuery.model_validate(parsed).model_dump()
+        except Exception as exc:
+            raise ValueError("Invalid enrichment response; no completion inferred") from exc
 
     def generate_natural_question(self, original: str, context: List[str]) -> str:
         """Generate natural language version of enriched query"""
@@ -144,7 +153,7 @@ NEVER set clarifications to empty [] unless ALL 6 required items are explicitly 
                 "context": context_text
             })
         except Exception as e:
-            print(f"Error generating natural question: {e}")
+            print("Could not generate rewrite; preserving original and confirmed context.")
             # Fallback: return concatenated version
             return f"{original} | " + " | ".join(context)
 
@@ -165,17 +174,14 @@ class EnrichmentSession:
         print(f"\n=== Round {self.round_num}: Enrichment Output ===")
         print(json.dumps(enriched, indent=2, ensure_ascii=False))
 
-    def _collect_answers(self, clarifications: List[str]) -> List[str]:
-        """Collect answers from user for clarifications"""
-        print("\nPlease provide answers for the following clarifications:")
-        print("(Press Enter to skip any question)")
-
-        answers = []
-        for clarification in clarifications:
-            answer = input(f"  {clarification}: ").strip()
+    def _collect_answers(self, requirements: List[Dict[str, str]]) -> Dict[str, str]:
+        """Confirm configured fields independently of model suggestions."""
+        print("\nConfirm these fields, even if mentioned in the original request (Enter to skip):")
+        answers = {}
+        for requirement in requirements:
+            answer = input(f"  {requirement['question']}: ").strip()
             if answer:
-                answers.append(f"{clarification}: {answer}")
-
+                answers[requirement['field']] = answer
         return answers
 
     def _show_progress(self, new_answers: List[str]):
@@ -194,39 +200,28 @@ class EnrichmentSession:
         print(f"\nInitial question: '{initial_question}'")
         print("="*60)
 
-        # Build the current query
-        current_query = initial_question
-        enriched = self.enricher.enrich(current_query)
-
+        requirements = self.enricher.config.required_information or []
+        confirmed = {}
+        enriched = self.enricher.enrich(initial_question)
         while self.round_num < self.enricher.config.max_rounds:
             self.round_num += 1
             self._display_enrichment(enriched)
-
-            # Check if we have clarifications
-            clarifications = enriched.get("clarifications", [])
-            if not clarifications:
-                print("\n>>> All required information has been provided!")
+            missing = [r for r in requirements if r["field"] not in confirmed]
+            if not missing:
+                break
+            new_answers = self._collect_answers(missing)
+            if new_answers:
+                confirmed.update(new_answers)
+                self.provided_information = [f"{field}: {value}" for field, value in confirmed.items()]
+                self._show_progress(self.provided_information)
+                enriched = self.enricher.enrich(initial_question + " | " + " | ".join(self.provided_information))
+            elif input("Continue with remaining clarifications? (yes/no): ").strip().lower() not in ('yes', 'y'):
                 break
 
-            # Collect answers
-            new_answers = self._collect_answers(clarifications)
-
-            if new_answers:
-                # Update information and query
-                self.provided_information.extend(new_answers)
-                current_query = self.initial_question + " | " + " | ".join(self.provided_information)
-
-                self._show_progress(new_answers)
-
-                # Re-enrich with updated information
-                enriched = self.enricher.enrich(current_query)
-            else:
-                # No new information provided
-                print("\n>>> No additional information provided in this round.")
-                user_continue = input("Continue with remaining clarifications? (yes/no): ").strip().lower()
-                if user_continue not in ['yes', 'y']:
-                    print(">>> Stopping enrichment with partial information.")
-                    break
+        missing_fields = [r["field"] for r in requirements if r["field"] not in confirmed]
+        enriched = dict(enriched, confirmed_fields=confirmed, missing_fields=missing_fields,
+                        status="partial" if missing_fields else "complete")
+        print("\nConfigured field confirmation:", enriched["status"], "(not factual verification or authorization)")
 
         # Show final results
         print("\n=== Final Enriched Query (JSON) ===")
@@ -238,7 +233,7 @@ class EnrichmentSession:
             self.provided_information
         )
 
-        print("\n=== Final Enriched Question ===")
+        print("\n=== Suggested Rewrite (verify against confirmed fields) ===")
         print(natural_question)
 
         return natural_question, enriched
@@ -274,6 +269,9 @@ class QueryEnrichmentApp:
                 print("No question provided.")
                 return None, None
 
+        except ValueError:
+            print("Enrichment failed; no completed result.")
+            return None, None
         except (EOFError, KeyboardInterrupt):
             print("\n\nProgram interrupted.")
             return None, None
