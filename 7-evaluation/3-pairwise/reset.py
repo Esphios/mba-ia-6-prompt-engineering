@@ -1,39 +1,14 @@
-from langsmith import Client
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
+"""Dry-run by default; explicit name and UUID required for deletion."""
+from pathlib import Path
+import sys
 
-load_dotenv()
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from shared.reset import run_reset
 
 DATASET_NAME = "pairwise_initial_comparison"
-PROMPT_A_ID = "pairwise_comparison_security"
-PROMPT_B_ID = "pairwise_comparison_performance"
-
-def reset():
-    client = Client()
-
-    # Deletar dataset
-    try:
-        client.delete_dataset(dataset_name=DATASET_NAME)
-        print(f" Dataset deletado: {DATASET_NAME}")
-    except Exception as e:
-        print(f"  Dataset não encontrado: {DATASET_NAME}")
-
-    # Deletar prompts
-    try:
-        client.delete_prompt(PROMPT_A_ID)
-        print(f" Prompt deletado: {PROMPT_A_ID}")
-    except Exception as e:
-        print(f"  Prompt não encontrado: {PROMPT_A_ID}")
-
-    try:
-        client.delete_prompt(PROMPT_B_ID)
-        print(f" Prompt deletado: {PROMPT_B_ID}")
-    except Exception as e:
-        print(f"  Prompt não encontrado: {PROMPT_B_ID}")
 
 if __name__ == "__main__":
-    print("  Limpando recursos do Experimento 1...")
-    reset()
+    run_reset(DATASET_NAME)

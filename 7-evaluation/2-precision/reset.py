@@ -1,18 +1,14 @@
-try:
-    from dotenv import load_dotenv
-except ImportError:
-    def load_dotenv(*_args, **_kwargs) -> bool:
-        return False
-load_dotenv()
+"""Dry-run by default; explicit name and UUID required for deletion."""
+from pathlib import Path
+import sys
 
-from langsmith import Client
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from shared.reset import run_reset
 
 DATASET_NAME = "evaluation_precision_dataset"
-client = Client()
 
-try:
-    dataset = client.read_dataset(dataset_name=DATASET_NAME)
-    client.delete_dataset(dataset_id=dataset.id)
-    print(f"Dataset deletado: {DATASET_NAME}")
-except Exception as e:
-    print(f"Dataset nao encontrado ou ja deletado: {DATASET_NAME}")
+if __name__ == "__main__":
+    run_reset(DATASET_NAME)

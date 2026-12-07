@@ -1,0 +1,9 @@
+# Reset de datasets: contrato de segurança
+
+Base: ad548fa306c9632ca6f1091a0024d56bd9b10781. Os quatro resets LangSmith anteriores podiam deletar imediatamente; três capturavam falhas amplas como inexistência, o pairwise também deletava prompts. Decisão editorial: dry-run padrão, sem SDK ou credenciais, importação sem efeito remoto; autorização explícita por --execute, nome exato e UUID previamente verificado na conta correta. Conferir backup e dependências antes de autorizar; não usar reset para contornar create-only. O programa consulta por nome, verifica identidade e deleta somente por UUID. Nenhuma exclusão de prompts. Falhas de consulta ou exclusão propagam; timeout pode representar efeito incerto e requer inspeção antes de qualquer repetição. Não há garantia de atomicidade, identidade do tenant, autorização real ou recuperação.
+
+Fonte primária: [LangSmith client 0.4.32](https://github.com/langchain-ai/langsmith-sdk/blob/v0.4.32/python/langsmith/client.py), read_dataset, delete_dataset, delete_prompt. O contrato de nome/UUID é proteção local adicional.
+
+## Evidência
+
+Python 3.13.5, unittest, execução dos quatro entrypoints reais via runpy com SDK/dotenv simulados. Baseline dos quatro blobs exatos a69015605f64a3fb094468c96ae32d6de7a3c19b, 996968adf54a872576cf461c8fc9885b9f8ae765, c393d7a156334569cabc0260c754d68b5ede1b45, c52797166e1a036bc54655773c340fa2a3a44630: 0/10 métodos passam (19 falhas incluindo subtests). Candidato 10/10. Hashes locais: helper b801a6bccf5a098adb07263e68f0db953bd4bda5, suíte b4e7657f89e4520834f27a963cbc7c79d8267643. Entry points cf49b12393cf4ba3dee2c87d62c90105505508f6, f4756ea50286ef85620dcc3b92281c5d2f400a56, ecd337faa665bd20e71fbf139442e4bbc4a4766d, ee4d3516680a0053ed794a0843eedcba748add91 (ordem 1–4). Sem chamadas reais, sem credenciais, sem avaliação independente. Execute python 7-evaluation/test_reset.py na raiz para reproduzir offline.

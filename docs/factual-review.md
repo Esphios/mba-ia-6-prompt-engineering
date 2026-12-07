@@ -65,3 +65,7 @@ Regressão de batch prompting: Python 3.13.5, teste `python 2-conceitos-importan
 ## Incremento: segurança de upload
 
 [Contrato e evidência](factual-review-dataset-upload.md): 22/22 regressões offline, pré-validação e criação sem substituição automática. Concorrência, falhas parciais, reset e integração permanecem pendentes.
+
+## Incremento: proteção de reset
+
+[Contrato e evidência](factual-review-dataset-reset.md): 10/10 testes offline; dry-run padrão, confirmação nome/UUID, nenhum prompt deletado implicitamente. Integração e recuperação pendentes.

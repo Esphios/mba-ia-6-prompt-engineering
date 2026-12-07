@@ -265,3 +265,7 @@ python run.py
 ## Upload seguro de datasets
 
 Os helpers compartilhados agora recusam nomes existentes; valide o JSONL integralmente antes de chamadas remotas. Não use reset para contornar a proteção. Para nova versão, use nome novo e alinhe o consumidor. Falhas parciais exigem reconciliação; não há garantia transacional ou de concorrência. Teste offline: `python 7-evaluation/test_datasets.py` na raiz. [Contrato e evidência](../docs/factual-review-dataset-upload.md).
+
+## Reset: proteção explícita
+
+Os quatro scripts reset.py agora exibem dry-run sem SDK/credenciais por padrão. Para excluir, verifique conta, backup, dependências e UUID, depois autorize explicitamente com --execute, --confirm-dataset (nome exato) e --expected-id (UUID verificado). O reset não remove prompts e não deve ser usado para contornar a política create-only. [Contrato e testes](../docs/factual-review-dataset-reset.md).
