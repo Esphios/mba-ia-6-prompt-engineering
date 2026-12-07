@@ -6,7 +6,7 @@ Este diretório contém exemplos progressivos de evaluators do LangSmith, organi
 
 1. **`1-format-eval.py`** - Validação determinística (JSON)
 2. **`2-criteria-binary-eval.py`** - Avaliação binária LLM (0/1)
-3. **`3-criteria-score-eval.py`** - Avaliação contínua LLM (0.0-1.0)
+3. **`3-criteria-score-eval.py`** - Avaliação contínua LLM (0.1–1.0 (normalizado por 10))
 4. **`4-correctness-eval.py`** - Avaliação com referência
 5. **`5-additional-criteria.py`** - Critérios customizados
 6. **`6-embedding-distance-eval.py`** - Similaridade semântica
@@ -19,7 +19,7 @@ Este diretório contém exemplos progressivos de evaluators do LangSmith, organi
 
 **Características:**
 - Rápidos e baratos
-- Reproduzíveis (sempre mesmo resultado)
+- Reproduzíveis com entradas, implementação e dependências fixas; embeddings dependem do modelo
 - Objetivos
 
 **Exemplos:**
@@ -40,7 +40,7 @@ Usam LLM para julgar a qualidade do output.
 | Tipo | Retorno | Quando Usar | Exemplo |
 |------|---------|-------------|---------|
 | **`criteria`** | 0 ou 1 | Pass/fail simples | "É conciso?" → Sim(1) ou Não(0) |
-| **`score_string`** | 0.0 - 1.0 | Avaliação nuançada | "Quão conciso?" → 0.75 |
+| **`score_string`** | 0.1 - 1.0 (notas 1–10 divididas por 10) | Avaliação nuançada | "Quão conciso?" → 0.75 |
 
 **Arquivo:**
 - `2-criteria-binary-eval.py` - Binary (0/1)
@@ -163,7 +163,7 @@ LangChainStringEvaluator(
 | Evaluator | Tipo | LLM? | Reference? | Retorno | Exemplo de Uso |
 |-----------|------|------|-----------|---------|----------------|
 | `json_validity` | Determinístico | Não | Não | 0 ou 1 | JSON válido? |
-| `embedding_distance` | Determinístico | Não | Sim | 0.0-1.0+ | Similaridade semântica |
+| `embedding_distance` | Determinístico | Não | Sim | 0–2 (distância cosseno; menor é mais próximo) | Similaridade semântica |
 | `criteria` | LLM Binary | Sim | Não | 0 ou 1 | É conciso? |
 | `labeled_criteria` | LLM Binary | Sim | Sim | 0 ou 1 | Está correto? |
 | `score_string` | LLM Continuous | Sim | Não | 0.0-1.0 | Quão útil? |
@@ -238,9 +238,9 @@ LangChainStringEvaluator(
 ## Dicas de Performance
 
 1. **Determinísticos são mais rápidos**: Use quando possível (json_validity, embedding_distance)
-2. **Binary é mais rápido que Continuous**: criteria é mais rápido que score_string
+2. **Binary vs score**: medir latência no modelo e configuração escolhidos
 3. **Rode em paralelo**: Use `max_concurrency=2` ou mais
-4. **Cache com embeddings**: embedding_distance é rápido após primeiro embedding
+4. **Cache com embeddings**: só reduz chamadas se configurado; medir custo e latência
 
 ---
 
@@ -306,3 +306,7 @@ python 6-embedding-distance-eval.py
 - **LangSmith Docs**: https://docs.smith.langchain.com/
 - **LangChain Evaluators**: https://python.langchain.com/docs/guides/productionization/evaluation/
 - **Material principal do capítulo**: `../prompt-evaluation.md`
+
+## Segurança e regressão offline
+
+O upload compartilhado pode apagar exemplos remotos antes de validar todos os registros. Não execute upload/reset em dataset existente sem revisar a política de substituição e backup. O validador customizado exige texto JSON estrito, campos declarados e linha inteira não negativa; passar não demonstra correção factual. Execute `python test_format_eval.py` nesta pasta sem credenciais. Veja [registro factual](../../docs/factual-review-evaluation-basica.md).

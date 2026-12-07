@@ -43,14 +43,16 @@ json_eval = create_run_evaluator(
 # JSON schema validator
 EXPECTED_SCHEMA = {
     "type": "object",
+    "additionalProperties": False,
     "properties": {
         "findings": {
             "type": "array",
             "items": {
                 "type": "object",
+                "additionalProperties": False,
                 "properties": {
                     "type": {"type": "string"},
-                    "line": {"type": "number"},
+                    "line": {"type": "integer", "minimum": 0},
                     "description": {"type": "string"},
                     "severity": {"type": "string"}
                 },
@@ -63,15 +65,30 @@ EXPECTED_SCHEMA = {
 }
 
 
+def _reject_constant(value):
+    raise ValueError(f"Non-standard JSON constant: {value}")
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
 def validate_schema(run: Run, example: Optional[Example]) -> dict:
     """Validate JSON against expected schema."""
     try:
         outputs = run.outputs or {}
         output = outputs.get("output", "")
-        data = json.loads(output)
+        if not isinstance(output, str):
+            raise ValueError("Expected JSON text")
+        data = json.loads(output, parse_constant=_reject_constant, object_pairs_hook=_unique_object)
         jsonschema.validate(instance=data, schema=EXPECTED_SCHEMA)
         return {"score": 1.0, "comment": "Valid schema"}
-    except json.JSONDecodeError as e:
+    except ValueError as e:
         return {"score": 0.0, "comment": f"Invalid JSON: {str(e)}"}
     except jsonschema.ValidationError as e:
         return {"score": 0.0, "comment": f"Invalid schema: {e.message}"}

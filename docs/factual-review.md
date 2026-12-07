@@ -57,3 +57,7 @@ Regressão de batch prompting: Python 3.13.5, teste `python 2-conceitos-importan
 ## Incremento: evaluation comparativa
 
 [Registro detalhado](factual-review-evaluation-comparativa.md): 14 proposições em 12 seções, correção efetiva do helper e rubrica; 19/19 regressões offline. Não é revisão integral ou integração LangSmith.
+
+## Incremento: fundamentos de evaluation
+
+[Registro detalhado](factual-review-evaluation-basica.md): revisão direcionada, 18/18 regressões offline de schema; integração, upload seguro e dependências fixadas pendentes.
