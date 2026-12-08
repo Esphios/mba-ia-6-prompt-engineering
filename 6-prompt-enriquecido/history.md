@@ -86,3 +86,7 @@ A documentação foi normalizada para seguir o padrão do restante do curso:
 ## Revisão factual de 2026-12-07
 
 Preservada a transcrição original e corrigida a distinção entre métodos publicados e exemplos. Removida a declaração de completude não verificada, preservadas as lacunas sem fonte e explicitado o argumento legado. Confirmações por campo agora são determinísticas; erro de parsing não é convertido em pergunta. Ver registro factual e testes offline.
+
+## Correção de regressão didática em 2026-12-08
+
+A revisão factual anterior restringia preenchimento a evidências, mas não oferecia recuperação. Foi introduzida busca lexical de notas locais com fontes e seleção por ID para preservar o caminho positivo sem inventar evidência. O enriquecimento interativo volta a usar as perguntas contextuais propostas pelo modelo para campos configurados, com fallback e confirmação explícita. Foram registrados testes positivos e negativos antes da implementação; 17 testes offline passaram após a correção. A validação com o provedor e a avaliação independente permanecem pendentes. Não houve alteração da transcrição original.

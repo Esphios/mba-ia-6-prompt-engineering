@@ -10,8 +10,8 @@ Este capítulo trata de enriquecimento de query e expansão iterativa de respost
 | `6. Transcript - Query reformulation e prompt enrichment.md` | transcrição preservada para consulta e auditoria |
 | `history.md` | memória editorial, divergências corrigidas e contexto removido |
 | `0-No-expansion.py` | baseline sem enriquecimento |
-| `1-ITER_RETGEN.py` | expansão iterativa de resposta |
-| `2-query-enrichment.py` | enriquecimento interativo da pergunta |
+| `1-ITER_RETGEN.py` | expansão iterativa com recuperação lexical de notas locais |
+| `2-query-enrichment.py` | enriquecimento interativo com perguntas contextuais e confirmação de campos |
 | `3-query2doc-vs-hyde.py` | comparação prática entre Query2Doc e HyDE |
 | `AGENTS.md` | orientações curtas para agentes |
 
@@ -53,4 +53,6 @@ Execute `python 6-prompt-enriquecido/4-retrieval-comparison.py` na raiz do módu
 
 ## Validação offline
 
-Na pasta do capítulo, execute `python test_enrichment_guards.py`. Requer Pydantic v2; doubles substituem LangChain e modelo. Os scripts reais com LLM dependem das credenciais e das dependências do ambiente. Confirmação de campos não equivale a revisão da PR.
+Na pasta do capítulo, execute `python -m unittest -v test_iter_retgen_teaching test_enrichment_guards`. Requer Pydantic v2; doubles substituem LangChain e modelo. Os scripts reais com LLM dependem das credenciais e das dependências do ambiente. Confirmação de campos não equivale a revisão da PR.
+
+O ITER-RETGEN didático usa um corpus local de notas com fontes oficiais, não busca web nem embeddings. Observe as consultas, fontes recuperadas e a redução de lacunas cobertas. Sem fonte selecionada, a lacuna permanece. O teste offline comprova o fluxo controlado, não a qualidade das respostas ao vivo.

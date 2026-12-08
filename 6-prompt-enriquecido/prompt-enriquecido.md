@@ -21,7 +21,7 @@ Em termos práticos, o capítulo mostra duas linhas de trabalho:
 | Arquivo | Papel no capítulo | Observações |
 | --- | --- | --- |
 | `0-No-expansion.py` | Linha de base sem enriquecimento | Faz uma única chamada ao LLM e imprime a resposta. |
-| `1-ITER_RETGEN.py` | Expansão iterativa de resposta | Usa marcadores `[MISSING: ...]`, gera gaps, preenche e expande. |
+| `1-ITER_RETGEN.py` | Expansão iterativa de resposta | Usa marcadores `[MISSING: ...]`, gera consultas, recupera notas de um corpus local, preenche lacunas e expande. |
 | `2-query-enrichment.py` | Enriquecimento interativo da pergunta | Coleta clarificações até formar uma query mais completa. |
 | `prompt-enriquecido.md` | Material de estudo | Resume teoria e conecta com os arquivos reais. |
 
@@ -128,18 +128,19 @@ Fluxo conceitual:
 flowchart TD
     A[Pergunta inicial] --> B[Draft com marcadores MISSING]
     B --> C[Gerar gaps ou perguntas]
-    C --> D[Obter informações]
+    C --> D[Recuperar notas do corpus]
     D --> E[Refinar draft]
     E --> F{Ainda há lacunas?}
     F -- Sim --> C
     F -- Não --> G[Resposta expandida]
 ```
 
-ITER-RETGEN pode ser entendido em quatro blocos didáticos:
+A adaptação didática usa quatro prompts e uma etapa de recuperação independente:
 
 - `Draft`: cria a primeira resposta com lacunas explícitas.
-- `Query`: transforma lacunas em itens de investigação.
-- `Fill`: preenche parte das lacunas com informações novas.
+- `Query`: transforma lacunas em consultas de busca.
+- `Retrieve`: busca notas por sobreposição lexical em um corpus local.
+- `Fill`: seleciona uma passagem recuperada e o código insere seu conteúdo e fonte na lacuna.
 - `Expansion`: adiciona novas lacunas quando o resultado ficou curto demais.
 
 ## Relação entre teoria e implementação atual
@@ -186,8 +187,8 @@ Este é o exemplo mais importante para expansão iterativa de resposta.
 O arquivo define quatro prompts:
 
 - `draft_prompt`: gera um rascunho inicial com até cinco marcadores `[MISSING: ...]`.
-- `query_prompt`: pede informações para preencher cada lacuna encontrada.
-- `fill_prompt`: reescreve o texto, preservando lacunas que não têm evidência suficiente.
+- `query_prompt`: gera uma consulta por lacuna, sem inventar respostas.
+- `fill_prompt`: seleciona uma passagem recuperada por ID; o código preenche uma lacuna distinta por rodada, preservando as demais.
 - `expansion_prompt`: pode adicionar lacunas quando os marcadores explícitos se esgotam; isso não comprova completude.
 
 Depois, o script cria uma chain para cada prompt e usa a função `iter_retgen_multi()` para controlar o loop.
@@ -199,22 +200,15 @@ O fluxo de `iter_retgen_multi(question, max_iters=10, target_completeness=0.95)`
 1. gerar um draft inicial;
 2. contar quantos marcadores `[MISSING:` existem;
 3. enquanto houver gaps ou espaço para expansão:
-4. gerar perguntas a partir do draft;
-5. preencher parte das lacunas;
-6. medir progresso;
-7. interromper se não houver avanço em três iterações seguidas.
+4. gerar consultas a partir do draft;
+5. recuperar notas de fonte do corpus local e apresentá-las ao modelo;
+6. selecionar uma passagem por ID e inserir seu texto e URL em uma lacuna;
+7. medir progresso;
+8. interromper se não houver avanço em três iterações seguidas ou ao atingir o limite.
 
 ### Ponto de atenção sobre a implementação atual
 
-Conceitualmente, ITER-RETGEN costuma alternar entre geração e recuperação de informação. No script atual, a etapa de recuperação não está integrada a uma fonte externa real. Em vez disso, o próprio LLM gera as informações usadas no preenchimento.
-
-Em outras palavras:
-
-- a teoria fala em retrieval;
-- o código atual demonstra a mecânica do loop;
-- mas há somente sugestões geradas pelo modelo, sem recuperação de documentos ou validação factual.
-
-Isso não invalida o exemplo. Apenas mostra que ele é uma simplificação didática, e não uma implementação completa de retrieval externo.
+O exemplo recupera notas de um corpus local pequeno sobre LangChain e LangGraph, com URLs de documentação oficial. A busca lexical é real; o corpus é estático, não uma consulta à web. O modelo cria consultas e escolhe IDs entre as passagens retornadas. O código insere o conteúdo recuperado sem permitir a fabricação de IDs. Sem passagem selecionada, a lacuna permanece. A seleção pode ser semanticamente inadequada e a prosa inicial continua não verificada. Trata-se de adaptação didática com preenchimento extrativo, não reprodução do algoritmo publicado nem verificação factual completa.
 
 Exemplo conceitual de evolução:
 
@@ -222,7 +216,7 @@ Exemplo conceitual de evolução:
 2. draft inicial: texto curto com marcadores como `[MISSING: diferenças de responsabilidade]`
 3. nova rodada: o sistema gera perguntas a partir dessas lacunas
 4. preenchimento: a resposta volta maior e mais específica
-5. expansão final: o texto deixa de ser só introdutório e passa a cobrir comparação, casos de uso e limitações
+5. expansão opcional: novas lacunas podem surgir; somente as cobertas pelo corpus podem ser preenchidas
 
 ### Observações úteis
 
@@ -263,7 +257,7 @@ São requisitos configuráveis do exemplo, não requisitos universais. O program
 
 1. o usuário entra com uma pergunta inicial;
 2. a saída textual do LLM é analisada por JSON estrito, rejeitando chaves duplicadas, e validada com Pydantic v2;
-3. a sessão coleta respostas do usuário;
+3. a sessão usa perguntas contextuais do modelo associadas a IDs de campos configurados; se a sugestão faltar ou for ambígua, usa a pergunta de configuração;
 4. a pergunta é reconstruída com o contexto acumulado;
 5. registra os campos confirmados, faltantes e status; a reescrita é uma sugestão que deve ser conferida com a intenção original.
 
@@ -322,7 +316,7 @@ Para executar os exemplos, você precisa de `OPENAI_API_KEY` disponível no ambi
 - Contexto adicional pode ajudar ou provocar desvio de consulta; compare qualidade, custo e latência ponta a ponta.
 - Nem todo enriquecimento precisa de LLM; regras e cache também podem resolver parte do problema.
 - O script `3-query2doc-vs-hyde.py` gera textos auxiliares, mas não executa recuperação léxica nem vetorial. A demonstração não estabelece ganho de recall.
-- `1-ITER_RETGEN.py` mostra o loop de refinamento, mas sem retrieval externo real.
+- `1-ITER_RETGEN.py` mostra o loop de refinamento com recuperação lexical local, sem busca externa ou vetorial.
 - `2-query-enrichment.py` mostra como transformar uma solicitação vaga em uma pergunta operacionalizável.
 
 Regra prática:
@@ -348,7 +342,11 @@ Compare pergunta original e texto auxiliar usando o mesmo corpus e conjunto de r
 - ITER-RETGEN (Shao et al.) alterna recuperação e geração; marcadores [MISSING: ...] e quatro prompts são uma adaptação local. A versão narrada do LangChain é explicitamente indicada como desatualizada na própria aula. Não reutilize como fato nem interprete a substituição do marcador como validação.
 - Nenhum documento recuperado é automaticamente verdadeiro. Verifique fonte, data, permissões, relevância e conflitos; texto hipotético não é evidência. Cache de respostas e reescritas precisa respeitar tenant, permissões, versão e expiração.
 - No baseline, o modelo configurado é gpt-4o-mini, não uma designação genérica GPT-4.0. A razão de caracteres do rascunho pela pergunta não mede tokens, ganho sobre a resposta baseline ou qualidade. Temperatura não garante criatividade.
-- O limite de iterações é explícito; target_completeness permanece apenas por compatibilidade, sem medir completude. Piora no número de marcadores também conta como ausência de progresso. A saída permanece não verificada mesmo sem marcadores.
+- O limite de iterações é explícito; target_completeness permanece apenas por compatibilidade, sem medir completude. O preenchimento não aceita novos marcadores; expansão é uma etapa separada e limitada. A saída permanece não verificada mesmo sem marcadores.
 - O código de enriquecimento valida estrutura, não semântica, identidade, autorização ou cobertura de testes real. A coleta determinística de campos confirmados é deliberadamente conservadora: não confia na extração do LLM; complete significa somente que campos configurados receberam texto não vazio. A reescrita ainda pode desviar da intenção.
-- Os scripts 3 e 4 demonstram, respectivamente, geração de textos auxiliares com modelo e ranking lexical sintético. Nenhum reproduz os pipelines completos dos artigos. Não há execução de PR, autorização de ferramentas ou retrieval real nestes exemplos.
-- Teste offline, na raiz do capítulo: `python test_enrichment_guards.py` (Python 3.13.5, Pydantic 2.13.5 no ambiente testado). LangChain e modelo são substituídos por doubles; não há chamadas externas. Ver [registro factual](../docs/factual-review-enriched-prompt.md).
+- Os scripts 3 e 4 demonstram, respectivamente, geração de textos auxiliares com modelo e ranking lexical sintético. Nenhum reproduz os pipelines completos dos artigos. Não há execução de PR nem autorização de ferramentas. O script 4 inclui recuperação lexical sobre corpus sintético.
+- Teste offline, na raiz do capítulo: `python -m unittest -v test_iter_retgen_teaching test_enrichment_guards` (Python 3.13.5, Pydantic 2.13.5 no ambiente testado). LangChain e modelo são substituídos por doubles; não há chamadas externas. Ver [registro factual](../docs/factual-review-enriched-prompt.md).
+
+## Correção de regressão didática (2026-12-08)
+
+O caminho positivo voltou a ser obrigatório: duas lacunas cobertas pelo corpus devem produzir duas rodadas com recuperação e preenchimento observáveis; lacunas desconhecidas e IDs inventados não são aceitos. As perguntas contextuais do modelo voltaram a influenciar a interação sem substituir a confirmação explícita. Em teste offline, 17 casos passaram com doubles de modelo e LangChain. Os quatro arquivos testados tiveram seus hashes Git conferidos com o branch remoto. A execução real com o provedor e a avaliação independente continuam pendentes.
