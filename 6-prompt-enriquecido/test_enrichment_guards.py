@@ -44,15 +44,16 @@ class RefinementTests(unittest.TestCase):
         self.g = self.fn.__globals__
         for n in ('draft_chain', 'query_chain', 'fill_chain', 'expansion_chain'):
             self.g[n] = Chain()
-        self.g['draft_chain'].answer = '[MISSING: a]'
-        self.g['query_chain'].answer = 'Unverified suggestion'
+        self.g['draft_chain'].answer = '[MISSING: langchain agents]'
+        self.g['query_chain'].answer = '{"langchain agents": "langchain agents"}'
         self.g['fill_chain'].answer = lambda d: d['draft'] + ' [MISSING: b]'
         self.g['expansion_chain'].answer = 'No markers'
 
-    def test_worsening_stops_after_three_rounds(self):
+    def test_invalid_rewrites_stop_after_three_rounds(self):
         with contextlib.redirect_stdout(io.StringIO()):
-            self.fn('question', max_iters=8)
+            answer = self.fn('question', max_iters=8)
         self.assertEqual(self.g['fill_chain'].calls, 3)
+        self.assertEqual(answer, '[MISSING: langchain agents]')
 
     def test_zero_markers_not_verified(self):
         self.g['draft_chain'].answer = 'False factual claim'
