@@ -1,6 +1,6 @@
 # Capítulo 1: Tipos de Prompts
 
-Este capítulo apresenta o conjunto base de técnicas de prompt engineering usado ao longo do restante do curso. A ideia central é simples: cada técnica aumenta o nível de controle sobre a resposta do modelo por um mecanismo diferente.
+Este capítulo apresenta o conjunto base de técnicas de prompt engineering usado ao longo do restante do curso. A ideia central é simples: cada técnica modifica a maneira de condicionar ou organizar a resposta; o ganho de controle é hipótese a verificar.
 
 Prompt engineering, neste contexto, não é apenas "escrever uma pergunta melhor". É o processo de desenhar, testar e ajustar instruções para que o modelo produza uma saída útil, verificável e adequada ao custo, à latência e ao risco da aplicação.
 
@@ -87,13 +87,13 @@ Exemplo:
 - prompt genérico: `Explique este controller em Spring Boot.`
 - prompt com role: `Você é um arquiteto de software Java especializado em Spring Boot. Explique este controller para um desenvolvedor júnior, destacando responsabilidade, dependências e riscos de manutenção.`
 
-O segundo prompt não "ensina" o modelo a entender Spring Boot, mas melhora muito o enquadramento da resposta.
+O segundo prompt não ensina novos conhecimentos ao modelo; pode melhorar o enquadramento da resposta.
 
 ### Zero-shot
 
 Executa a tarefa sem exemplos, confiando apenas na instrução e no conhecimento prévio do modelo.
 
-É o melhor ponto de partida quando a tarefa já é bem conhecida pelo modelo e quando custo e latência importam. Também é a forma mais clara de medir a capacidade base do modelo para aquele problema.
+É um ponto de partida útil quando a tarefa já é bem conhecida pelo modelo e custo e latência importam. Também é a forma mais clara de medir a capacidade base do modelo para aquele problema.
 
 Zero-shot não significa prompt curto obrigatoriamente. Um prompt pode ter bastante contexto e ainda ser zero-shot se não trouxer exemplos de entrada e saída. A característica central é a ausência de demonstração.
 
@@ -106,7 +106,7 @@ Quando usar:
 
 Limitações:
 
-- oferece menos controle sobre formato e estilo;
+- pode oferecer menos exemplos de formato e estilo; schemas e instruções explícitas também funcionam sem demonstrações;
 - tende a oscilar mais em tarefas complexas;
 - pequenas mudanças no enunciado podem alterar bastante o resultado.
 - a troca de modelo pode alterar custo, latência e verbosidade mesmo quando o prompt é igual.
@@ -184,7 +184,7 @@ Exemplo:
 
 Na formulação original, amostra diversas trajetórias de raciocínio e agrega respostas finais. Pedir três caminhos dentro de uma única resposta, como no exemplo `3.1-CoT-Self-consistency.py`, é uma aproximação didática, não três amostras independentes. Maioria não é prova de verdade; vieses correlacionados podem produzir consenso incorreto. [Wang et al.](https://arxiv.org/abs/2203.11171).
 
-O objetivo não é "pensar melhor" em abstrato, e sim reduzir variância quando uma cadeia única oscila demais. É especialmente útil em lógica e matemática, desde que exista um critério claro para extrair e comparar respostas finais.
+O objetivo é agregar respostas de trajetórias amostradas. O resultado pode reduzir erros em tarefas específicas; correlação, viés e normalização das respostas afetam a votação. É especialmente útil em lógica e matemática, desde que exista um critério claro para extrair e comparar respostas finais.
 
 Quando usar:
 
@@ -222,7 +222,7 @@ Quando usar:
 
 Limitações:
 
-- é mais caro e mais lento do que uma cadeia linear;
+- pode consumir mais tokens e latência do que uma cadeia linear;
 - depende de critérios de avaliação bem definidos;
 - pode virar complexidade desnecessária em problemas pequenos.
 
@@ -312,7 +312,7 @@ Exemplo:
 3. gerar plano de implementação;
 4. gerar testes.
 
-Separar essas fases costuma funcionar melhor do que pedir tudo em uma única chamada.
+Separar fases pode facilitar controle e verificação; compare com uma única chamada e valide as saídas intermediárias.
 
 ### Least-to-Most
 
@@ -372,3 +372,8 @@ Os exemplos da pasta `examples/` usam chamadas reais de LLM para que diferenças
 ## Revisão factual direcionada (06/12/2026)
 
 Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.
+
+
+## Complemento factual e verificação (07/12/2026)
+
+A leitura das 18 seções está agrupada no [registro completo](../docs/factual-review-prompt-types.md). Os exemplos de votos e ações são didáticos: a trilha genérica de self-consistency agora exige maioria estrita de todas as amostras solicitadas, contabiliza respostas inválidas e não inventa resposta quando falta o marcador. Um único voto não evidencia acordo entre trajetórias. A regra local é conservadora, não reprodução exata de todos os algoritmos de agregação. Para teste offline: `python -m unittest discover -s generic -p test_consensus.py -v`. O teste não chama modelos. Nenhuma mensagem de commit gerada ou resposta ReAct prova execução real. Em tarefas críticas, validar contratos e ações externamente; no exemplo monetário, preferir representação decimal exata, não float64.

@@ -111,3 +111,8 @@ Utilitário compartilhado desta trilha, separado de `..\utils.py`.
 - `prompt_runner.py` e `suggest_prompt_technique.py` não têm equivalentes na trilha `examples/`.
 
 Para a explicação conceitual detalhada de cada técnica, consulte `..\tipos-de-prompts.md`.
+
+
+## Self-consistency: contrato de votação
+
+O marcador deve ser único, não vazio e no início de uma linha. Ausência, duplicação ou valor vazio produzem amostra inválida. Maioria estrita sobre todas as amostras solicitadas; votos inválidos não contam como candidatos. Empates e pluralidades sem maioria resultam em abstenção. A comparação é textual exata, não equivalência semântica; uma amostra é possível, mas não evidencia acordo. `--samples` deve ser positivo; limite custo antes da execução real. Testes offline: `python -m unittest discover -s generic -p test_consensus.py -v` (sem API). Para detalhes veja [registro](../../docs/factual-review-prompt-types.md).

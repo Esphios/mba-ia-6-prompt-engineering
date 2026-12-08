@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import Counter
+from consensus import choose_answer, extract_answer
 
 try:
     from dotenv import load_dotenv
@@ -28,13 +28,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--answer-label", default="Answer:")
     parser.add_argument("--model", default="gpt-4o")
     parser.add_argument("--temperature", type=float, default=0.7)
-    return parser.parse_args()
-
-
-def extract_answer(text: str, marker: str) -> str:
-    if marker in text:
-        return text.split(marker, 1)[1].strip().splitlines()[0].strip()
-    return text.strip().splitlines()[-1].strip()
+    args = parser.parse_args()
+    if args.samples < 1:
+        parser.error("--samples must be positive")
+    if not args.answer_label or not args.answer_label.strip() or "\n" in args.answer_label or "\r" in args.answer_label:
+        parser.error("--answer-label must be nonempty and single-line")
+    return args
 
 
 def main() -> None:
@@ -53,17 +52,14 @@ Task:
 
     llm = build_llm(args.model, args.temperature)
     samples: list[str] = []
-    final_answers: list[str] = []
+    final_answers: list[str | None] = []
     for _ in range(args.samples):
         response = llm.invoke(prompt)
         content = resolve_message_text(response.content)
         samples.append(content)
         final_answers.append(extract_answer(content, args.answer_label))
 
-    counts = Counter(final_answers)
-    chosen_answer, votes = counts.most_common(1)[0]
-    if votes == 1 and len(counts) == len(final_answers):
-        chosen_answer = "I can't find a consistent answer"
+    chosen_answer, counts = choose_answer(final_answers)
 
     content = (
         "SELF-CONSISTENCY RUN\n\n"
@@ -74,6 +70,8 @@ Task:
                 "answers": final_answers,
                 "vote_counts": dict(counts),
                 "chosen_answer": chosen_answer,
+                "invalid_samples": sum(answer is None for answer in final_answers),
+                "requested_samples": args.samples,
             },
             indent=2,
             ensure_ascii=True,
