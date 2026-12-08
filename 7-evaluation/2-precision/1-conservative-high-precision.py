@@ -15,7 +15,7 @@ if str(PARENT_DIR) not in sys.path:
 
 from shared.clients import get_openai_client
 from shared.prompts import load_yaml_prompt, execute_text_prompt
-from metrics import calculate_precision_recall_f1, extract_findings_comparable
+from metrics import calculate_precision_recall_f1, extract_findings_comparable, extract_expected
 
 # Configuration
 DATASET_NAME = "evaluation_precision_dataset"
@@ -39,18 +39,8 @@ def bug_detection_summary(
     Summary evaluator comparing (type, severity) pairs.
 
     A finding is correct only if BOTH type AND severity match.
-    This ensures fair evaluation of bug detection quality.
+    Measures type/severity set agreement, not complete bug detection quality.
     """
-    def extract_expected(example: Example):
-        findings = set()
-        expected_outputs = example.outputs or {}
-        for f in expected_outputs.get("expected_findings", []):
-            finding_tuple = (
-                f["type"],
-                f["severity"].lower()
-            )
-            findings.add(finding_tuple)
-        return findings
 
     return calculate_precision_recall_f1(
         list(runs),

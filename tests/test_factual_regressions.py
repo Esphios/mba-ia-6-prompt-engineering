@@ -77,10 +77,10 @@ def test_reference_mismatch(helpers):
 
 def judge(pairwise, decision):
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kwargs:
-        SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=decision))]))))
+        SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop', message=SimpleNamespace(content=decision))]))))
     fn = pairwise.create_pairwise_evaluator(SimpleNamespace(format=lambda **kw: 'judge'), client)
-    runs = [SimpleNamespace(id=i, outputs={'output':str(i)}, error=None) for i in (1,2)]
-    return fn(runs)['scores']
+    runs = [SimpleNamespace(id=i, reference_example_id='e', outputs={'output':str(i)}, error=None) for i in (1,2)]
+    return fn(runs, SimpleNamespace(id='e', inputs={'code':'fixture'}))['scores']
 
 
 @pytest.mark.parametrize('decision,expected', [('A', {'1':1.0,'2':0.0}), ('B', {'1':0.0,'2':1.0}), (' tie ', {'1':0.5,'2':0.5})])

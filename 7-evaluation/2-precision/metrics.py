@@ -136,3 +136,18 @@ def extract_findings_comparable(output: Dict) -> Set[tuple]:
         findings.add((f["type"], f["severity"].lower()))
 
     return findings
+
+
+def extract_expected(example) -> set[tuple]:
+    """Distinguish an explicitly empty reference from absent or malformed labels."""
+    outputs = getattr(example, "outputs", None)
+    if not isinstance(outputs, dict) or not isinstance(outputs.get("expected_findings"), list):
+        raise ValueError("Reference requires an explicit expected_findings list")
+    findings = set()
+    for f in outputs["expected_findings"]:
+        if not isinstance(f, dict) or any(
+            not isinstance(f.get(k), str) or not f[k].strip() for k in ("type", "severity")
+        ):
+            raise ValueError("Expected finding requires nonempty type and severity")
+        findings.add((f["type"], f["severity"].lower()))
+    return findings

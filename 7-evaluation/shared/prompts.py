@@ -30,6 +30,17 @@ def load_yaml_prompt(filename: str, prompts_dir: Optional[Path] = None):
     return load_prompt(str(prompts_dir / filename))
 
 
+def require_completed_text(response) -> str:
+    """Require a single complete, nonempty Chat Completions text response."""
+    choices = getattr(response, "choices", None)
+    if not choices or len(choices) != 1 or choices[0].finish_reason != "stop":
+        raise ValueError("Incomplete or ambiguous model response")
+    content = choices[0].message.content
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("Model response must contain nonempty text")
+    return content
+
+
 def execute_text_prompt(prompt_obj, inputs: dict, oai_client,
                         input_key: str = "code", model: Optional[str] = None,
                         temperature: Optional[float] = None) -> dict:
@@ -67,7 +78,7 @@ def execute_text_prompt(prompt_obj, inputs: dict, oai_client,
         temperature=temperature
     )
 
-    return {"output": coerce_text_content(response.choices[0].message.content)}
+    return {"output": require_completed_text(response)}
 
 
 def convert_langchain_to_openai_messages(messages):
@@ -132,4 +143,4 @@ def execute_chat_prompt(prompt_obj, inputs: dict, oai_client,
         temperature=temperature
     )
 
-    return {"output": coerce_text_content(response.choices[0].message.content)}
+    return {"output": require_completed_text(response)}
