@@ -126,6 +126,24 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(result.get('status'), 'complete')
         self.assertEqual(result.get('confirmed_fields'), {'repo':'my-repo'})
 
+    def test_model_clarification_is_used_for_configured_field(self):
+        config = self.m['EnrichmentConfig'](max_rounds=1, required_information=[
+            {'field': 'repo', 'question': 'Repository?'},
+            {'field': 'branch', 'question': 'Branch?'},
+        ])
+        enriched = dict(self.valid, clarifications=[
+            '[repo] Which repository contains the PR?',
+            '[unconfigured] What is your secret?',
+        ])
+        e = types.SimpleNamespace(config=config, enrich=lambda _: enriched,
+                                  generate_natural_question=lambda q, c: q)
+        with patch('builtins.input', side_effect=['my-repo', 'main']) as ask, contextlib.redirect_stdout(io.StringIO()):
+            _, result = self.m['EnrichmentSession'](e).run('review my PR')
+        self.assertIn('Which repository contains the PR?', ask.call_args_list[0].args[0])
+        self.assertIn('Branch?', ask.call_args_list[1].args[0])
+        self.assertEqual(result['confirmed_fields'], {'repo': 'my-repo', 'branch': 'main'})
+        self.assertEqual(ask.call_count, 2)
+
     def test_duplicate_config_field_rejected(self):
         with self.assertRaises(ValueError):
             self.m['EnrichmentConfig'](required_information=[{'field':'repo','question':'A?'},{'field':'repo','question':'B?'}])
