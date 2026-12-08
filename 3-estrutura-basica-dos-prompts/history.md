@@ -71,3 +71,7 @@ Os exemplos continuaram favorecendo LLMs reais. O utilitário de `examples/` pas
 ## Incremento 80 (07/12/2026)
 
 Nove seções lidas, 31 grupos, cinco scripts e helper confrontados. Corrigidos modelo/quotas históricos, pontos percentuais, versões, limites da separação de instruções e validação estruturada. Test-first no exemplo 3: 3 métodos, 16 cenários (RED 1/16, GREEN 16/16); 15 falhas inéditas no contrato corrigidas, sem chamadas reais. Original preservado; avaliação independente pendente.
+
+## Correção de regressão didática (2026-12-08)
+
+O exemplo 5 voltou a comparar as três dimensões do título. Preservadas as variantes e a entrada original; adicionados cálculo de custo com tarifas explícitas, rubrica manual comum e testes positivos/negativos. Cinco testes offline passaram; não se afirma benchmark ou validação do provedor.

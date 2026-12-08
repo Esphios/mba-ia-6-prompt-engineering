@@ -439,6 +439,19 @@ Isso é engenharia madura.
 
 Veja também: `examples/5-cost-latency-quality.py`.
 
+### Laboratório: medir custo, latência e qualidade na mesma execução
+
+O exemplo 5 preserva as três variantes originais e o mesmo ticket. Use a opção `--review` para pontuar as respostas com quatro critérios binários comuns (0–4). Informe tarifas de entrada e saída em USD por milhão de tokens para estimar custo sem cache, ferramentas ou impostos. As tarifas abaixo são hipotéticas para estudo, não preços do provedor. A execução faz três chamadas reais potencialmente cobradas.
+
+```powershell
+python .\5-cost-latency-quality.py --input-rate 2 --output-rate 10 --review
+````
+
+Execute na pasta `examples`. A saída compara latência de invoke, tokens, custo estimado e nota manual; sem tarifa, uso reportado ou avaliação, os valores correspondentes permanecem N/D. Compare as respostas, não apenas a extensão do prompt. O exercício não mede acurácia generalizável nem isola causalidade; use repetições, dataset e avaliadores independentes para isso.
+
+Teste offline: `python -m unittest -v test_cost_latency_quality`. Cinco testes passaram com Python 3.13.5, sem chamadas externas; as três respostas e as avaliações foram substituídas por fixtures. O contrato de custo e qualidade foi registrado antes da implementação, sem execução do baseline red. Blobs conferidos: implementação 78b245934b32635081de7e01bf617681a1d06e94; teste d349c671d9431cfbd3e8f6f7d63f51ac5024c70b. Validação ao vivo e independente pendentes.
+
+
 ---
 
 # 6. Guidelines práticas: zero-shot e few-shot
