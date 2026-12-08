@@ -1,8 +1,11 @@
-> Cópia editorial anotada. Fonte original preservada; verificação factual direcionada, sem validação do áudio ou cobertura integral.
+> Cópia editorial anotada. Fonte original preservada; 11 seções lidas e agrupadas, sem validação de áudio, telas ou cobertura exaustiva independente.
 
 # Prompt para execução de agentes workflows
 
 ## Analisando estruturas de prompt
+
+> Nota editorial factual (07/12/2026; 00:01–01:39): Taxonomia e clareza são heurísticas, não garantias de segurança ou qualidade; testar casos representativos. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 00:01 Bom, pessoal, agora que a gente entendeu uma estrutura básica para que a gente consiga criar um prompt de uma forma um pouco mais organizada, eu vou mostrar para você um prompt que eu uso para verificar dependências de bibliotecas no meu projeto.
 00:17 Muitas vezes eu quero saber se estou usando últimas versões, se estou usando bibliotecas depreciadas ou com falhas de segurança e etc. Então, eu utilizo essa mesma estrutura de prompt, mas para fazer essa varredura de dependências nos meus projetos.
@@ -12,6 +15,9 @@
 01:39 analisar a persona, escopo, objetivo, entrada, saída, critério, ambiguidade, instruções negativas e etc. Vamos nessa!
 
 ## Dependency Auditor Agent Prompt
+
+> Nota editorial factual (07/12/2026; 02:32–04:25; 13:10–19:16): CVE significa Common Vulnerabilities and Exposures. Inventário direto exclui riscos transitivos; separar versão declarada, resolução e instalação. Sem advisory confirmado, não atribuir CVE/severidade. Um ano sem release não prova abandono. Context7 e Firecrawl recuperam informação, não são autoridade. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 00:01 Bom pessoal, como eu falei pra vocês no vídeo anterior, agora vamos colocar um pouco mais a mão na massa e entender esse tipo de estrutura em um prompt mais vida real, que você pode sair inclusive utilizando. Então eu vou fazer isso aqui, deixar eu aqui no meu Notion, onde eu tenho esse meu prompt.
 00:20 e você vai conseguir, inclusive, ter acesso a isso aqui que eu criei. Então, seguinte, a nossa ideia aqui é nós termos um agente que faz auditoria de dependências em um projeto. Esse prompt aqui está escrito em inglês, mas, de forma geral, você vai perceber que nós temos exatamente a estrutura que eu passei para vocês.
@@ -81,6 +87,9 @@
 
 ## Resultado gerado pelo prompt
 
+> Nota editorial factual (07/12/2026; 01:11–02:14; 03:17–05:22; 06:52–07:19): Preferência de idioma e achados históricos não são resultados reproduzidos. Pin direto não fixa toda a árvore. LiteLLM é hipótese de normalização do nome, não validação de vulnerabilidade sem relatório original. [Registro](../docs/factual-review-agent-workflows.md).
+
+
 00:01 Bom, pessoal, no vídeo anterior a gente ficou explicando e falando sobre o prompt e aquela estrutura que a gente seguiu. Agora, o negócio aqui é o seguinte. Aqui é um exemplo de um resultado de...
 00:16 quando eu rodei esse prompt dentro de um CodeBase que eu tinha aqui comigo. Somente a gente vai olhar isso aqui, somente para você ter uma ideia de como ele gerou. Mas depois, em seguida, o que eu vou fazer? Eu vou mostrar para você um prompt bem pequeno de um comando do Cloud Code. E lembrando pessoal, talvez na hora que você esteja vendo esse vídeo, o Cloud Code tenha mudado o formato de trabalho,
 00:42 ou talvez ele esteja de uma forma diferente, ou qualquer coisa desse tipo, mas a ideia principal aqui não é focar na ferramenta Cloud Code, ou no Gemini, ou nas ferramentas do Codex da OpenAI, ou qualquer coisa desse tipo, mas sim pensar em como o Prompt pode afetar, beleza? Então, aqui é um resultado daquele report. Você deve também estar se perguntando, Wesley, por que você fez aquele report inteiramente em inglês? Normalmente,
@@ -105,6 +114,9 @@
 07:40 Vou mostrar também como que eu fiz para invocar esse relatório, ou seja, esse tipo de dependência aqui pra gente. Beleza? Então, vamos nessa!
 
 ## Arquivo declarativo do Agent e Prompt como Metadados
+
+> Nota editorial factual (07/12/2026; 01:19–08:50): Claude Code usa .claude/agents/ e YAML; exemplos não são gatilhos determinísticos. Descrição com dois-pontos seguidos de espaço exige quoting/bloco; três exemplos corrigidos. Codex usa TOML. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 00:01 Bom, pessoal, seguinte, tô aqui com a minha ideia aberta. Esse aqui é o projeto que tem um monte de dependência desatualizada, faz um bom tempo que eu criei, é um projeto exemplo que eu faço, então não é nada que esteja em produção, mas é legal pegar esses projetos principalmente porque passa tempo se ele começa a utilizar versões antigas e coisas desse tipo, tá?
 00:24 Aqui, que você está vendo, é o report que ele acabou gerando, que eu mostrei para vocês no nosso último vídeo. Agora, o que acontece aqui, que é interessante, é o seguinte... Na hora de rodar, eu pedi para ele gerar um nome do arquivo aqui como libreport. Agora, tem algo importante aqui para você entender. O negócio é o seguinte...
@@ -133,6 +145,9 @@
 09:33 Eu vou trazer algo bem simples para você de como você fazer um trigger direto desse agente usando um prompt simples, mas também para evitar redundância e também evitar que ele faça coisa que não deveria fazer. Então, vamos ver isso no nosso próximo vídeo.
 
 ## Executando Agente na prática
+
+> Nota editorial factual (07/12/2026; 01:15–08:49; 12:22–14:34): Markdown é instrução interpretada pelo host, não binário. Comandos antigos continuam compatíveis com skills; argumentos em texto não são parser de flags seguro. Esforço/ênfase não garantem cumprimento. Não inferir causa de fallback ou vulnerabilidades históricas. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 00:01 Bom, pessoal, no vídeo anterior a gente mostrou, eu mostrei aqui para você o Prompt utilizando um agente do Cloud Code. Novamente, eu quero reforçar, tá? Você não precisa usar o Cloud Code, você não precisa ter o Cloud Code no seu computador para acompanhar esse módulo. O que eu apenas estou querendo fazer aqui é trazer um pouco mais de prática para a gente apenas não ficar vendo texto e vendo como isso pode ser aplicado, tá?
 00:26 Você pode testar isso em qualquer outra ideia ou qualquer coisa desse tipo, tá? Agora, especificamente agora, eu quero mostrar um recurso que o Cloud Code tem onde a gente consegue fazer uma chamada direta para aquele agente. E por que eu estou fazendo isso? Para te ensinar a trabalhar com o Cloud? Não!
@@ -178,6 +193,9 @@
 
 ## Estruturas especificas de prompts
 
+> Nota editorial factual (07/12/2026; 00:39–05:00): Workflow Specification e Role Specification são categorias didáticas. Disponibilidade e efeitos dependem do host, permissões e versão. [Registro](../docs/factual-review-agent-workflows.md).
+
+
 00:01 Bom pessoal, e agora a gente vai começar a falar especificamente também de alguns tipos de prompts que vão te ajudar a amarrar as pontas quando você precisa que agentes executem tarefas, tanto de formas sequenciais quanto de formas
 00:22 paralelas, tá? Nós vamos falar aqui especificamente de dois tipos de prompts e eu vou explicar pra vocês, inclusive na prática, como que é o comportamento desses tipos de prompts quando eles trabalham, vamos dizer assim.
 00:39 em conjunto, ok? Então, o negócio é o seguinte, nós temos um tipo de prompt que normalmente eu gosto de chamá-lo de Workflow Specification Prompt. Basicamente, o que esse prompt faz? Ele nos traz
@@ -196,6 +214,9 @@
 05:00 Eu quero deixar isso bem claro pra você, porque a gente vai entrar com mais detalhes nos prompts daqui pra frente. Fechou? Então, vamos nessa!
 
 ## Visão geral do workflow de um projeto
+
+> Nota editorial factual (07/12/2026; 03:12–07:40; 09:40–11:35): Compactação pode perder detalhe; subagentes normalmente têm contexto próprio, forks podem herdar contexto. Manifesto não é snapshot da memória ou efeitos externos. Fluxo programado pode impor transições sem tornar inferência determinística. Coordenador gera README. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 > **Nota editorial PE-19 (06/12/2026; não é fala do professor).** Contexto separado depende do runtime; não implica isolamento de filesystem, rede, credenciais ou permissões. O Claude Code documenta subagentes com contexto próprio, mas operações de escrita precisam de escopos e controles explícitos. [Claude Code](https://code.claude.com/docs/en/how-claude-code-works).
 
@@ -237,6 +258,9 @@
 12:41 você tem toda a flexibilidade de fazer as alterações. Aqui são sempre templates e estruturas para te ajudar a não partir do zero. Beleza? Então, no próximo vídeo, a gente vai começar a ser um pouco mais prático para ver tudo isso funcionando. Vamos nessa!
 
 ## Analisando prompt especialista em analisar arquiteturas
+
+> Nota editorial factual (07/12/2026; 04:10–08:20; 09:03–09:46; 12:17–15:44; 16:25–20:57): Janela depende do modelo/host; análise parcial não certifica arquitetura completa. Definir unidade de acoplamento e distinguir arestas observadas/inferidas. Não ler segredos. Dois-pontos em nomes de arquivos são inválidos no Windows. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 00:01 Bom, pessoal, então vamos lá. Nas aulas passadas, eu trouxe aqui para vocês um dos formatos de prompts que são importantes e que a gente já viu. E são prompts especializados, inclusive, para a gente conseguir
 00:17 trazer saídas, conseguir trazer instruções negativas, como que a gente pode tratar erro e etc. Nós fizemos isso com um auditor de dependências. De qualquer forma, o que acontece aqui? Aqui eu tenho um projeto. Dentro desse projeto aqui, eu criei uma pasta chamada agentes. Aqui eu estou dentro da pasta .cloud, porque especificamente eu estou usando o Cloud Code.
@@ -300,6 +324,9 @@
 
 ## Analisando prompt de analise de componentes
 
+> Nota editorial factual (07/12/2026; 01:14–03:31; 05:05–07:33): Extrair regras com arquivo/linha e escopo; não inferir intenção de negócio como fato. Exemplos de pagamento são fictícios. Cobertura quantitativa exige medição, não apenas testes existentes. [Registro](../docs/factual-review-agent-workflows.md).
+
+
 00:01 Bom, pessoal, da mesma forma que a gente fez isso para a arquitetura do sistema, eu quero mostrar novamente o mesmo prompt. Galera, isso aqui é uma disciplina de Prompt Engineering. Eu não posso deixar de falar dos prompts. Eu sei que a gente já entendeu essa estrutura básica, mas eu quero trazer e tentar explicar cada vez mais exemplos que eu puder.
 00:23 para que você consiga otimizar o seu tempo e ter até um pouco mais de insights para você fazer os seus próprios agentes, seus próprios prompts aqui, tá? Então, somente para você entender, novamente, o cara Persona e Scopo é basicamente a mesma coisa, onde ele faz análise de código e aqui também, inclusive, lógicas de negócio, extração de lógicas de negócio.
 00:47 perceba bem o que eu coloquei aqui, extração de lógicas de negócio. Então, o objetivo dele é fazer uma compreensão em nível de componente, porque antes a gente teve uma compreensão em nível de arquitetura geral do sistema, e naquele documento nós tivemos a listagem dos componentes do sistema. Então, a nossa ideia aqui é que esse prompt pegue cada componente
@@ -325,6 +352,9 @@
 08:16 opcional, porque vai depender do tipo de tarefa que você vai fazer. Se ela é muito complexa, se ela é muito longa ou coisas desse tipo, você pode colocar um workflow ou não. Então, galera, isso aqui foi mais um exemplo de como eu utilizei esse tipo de prompt para ele fazer uma análise interna de componentes de uma aplicação. Fechou? Daqui para frente, a gente vai ver outros tipos de componentes que vão ser importantes para a gente também.
 
 ## Workflow Specification Prompt
+
+> Nota editorial factual (07/12/2026; 03:59–06:40; 08:48–09:44; 13:11–16:22; 18:38–20:53): Barra inicial é identificador relativo à raiz, não caminho absoluto do SO. Orquestrador inicializa, registra serialmente e finaliza. Cobertura por ID; paralelismo limitado, retries finitos e falhas explícitas. Task renomeado Agent em v2.1.63. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 > **Nota editorial PE-20 (06/12/2026; não é fala do professor).** Cobertura de todos os componentes listados não comprova completude do inventário inicial. Valide o conjunto esperado, resultados, hashes, dependências e falhas; não confunda execução de agente com tarefa aceita.
 
@@ -387,6 +417,9 @@
 20:53 falando, você vai passar isso, isso, o next step é isso, a observação é isso, para garantir um protocolo claro de comunicação. Nesse caso, a gente não está fazendo isso, tá? Então, sei que ficou grande esse vídeo, mas era importante você entender essa parte aqui.
 
 ## Role Specification como Orquestrador
+
+> Nota editorial factual (07/12/2026; 05:27–08:39; 13:17–14:59): Registro cedo não impede corrida. Escritor único efetivo, serialização, identidade e validação são necessários; diff não é lock. Manifesto é evidência reconciliável, não restauração automática. [Registro](../docs/factual-review-agent-workflows.md).
+
 
 > **Nota editorial PE-21 (06/12/2026; não é fala do professor).** Manifesto é registro de estado operacional, não fonte de verdade sobre o código ou resultado do teste. Reconciliar status com artefatos; evitar escritas concorrentes e estados parcialmente registrados.
 

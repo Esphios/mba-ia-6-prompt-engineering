@@ -82,7 +82,7 @@ O ponto mais importante é a clareza. Muitas vezes, a dificuldade em escrever um
 
 ## Agentes como arquivos declarativos
 
-Um agente especializado pode ser descrito como um arquivo declarativo: metadados identificam o agente e o corpo do arquivo define seu contrato operacional. Em ferramentas como Claude Code, Codex, Gemini CLI ou ambientes semelhantes, esses metadados ajudam o coordenador a decidir quando o agente deve ser chamado.
+Um agente especializado pode ser descrito como um arquivo declarativo: metadados identificam o agente e o corpo do arquivo define seu contrato operacional. No Claude Code, descrição no frontmatter YAML auxilia seleção de subagentes, sem garantir acionamento. Codex usa configuração TOML em `.codex/agents/`; outros hosts têm contratos próprios. Arquivos desta pasta não são instalação automática.
 
 Os metadados úteis incluem:
 
@@ -98,7 +98,7 @@ O corpo do agente continua sendo o ponto principal: ele deve explicar responsabi
 
 ## Idioma do prompt
 
-Prompts em inglês podem funcionar melhor em alguns modelos porque grande parte do treinamento e da documentação técnica está nesse idioma. Isso não significa que prompts em pt-BR sejam inadequados.
+Idioma pode afetar resultados conforme modelo, tarefa, domínio e tokenização; não há garantia geral de superioridade do inglês. Compare idiomas em casos representativos.
 
 Uma prática pragmática é escrever primeiro no idioma em que o autor consegue ser mais preciso. Se o prompt precisar ser compartilhado em um ambiente que usa inglês, ele pode ser traduzido com apoio de IA, mas a tradução precisa de revisão humana. Pequenas mudanças de termo podem alterar escopo, severidade ou obrigação.
 
@@ -173,7 +173,7 @@ Também é útil especificar detalhes do formato, como:
 
 - Usar caminhos relativos em vez de caminhos absolutos
 - Não criar seções vazias desnecessárias
-- Perguntar ao usuário onde salvar o relatório se o caminho não tiver sido informado
+- Usar a saída autorizada definida no contrato atual; a confirmação mostrada na aula histórica é outro fluxo.
 
 ### Critérios de análise
 
@@ -181,7 +181,7 @@ Os critérios tornam o prompt mais verificável. Exemplos:
 
 - Identificar todos os package managers encontrados
 - Catalogar apenas dependências diretas
-- Ignorar dependências transitivas nesse relatório
+- Excluir dependências transitivas apenas deste inventário; não apresentar como auditoria completa de segurança. Distinguir versão declarada, resolvida e instalada.
 - Comparar cada dependência com a última versão estável apenas para reporte
 - Sinalizar pacotes depreciados
 - Marcar bibliotecas sem manutenção há mais de um ano
@@ -336,7 +336,7 @@ O orquestrador:
 O manifesto deve registrar, no mínimo:
 
 - Título
-- Caminho absoluto
+- Identificador relativo à raiz do repositório (barra inicial é convenção, não caminho absoluto do SO)
 - Agente responsável
 - Timestamp
 
@@ -361,7 +361,7 @@ O analista de arquitetura deve gerar:
 - Componentes relevantes
 - Artefatos que serão usados na fase seguinte
 
-Somente o orquestrador registra a conclusão dessas tarefas no `manifest.md`.
+Somente o orquestrador registra a conclusão dessas tarefas no `MANIFEST.md`, uma escrita por vez, após validar artefatos.
 
 Na pasta, essa separação está distribuída assim:
 
@@ -388,7 +388,7 @@ Depois da execução, é necessário:
 - Verificar se todos receberam relatório específico
 - Executar novas análises se algo tiver ficado faltando
 
-Também foi sugerido usar instruções como `ultrathink` para forçar maior rigor na checagem de duplicações e cobertura.
+A aula apresenta `ultrathink` historicamente; esforço depende do host/modelo e não garante rigor. Deduplicar por ID de execução/componente e revisão de origem, validar conteúdo e limitar retries.
 
 Esse comportamento é descrito operacionalmente em `commands/run-project-state-full-report.md` e depende do insumo gerado por `agents/architectural-analyzer.md`, que é o arquivo responsável por listar os componentes que alimentarão `agents/component-deep-analyzer.md`.
 
@@ -443,7 +443,7 @@ Ele não é o coordenador principal. Ele apenas sustenta o controle operacional 
 
 O workflow do orquestrador segue algumas regras:
 
-- Somente ele escreve no `manifest.md`
+- Somente ele escreve no `MANIFEST.md`, em chamadas serializadas; locks, atomicidade e autorização são responsabilidades do host.
 - Não deve inventar nomes de pastas
 - Deve verificar se caminhos existem antes de registrar
 - Deve controlar cobertura de componentes
@@ -500,13 +500,13 @@ Na prática, ele funciona como um arquivo de estado do workflow.
 O template correspondente aparece em duas camadas:
 
 - Conceitualmente em `agents/orchestrator.md`
-- Operacionalmente em `AGENTS.md`, que descreve o `MANIFEST.md` como fonte única da verdade do workflow
+- Operacionalmente em `agents/orchestrator.md` e `commands/run-project-state-full-report.md`; `AGENTS.md` orienta o capítulo, não implementa persistência.
 
 ## Trade-off operacional
 
 Há um trade-off importante:
 
-- Registrar no manifesto após cada tarefa aumenta o controle e a rastreabilidade
+- Registrar após cada tarefa melhora rastreabilidade, mas não evita corrida sem serialização; arquivo existente não equivale a resultado aprovado.
 - Registrar apenas ao final de um bloco paralelo reduz overhead, mas aumenta o risco de perder estado se a sessão for interrompida
 
 Ou seja, há uma troca entre:
@@ -563,3 +563,7 @@ flowchart TD
 ## Revisão factual direcionada (06/12/2026)
 
 Consulte a [transcrição anotada](transcricao-revisada.md) e o [registro de verificação factual](../docs/factual-review.md). Os exemplos originais de técnicas são preservados; aproximações didáticas não são apresentadas como reprodução integral dos artigos. Cobertura integral e avaliação independente pendentes.
+
+## Limites operacionais (07/12/2026)
+
+Inventário de componentes depende de escopo e revisão de código; acoplamento exige unidade e arestas definidas; presença de testes não comprova cobertura. Não leia segredos de configuração nem envie código privado para MCP externo sem autorização. Markdown não implementa permissões, locks, orçamento ou persistência. Nomes de arquivo sem dois-pontos são portáveis no Windows. [Registro factual](../docs/factual-review-agent-workflows.md).

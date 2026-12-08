@@ -19,7 +19,7 @@ Além do fluxo-base, este guia também incorpora as dúvidas discutidas no chat:
 
 ## Ideia central
 
-No Codex, você não conversa com cada agente separadamente.
+Neste workflow, a interface principal é o coordenador; interação e inspeção de subagentes variam conforme host e versão.
 
 Você fala com o **Codex principal**, e ele assume o papel de **coordenador**. A partir daí, ele:
 
@@ -34,7 +34,7 @@ O ponto mais importante do capítulo é este:
 - o **coordenador** agenda;
 - os **especialistas** analisam;
 - o **orquestrador** registra estado;
-- o **manifesto** vira a fonte única da verdade.
+- o **manifesto** vira a registro operacional reconciliado com artefatos.
 
 ## O que muda ao usar Codex
 
@@ -44,7 +44,7 @@ O comando `run-project-state-full-report` usa `Claude Code (YOU)` como coordenad
 - a lógica do workflow continua a mesma;
 - o desenho de responsabilidades não muda.
 
-Ou seja, a ferramenta muda, mas o protocolo não.
+O protocolo conceitual pode ser adaptado, mas configuração, permissões e acionamento não são automaticamente portáveis. Codex atual usa agentes personalizados em `.codex/agents/*.toml` e configuração em `.codex/config.toml`. Os Markdown deste capítulo são especificações de referência, não definições nativas do Codex. Verifique disponibilidade; não apresente simulação como execução real.
 
 ## Papéis de cada agente
 
@@ -66,7 +66,7 @@ Ele é o cérebro do fluxo.
 O `orchestrator`:
 
 - cria `docs/agents/orchestrator/MANIFEST.md`;
-- mantém o manifesto como fonte única da verdade;
+- mantém o manifesto como registro operacional reconciliado com artefatos;
 - registra relatórios concluídos;
 - normaliza caminhos;
 - evita duplicações;
@@ -121,8 +121,8 @@ O arquivo `commands/run-project-state-full-report.md` descreve o workflow comple
 As fases são:
 
 1. preparação com `orchestrator`;
-2. dependências e arquitetura em paralelo;
-3. análise profunda por componente em paralelo;
+2. dependências e arquitetura em paralelo quando houver capacidade e independência;
+3. análise profunda por componente em paralelo quando houver capacidade e independência;
 4. finalização do `MANIFEST.md` pelo `orchestrator`;
 5. geração de um README final indexando os relatórios.
 
@@ -169,7 +169,7 @@ Essas duas tarefas podem rodar em paralelo porque:
 Quando cada uma termina:
 
 1. o coordenador recebe o caminho do relatório salvo;
-2. o coordenador aciona o `orchestrator`;
+2. o coordenador aciona o `orchestrator` serialmente após validar o artefato;
 3. o `orchestrator` registra o artefato no `MANIFEST.md`.
 
 ### Fase 3: deep analysis por componente em paralelo
@@ -185,7 +185,7 @@ Depois da arquitetura, o coordenador:
 
 Se a arquitetura listou 5 componentes, o coordenador deve produzir 5 relatórios de componente.
 
-Se faltar 1, o fluxo ainda não terminou.
+Se faltar 1, o fluxo permanece incompleto. Limite retries, registre pendências/falhas e não considere contagem de arquivos prova de qualidade.
 
 ### Fase 4: finalização do manifesto
 
@@ -205,7 +205,7 @@ Por fim, o coordenador:
 - lê o `MANIFEST.md`;
 - valida os links;
 - gera um README no diretório do `orchestrator`;
-- usa o manifesto como fonte de verdade para indexar os relatórios.
+- usa o manifesto como registro operacional para indexar os relatórios.
 
 ## Onde entra o paralelismo
 
@@ -290,9 +290,9 @@ Um log típico pode ficar assim:
 [coordinator] orchestrator inicializado
 [coordinator] dependency-auditor iniciado
 [coordinator] architectural-analyzer iniciado
-[dependency-auditor] relatório salvo em /docs/agents/dependency-auditor/dependencies-report-2026-04-19-10:32:10.md
+[dependency-auditor] relatório salvo em /docs/agents/dependency-auditor/dependencies-report-2026-04-19-10-32-10.md
 [orchestrator] relatório de dependências registrado no MANIFEST.md
-[architectural-analyzer] relatório salvo em /docs/agents/architectural-analyzer/architectural-report-2026-04-19-10:34:12.md
+[architectural-analyzer] relatório salvo em /docs/agents/architectural-analyzer/architectural-report-2026-04-19-10-34-12.md
 [orchestrator] relatório de arquitetura registrado no MANIFEST.md
 [coordinator] componentes detectados: Auth, Billing, Notifications
 [component-deep-analyzer] iniciado para Auth
@@ -339,31 +339,31 @@ docs/
 `-- agents/
     |-- orchestrator/
     |   |-- MANIFEST.md
-    |   `-- README-YYYY-MM-DD-HH:MM:SS.md
+    |   `-- README-YYYY-MM-DD-HH-mm-ss.md
     |-- dependency-auditor/
-    |   `-- dependencies-report-YYYY-MM-DD-HH:mm:ss.md
+    |   `-- dependencies-report-YYYY-MM-DD-HH-mm-ss.md
     |-- architectural-analyzer/
-    |   `-- architectural-report-YYYY-MM-DD-HH:mm:ss.md
+    |   `-- architectural-report-YYYY-MM-DD-HH-mm-ss.md
     `-- component-deep-analyzer/
-        |-- component-analysis-auth-YYYY-MM-DD-HH:mm:ss.md
-        |-- component-analysis-billing-YYYY-MM-DD-HH:mm:ss.md
-        `-- component-analysis-notifications-YYYY-MM-DD-HH:mm:ss.md
+        |-- component-analysis-auth-YYYY-MM-DD-HH-mm-ss.md
+        |-- component-analysis-billing-YYYY-MM-DD-HH-mm-ss.md
+        `-- component-analysis-notifications-YYYY-MM-DD-HH-mm-ss.md
 ```
 
 ## Exemplo simplificado de `MANIFEST.md`
 
 ```markdown
 # MANIFEST - Meu Projeto
-Generated on: 2026-04-19-10:30:00
+Generated on: 2026-04-19-10-30-00
 Orchestrator Path: /docs/agents/orchestrator
 
 ## Tracked Reports
-- Dependencies: /docs/agents/dependency-auditor/dependencies-report-2026-04-19-10:32:10.md
-- Project Architecture: /docs/agents/architectural-analyzer/architectural-report-2026-04-19-10:34:12.md
+- Dependencies: /docs/agents/dependency-auditor/dependencies-report-2026-04-19-10-32-10.md
+- Project Architecture: /docs/agents/architectural-analyzer/architectural-report-2026-04-19-10-34-12.md
 - Components:
-  - Auth: /docs/agents/component-deep-analyzer/component-analysis-auth-2026-04-19-10:40:01.md
-  - Billing: /docs/agents/component-deep-analyzer/component-analysis-billing-2026-04-19-10:40:33.md
-  - Notifications: /docs/agents/component-deep-analyzer/component-analysis-notifications-2026-04-19-10:41:12.md
+  - Auth: /docs/agents/component-deep-analyzer/component-analysis-auth-2026-04-19-10-40-01.md
+  - Billing: /docs/agents/component-deep-analyzer/component-analysis-billing-2026-04-19-10-40-33.md
+  - Notifications: /docs/agents/component-deep-analyzer/component-analysis-notifications-2026-04-19-10-41-12.md
 
 ## Workflow
 - Status: completed
@@ -391,12 +391,12 @@ Atue como coordenador no Codex e execute o workflow completo.
 
 Regras:
 - inicialize o `MANIFEST.md` com o `orchestrator`;
-- rode `dependency-auditor` e `architectural-analyzer` em paralelo;
+- rode `dependency-auditor` e `architectural-analyzer` em paralelo quando houver capacidade e independência;
 - registre cada relatório no `MANIFEST.md` assim que ficar pronto;
 - leia o relatório de arquitetura;
-- execute um `component-deep-analyzer` por componente listado, em paralelo;
+- execute um `component-deep-analyzer` por componente listado, em paralelo quando houver capacidade e independência;
 - registre cada relatório de componente no `MANIFEST.md`;
-- valide cobertura de 100% dos componentes;
+- valide cobertura de 100% dos componentes inventariados, com IDs estáveis e artefatos válidos;
 - finalize o `MANIFEST.md`;
 - gere o README final no diretório do `orchestrator`.
 
@@ -424,7 +424,7 @@ Ao final, confira se:
 2. Existe um relatório de dependências.
 3. Existe um relatório de arquitetura.
 4. Existe um relatório por componente listado na arquitetura.
-5. O `MANIFEST.md` aponta para caminhos válidos iniciados por `/`.
+5. O `MANIFEST.md` aponta para artefatos existentes e autorizados, com IDs e revisão de origem. A barra inicial é convenção relativa à raiz, não caminho absoluto do SO.
 6. O `MANIFEST.md` não contém análise longa nem recomendações, só estado operacional.
 7. O README final do `orchestrator` indexa os relatórios a partir do manifesto.
 
@@ -444,7 +444,7 @@ Errado. A fase de componente depende da lista de componentes do relatório arqui
 
 ### Não registrar cada conclusão no `MANIFEST.md`
 
-Errado. O manifesto é a fonte de verdade do workflow.
+Errado. O manifesto é a registro operacional do workflow.
 
 ### Tratar o `MANIFEST.md` como documento analítico
 
@@ -469,3 +469,7 @@ Pensando de forma simples:
 Se você guardar só uma frase deste capítulo, que seja esta:
 
 **no Codex, o orquestrador não comanda os outros agentes; ele registra o estado do trabalho que o coordenador mandou executar.**
+
+## Compatibilidade e segurança (07/12/2026)
+
+Declare limites de concorrência, orçamento, retomada e escopo de leitura/escrita. Manifesto não garante isolamento, atomicidade ou validade semântica. Não leia segredos de `.env` nem envie fontes privadas a serviços externos sem autorização. Nomes de arquivo sem dois-pontos. Workflow reconciliado documentalmente, não executado em hosts reais. [Registro factual](../docs/factual-review-agent-workflows.md).
