@@ -8,7 +8,6 @@ from utils import (
     llm_skip_reason,
     print_section,
     print_table,
-    require_text,
     response_text,
     write_text,
 )
@@ -64,11 +63,33 @@ CRITERIA = {
 
 
 def evaluate(report: str) -> list[str]:
-    missing = [label for label, marker in CRITERIA.items() if marker not in report]
-    if "not verified" in report.lower() and "## Itens não verificados" not in report:
+    # Contrato do formato didático: títulos H2 exatos e corpo textual não vazio.
+    # Não é parser Markdown geral nem verificador da veracidade do conteúdo.
+    bodies: dict[str, list[list[str]]] = {}
+    current: list[str] | None = None
+    fence: str | None = None
+    for raw in report.splitlines():
+        line = raw.strip()
+        if fence is not None:
+            if line.startswith(fence) and not line.strip(fence[0]).strip():
+                fence = None
+            continue
+        if line.startswith(("```", "~~~")):
+            fence = line[0] * (len(line) - len(line.lstrip(line[0])))
+            continue
+        if raw.startswith("#"):
+            current = [] if raw.startswith("## ") else None
+            if current is not None:
+                bodies.setdefault(raw.rstrip(), []).append(current)
+        elif current is not None and line:
+            current.append(line)
+    missing = [
+        label for label, marker in CRITERIA.items()
+        if len(bodies.get(marker, [])) != 1 or not bodies[marker][0]
+    ]
+    if "not verified" in report.lower() and "Itens não verificados" in missing:
         missing.append("Tratamento explícito de não verificado")
     return missing
-
 
 def revise(report: str, missing: list[str]) -> str:
     sections = [report.rstrip()]
@@ -136,16 +157,6 @@ def main() -> None:
 
     final_missing = evaluate(report)
     final_path = write_text(output_dir / "final-component-report.md", report)
-    require_text(
-        final_path,
-        [
-            "## Arquivos analisados",
-            "## Dependências internas",
-            "## Integrações externas",
-            "## Testes encontrados",
-            "## Itens não verificados",
-        ],
-    )
 
     print_section("Loop de revisão limitado")
     print_table(
@@ -156,7 +167,7 @@ def main() -> None:
     print_section("Resultado")
     print(f"Relatório final: {final_path}")
     if final_missing:
-        print(f"Pendências restantes após {max_iterations} iterações: {', '.join(final_missing)}")
+        raise SystemExit(f"Pendências restantes após {max_iterations} iterações: {', '.join(final_missing)}")
     else:
         print("Critérios mínimos atendidos sem loop infinito.")
 

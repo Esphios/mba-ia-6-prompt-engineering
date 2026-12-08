@@ -473,3 +473,7 @@ Se você guardar só uma frase deste capítulo, que seja esta:
 ## Compatibilidade e segurança (07/12/2026)
 
 Declare limites de concorrência, orçamento, retomada e escopo de leitura/escrita. Manifesto não garante isolamento, atomicidade ou validade semântica. Não leia segredos de `.env` nem envie fontes privadas a serviços externos sem autorização. Nomes de arquivo sem dois-pontos. Workflow reconciliado documentalmente, não executado em hosts reais. [Registro factual](../docs/factual-review-agent-workflows.md).
+
+## Subaula 4.1: modernização de legados (incremento 106)
+
+Project State é fotografia de escopo e revisão definidos, não certificado de completude. Tratar relatórios como hipóteses verificáveis com caminhos/linhas e origem. Validar inventário e dependências; priorizar migração por critérios de negócio e contratos, não somente acoplamento. Preservar históricos, não apagar diretórios anteriores; limitar concorrência, revisar pendências e sair com falha quando não resolvidas. Contexto de subagente não implica isolamento de segurança. Consulte a [revisão factual da subaula HTML](../docs/factual-review-legacy-modernization-full.md), distinta da aula 4.0.

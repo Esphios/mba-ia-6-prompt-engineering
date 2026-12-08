@@ -13,7 +13,7 @@ python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-moderni
 python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-modernizacao-de-legados\examples\4-bounded-report-review.py"
 ```
 
-Os exemplos 2, 3 e 4 geram artefatos em `examples/generated/`. Essa pasta é recriada quando os scripts rodam.
+Os exemplos 2, 3 e 4 geram artefatos em `examples/generated/`. Os scripts escrevem/reescrevem arquivos conhecidos e podem deixar artefatos antigos; não limpam nem isolam execuções automaticamente. Use diretório de trabalho descartável autorizado.
 
 ## Lista de exemplos
 
@@ -36,3 +36,7 @@ python ".\4-prompts-e-workflow-de-agentes\4.1-exploracao-e-workflow-para-moderni
 ```
 
 Sem essas variáveis, os scripts pulam a chamada ao modelo e continuam exibindo a comparação estrutural, os critérios de revisão e os artefatos gerados localmente.
+
+## Limites e teste offline (incremento 106)
+
+Todos os dados são fixtures. A auditoria de prompt verifica marcadores, o manifesto é sequencial e o ranking usa pesos ilustrativos; nenhum comprova factualidade, concorrência, segurança, migração ou aceite. O gate de revisão exige títulos H2 exatos e únicos, fora de code fences, e corpo textual não vazio no formato didático; não é parser Markdown geral nem verificador semântico. Se ainda houver pendências, grava relatório final e sai com erro, sem solicitar revisão opcional. Execute `python -m unittest discover -s "4-prompts-e-workflow-de-agentes/4.1-exploracao-e-workflow-para-modernizacao-de-legados/examples" -p test_bounded_review.py -v`. Sem chamadas LLM nos testes. Consulte [revisão factual](../../../docs/factual-review-legacy-modernization-full.md).
