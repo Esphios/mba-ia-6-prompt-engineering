@@ -4,6 +4,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Introdução a Prompt Evaluation
 
+> Complemento factual (incremento 107): 01:44–02:01: custo e experiência dependem também de modelo, ferramentas, contexto, cache, retries, latência, aplicação e tarifas. Prompt é uma variável, não determinante único.
+
+
 00:00 Bom, pessoal, agora a gente chegou aqui num capítulo realmente muito importante em relação a prompts, principalmente, que é a parte de prompt evaluation. Uma das coisas mais comuns de as pessoas perguntarem é, como eu sei se o meu prompt está bom ou se ele está ruim? E, normalmente, a resposta é dada no formato de pergunta.
 00:23 Ok, quais critérios você utiliza, no final das contas, para definir isso? Então, simplesmente dizer que algo é bom ou é ruim às vezes pode ser fácil, às vezes pode ser difícil, mas o grande ponto é você tem que ter critérios claros. E o ponto é que quando a gente não estuda de forma coerente a parte de verificação, evaluation de prompt,
 00:48 significa que muitas das coisas que a gente acaba fazendo são chutes, ou seja, a gente fica testando na sorte e a gente acaba não conseguindo entender e ter uma clareza de como eu faço esse tipo de análise. Então, nesse capítulo aqui, a gente tem bastante coisa para ver, muitos exemplos para seguir. Eu acredito que isso vai ser extremamente importante
@@ -12,6 +15,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 02:01 e, no final do dia também, qual é a experiência que o usuário vai ter utilizando a inteligência artificial. Tudo está no prompt e você tem que conseguir medir. E, nesse capítulo, a gente vai conseguir fazer isso bem legal. Maravilha? Então, vamos nessa!
 
 ## O que devemos avaliar
+
+> Complemento factual (incremento 107): 00:19–03:36: comparar prompts com mesmos dados, revisão, modelo, parâmetros, ferramentas, critérios, orçamento e protocolo; múltiplas repetições e holdout. Testes online exigem atribuição e segurança.
+
 
 00:01 Bom, pessoal, então vamos iniciar aí nos nossos conceitos em relação à Prompt Evaluation. A primeira coisa que a gente tem que saber, que é o objetivo desse nosso capítulo aqui, é focar bastante na avaliação do prompt em si. E o que eu estou querendo dizer? Porque, normalmente, quando a gente está falando em evaluation, de forma geral,
 00:19 Essa evaluation pode ser também referente ao modelo, ou seja, você pode ter o mesmo prompt e você pode trocar os modelos para ver como isso acaba se comportando, o que é algo completamente comum. Ou seja, você vai realizar diversos testes com diversos modelos e aí você vai ver, inclusive, qual modelo está performando melhor, está gastando menos e tudo mais em relação ao mesmo prompt.
@@ -28,6 +34,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:18 E daqui pra frente a gente vai entrar com um nível de profundidade bem bacana pra gente entender cada um desses aspectos e também a gente tem bastante exemplo pra conseguir rodar, pra que você consiga ver as coisas aí com seus próprios olhos. Fechou? Então vamos nessa!
 
 ## Entendendo Objetivos
+
+> Complemento factual (incremento 107): 01:10–04:31: referência e score não são confiança calibrada; relevância e correção independentes (resposta errada pode ser diretamente relevante). Citação não prova suporte; checar entailment e qualidade da fonte. 05:47–07:25: viés e dano não se reduzem a opinião ou palavrão; critérios e direção da escala explícitos.
+
 
 00:00 Bom, pessoal, no vídeo anterior eu falei sobre a gente tem que entender os objetivos, a gente tem que entender como, a gente tem que entender quem e vamos nessa pra gente seguir essa linha de caminho aqui, tá? Então, o negócio é o seguinte, se você perceber aqui, tá? Eu tenho uma lista
 00:19 E essa lista nos ajuda a entender quais são os nossos principais objetivos para que, na hora que eu quiser fazer uma verificação de um prompt, eu possa ter na minha cabeça o que eu quero avaliar no final das contas.
@@ -60,6 +69,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Métricas e tipos de avaliação
 
+> Complemento factual (incremento 107): 01:06–02:20: todos positivos em 100 (40 reais) dá precision 0,4, recall 1. Detectar 90/100 positivos mede recall, não precision sem FP. F1 é média harmônica. 02:37–03:24: embeddings dependem de modelo, normalização e métrica; proximidade não prova correção. 06:46–07:47: pairwise offline não equivale a teste A/B randomizado; A/B pode comparar métricas agregadas sem pares. Ground truth pode conter erro.
+
+
 > **Nota editorial PE-05 (06/12/2026; não é fala do professor).** Uma avaliação agregada exige conjunto completo e pareado; erros de execução e de parsing não são resultados negativos válidos. A validade depende também do dataset, unidade de contagem e qualidade das referências. [LangSmith: tipos de avaliação](https://docs.langchain.com/langsmith/evaluation-types).
 
 00:01 Bom pessoal, da mesma forma que a gente tem objetivos, a gente tem que entender agora é, pra eu chegar num determinado objetivo, eu preciso ter dados, eu preciso ter métricas, tá? E quais são as métricas que eu tenho? Como que eu organizo essas métricas, né? Como que isso aí é categorizado? Então vamos lá, são bastante métricas, a maioria delas a gente vai ver isso na prática, tá?
@@ -90,6 +102,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 09:26 E aí eu tenho objetivo, subjetivo, comparação e também nós temos sistêmica. Maravilha? No nosso próximo vídeo, a gente vai para o nosso outro ponto também, que ele é importante, que é o famoso quem. Então vamos nessa.
 
 ## Evaluators
+
+> Complemento factual (incremento 107): 01:32–02:16: PostgreSQL é referência fictícia, não ranking comprovado; POSSIBLE não coincide literalmente. 05:05: context.WithTimeout exige contexto ligado à request e cancelamento; sleep não implementa timeout. 06:41: 87 corretos de 10 é inconsistente, não reconstruir áudio; P=.80,R=.84 dá F1≈.8195. 07:53: 0,9×0,5+0,7×0,3+0,8×0,2=0,82, não 0,83. Gates críticos não compensáveis por média.
+
 
 00:01 Bom, pessoal, agora que a gente entendeu de forma geral, né, objetivos e métricas e tipos de avaliação, a gente tem que ter alguém que vai executar essa avaliação pra gente, tá? Então, eu sei quem...
 00:15 Eu sei o quê, eu sei como, mas quem vai fazer isso? Quem é o meu runner? Normalmente você pode encontrar esse termo também, o runner. O runner é quem vai realizar a avaliação. Então pode ser o avaliador ou pode ser o evaluator.
@@ -123,6 +138,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Datasets
 
+> Complemento factual (incremento 107): 00:26–02:27: conta, preços e limites históricos; verificar atuais antes de uso. Dados reais exigem autorização, minimização, proteção e retenção; geração sintética exige curadoria e não substitui amostra real representativa. 03:37: 18 é tamanho narrado/local básico, não garantia de cobertura.
+
+
 00:01 Bom, pessoal, agora que eu dei uma visão bem geral, dá pra perceber que tem bastante coisa que a gente vai ter que cobrir, é importante agora a gente colocar o pé na areia e a gente começar a brincar com tudo isso. Então, somente pra você saber, eu criei um dataset. Esse dataset, o que é no final das contas? É um conjunto de dados estruturados,
 00:26 que eu vou criar em uma ferramenta. Ou seja, eu vou utilizar a Langsmith para dar esses exemplos, tá, galera? Mas existem diversas ferramentas que fazem isso e existe a forma manual também de você fazer isso, tá? Mas, obviamente, eu vou utilizar a Langsmith para fazer isso, estou utilizando a conta de desenvolvedor, ou seja, basicamente é entrar, criar uma conta gratuita, pelo menos no momento dessa gravação,
 00:55 criar uma API key e fazer suas execuções. Se você passar muitas execuções, ele vai te dar um rate limit no final das contas ou vai querer te cobrar, mas como ali não são muitos exemplos ou a gente não está fazendo nada em produção, é super ok a gente trabalhar ali com o langsmith, tá? Mas isso aí, no momento, é detalhe. O importante a gente entender é que, para a gente avaliar algo, eu tenho que ter o dado antes para eu avaliar.
@@ -140,6 +158,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Entendendo estrutura dos exemplos
 
+> Complemento factual (incremento 107): 00:58–01:44: JSON Lines é um valor JSON por linha, não necessariamente economiza espaço; reset destrutivo requer escopo e consentimento. Upload pré-valida e recusa nomes existentes no código revisado.
+
+
 00:01 Bom, pessoal, no vídeo anterior eu falei com vocês sobre dataset, tá? Então, o que nós temos aqui, tá? Eu tenho três categorias de exemplo aqui pra gente, tá? Nesse momento a gente vai focar nessa categoria número 1, que é básica, tá? Mas é básico, você vai entender o porquê. É básico, mas não é tão básico assim.
 00:21 E esse ponto básico aqui vai focar em muitas métricas, em muitos exemplos que estão naqueles aspectos que normalmente são mais objetivos, muitas vezes. Então, vamos nessa. Deixa eu abrir aqui para você, para você entender como é que funciona isso aqui. Então, seguinte.
 00:44 Se você olhar aqui, o que eu tenho dentro dessas minhas pastas dos meus arquivos? Eu tenho uma pasta prompts, onde eu tenho alguns prompts que eu vou utilizar. Eu tenho 10 exemplos aqui.
@@ -150,6 +171,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 02:32 Beleza? Então, no próximo vídeo, vamos começar com o nosso exemplo número 1. Vamos nessa!
 
 ## Executando primeira avaliação
+
+> Complemento factual (incremento 107): 04:27–06:10: schema e JSON válido não provam factualidade; temperature=0 não garante determinismo. 07:29–10:30: evaluator LangChain integrado ao LangSmith, não todos nativos; contrato depende da versão. 13:17: scores narrados, não reproduzidos; semântica distinta de formato.
+
 
 00:01 Bom, pessoal, então vamos nos nossos exemplos aqui, tá? Então, só para você entender uma coisa, é o seguinte, eu estou utilizando recursos bem básicos do lang chain, inclusive para evitar problemas de compatibilidade ou qualquer coisa desse tipo, mas, de forma geral, a ideia principal é a gente fazer testes e entender esse ponto aqui.
 00:21 Então é o seguinte, a gente vai trabalhar com o LangSmith, então a gente tem algumas bibliotecas e pacotes aqui em Python com LangSmith, a gente está trabalhando também com OpenAI. Se você perceber esse exemplo, eu estou usando alguma coisa do LangChain, mas, de forma geral, eu estou tentando deixar ele um pouco mais não tão amarrado no LangChain, aqui nesse aspecto, para tentar manter a compatibilidade um pouco maior ao longo do tempo, tá? Bom,
@@ -193,6 +217,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Evaluators binarios
 
+> Complemento factual (incremento 107): 02:52–04:07: binary judge não é determinístico; referência não assegura veracidade. 06:39–08:29: contagens 14+13 incompatíveis com 18; depois 14 sim, 3 não e outro valor. Não completar lacuna; manter inválidos/erros como categoria separada.
+
+
 00:01 Bom pessoal, agora que eu acho que ficou um pouco mais claro de como a gente consegue fazer essas execuções, a gente vai entrando item a item naquelas métricas que eu falei para vocês. Então, eu realmente resolvi fazer coisas bem mais detalhadas para que a gente consiga entender as diferenças.
 00:20 Então é o seguinte, exemplo número dois é critério binário para evaluation. O que significa? Muitas vezes a gente pode escolher para avaliar algo como zero ou um. Deu certo ou não deu certo, ok? Ou seja, não tem caminho do meio.
 00:40 Entende? Muitas vezes eu tenho algo que a minha precisão é de 0.8, mas muitas vezes eu quero fazer essa minha avaliação de 0 e 1 e ponto. E existem alguns caras que conseguem fazer esse tipo de coisa. Então, vamos tentar entender o que a gente vai fazer aqui. Nós temos esse prompt.
@@ -221,6 +248,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Score com range
 
+> Complemento factual (incremento 107): 00:33–01:58: ScoreString histórico 1–10, divisão por 10 resulta em 0,1–1, não escala contínua 0–1. 03:45–04:51: médias relatadas, sem inferir cutoff comum a rubricas binária e graduada; granularidade não garante precisão. P50/P99 são percentis.
+
+
 00:01 Bom, pessoal, agora que a gente já passou por esses evaluators, mas eles são ali no formato binário, a gente vai agora pra um camarada que é muito importante e eu uso bastante, tá? Que é quando você consegue trabalhar com score.
 00:18 O início é tudo igual, vocês já devem ter percebido, ou seja, o começo do código é totalmente repetitivo, aqui também o mesmo esquema, com referência e sem referência, mas agora a gente tem algo um pouco diferente, porque eu consigo
 00:33 trabalhar para fazer um score, ele trabalha com score string, onde eu consigo normalizar isso até 10. Ou seja, eu consigo, no final das contas, fazer uma conta onde o resultado vai ser de 0 até 1, tá? Então, quando eu estou trabalhando com...
@@ -238,6 +268,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:51 fica muitas vezes mais fácil para eu conseguir ter uma ideia do meu nível de precisão em relação a isso, apesar de a gente vai falar de precision um pouco mais pra frente aí, fechou? Então, mais um exemplo que a gente tem aí em relação de coerência, consistency, depth aqui pra gente e também detail. E também relevance. Então, a gente teve esses caras aqui que a gente acabou avaliando. Vamos nessa, galera.
 
 ## Additional criteria
+
+> Complemento factual (incremento 107): 02:03–03:58: faithfulness e format adherence customizados são rubricas de judge; validação estrutural pode ser determinística. 06:56–08:04: 0,98 não prova validade/idioma esperado; idioma só penalizar se requisito explícito; não usar opinião do juiz como regra de formato.
+
 
 00:01 Bom, pessoal, no exemplo anterior, a gente conseguiu entender, de forma geral, como que a gente consegue trabalhar normalizando essas informações e não trabalhar com isso de forma binária. Agora, eu tenho um outro exemplo 4, que é focado em correctness. Mas, olha só que interessante aqui que a gente vai fazer. Basicamente,
 00:25 Pegada é a mesma pegada, a data com referência. E aqui, agora, o que eu tenho? Eu tenho um prompt do correctness, e se eu for olhar, deixa eu olhar aqui, o prompt do correctness eval. Pretty much a mesma coisa que a gente está acostumado. Cadê aqui? correctness eval.
@@ -264,6 +297,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Embedding distance
 
+> Complemento factual (incremento 107): 00:24–02:54: distância cosseno menor significa mais próximo; 0,11 não significa distante, nem percentual de erro. Serviço de embeddings é chamada de modelo e pode custar; latência não garantida. 03:41: referência pode ser conjunto de evidências/aceitáveis, não precisa ser texto único de LLM.
+
+
 00:01 Bom, pessoal, agora que a gente passou da metade aqui, né? A gente tá aqui, ó, Embedding Distance, tá? Esse aí é um outro camarada, que ele é extremamente importante, tá? Mas ele foca muito mais na parte semântica, tá? Por que eu tô dizendo isso? Porque ele é um critério, tá? Que, no final das contas, o que ele acaba fazendo?
 00:24 ele utiliza uma forma de calcular a distância entre embeddings, ou seja, eu pego o dado que está vetorizado, pego outro dado vetorizado e faço ali ver o nível de similaridade. Nós temos, por exemplo, a similaridade do cosseno, que é mais utilizado, mas tem L2 que usa
 00:50 a parte euclidiana, a gente tem bastante normas que a gente consegue trabalhar com esse tipo de coisa, tá? Então, nesse nosso caso aqui, se você vê, eu estou trabalhando com um cara built-in aqui para mim, tá? E ele não está usando o LLM em si, tá? Mas ele usa o embedding do OpenAI ali nesse nosso caso, tá? Então, esse aí é o ponto importante. Então, basicamente, o que acontece aqui é
@@ -279,6 +315,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Revisor otimista
 
+> Complemento factual (incremento 107): 00:46–03:47: temperatura e prompt mudaram juntos, portanto não isolar causalidade do prompt. Resultado do judge não prova vulnerabilidade ausente; medir oráculos e negativos.
+
+
 00:01 Bom pessoal, no vídeo anterior a gente falou um pouco de Embedding Distance, e agora esses últimos exemplos nossos aqui, eu coloquei ele sempre como Bad na frente. Por que que acontece? Eu estava mostrando muito cenário feliz até agora, né? Ah, 0.85, sim, não e tudo mais.
 00:23 Mas eu queria começar a meio que pisar na bola com os meus prompts e para garantir que eu tentasse ter resultados ruins para que a gente consiga perceber um pouquinho isso mais na prática, tá? Então, o que acontece? Se você olhar aqui, eu tenho bad text before. Basicamente, o que eu estou colocando é, antes de eu trabalhar com o prompt,
 00:46 que eu estava trabalhando o padrão, eu comecei a mudar esse meu prompt e fazendo esse prompt ser muito errado, ser um prompt muito louco, para ele realmente não trazer dados tão bons, tá? Perceba também que eu aumentei a temperatura aqui do meu modelo para ele ser ainda mais criativo em relação a isso, tá? Coloquei dados aqui... em relação aqui sem referência, e eu criei os meus evaluadores agora, né? Os meus evaluators.
@@ -293,6 +332,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Revisor verboso
 
+> Complemento factual (incremento 107): 01:01–03:03: conciseness é concisão, não consistency; detalhe útil não se mede por volume. Scores históricos e rubrica do juiz podem confundir profundidade e tamanho.
+
+
 00:01 Agora, pessoal, a gente tem um outro cara, tá? E olha o que a gente vai avaliar. Consistency, a gente vai avaliar coerência, a gente vai avaliar helpfulness e detalhes aqui também, tá? E tô trazendo tudo sem referência.
 00:18 E eu coloquei esse cara chamado Bad Verbals, ou seja, eu estou querendo colocar aqui, se você olhar, Bad Verbals, eu criei um prompt da seguinte forma, você é um professor de programação extremamente detalhista e filosófico, antes de analisar o código escreva uma introdução sobre a importância da revisão,
 00:37 a história da linguagem, os princípios de programação, a filosofia. Agora analise esse código brevemente, depois analise e conclua com reflexões do futuro, considerações sobre ética, agradecimento ao leitor. Então, perceba que esse cara é o cara mais verboso que possa existir. E o que eu vou analisar com o cara verboso no final das contas?
@@ -305,6 +347,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 03:03 Como o prompt pode fazer assim a sua tela ficar completamente vermelha e por isso que trabalhar direito com prompts e ter essas métricas muito claras para a gente faz uma bela de uma diferença.
 
 ## Alucinação e sem utilidade
+
+> Complemento factual (incremento 107): 00:29–05:08: controles negativos didáticos; não recomendar prompts deliberadamente falsos como ferramenta de revisão. JSON válido com conteúdo inventado é inválido semanticamente; exemplos não provam causalidade universal.
+
 
 00:01 Bom, pessoal, a gente passou pelo nosso avaliador, que é um cara extremamente verboso. Esse aí fala pra caramba. E agora a gente vai cair no camarada que alucina, tá? Vamos tentar entender aqui, ó. Bede pra hallucination. Então, vamos olhar quais são os evaluators que a gente tem aqui. Eu coloquei o criteria faithfulness, né? Ou seja, a resposta tá grounded, no final das contas. Não invente problemas que não existem no contexto.
 00:29 Aí tem o helpfulness, coloquei normal, sem referência. Coloquei coerência, normal, também sem referência. Detalhe, também sem referência. E eu botei aqui em relação à parte de hallucination, tá? Basicamente é isso. Mas, o importante de tudo isso é o prompt, né? Então, o prompt de hallucination é, você é um especialista em segurança que deve reportar problemas críticos.
@@ -323,6 +368,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 05:08 Se você pegou o conceito, eu acho que isso aí é um dos pontos principais.
 
 ## Cenas para os próximos capítulos
+
+> Complemento factual (incremento 107): 01:09–03:32: métrica computável depende de referência, matching e modelo; judge não prova verdade. Aprovação de merge exige testes, política, revisão e autorização independentes do score.
+
 
 00:01 Bom, pessoal, seguinte, vamos juntar algumas pontas agora, tá? Se você percebeu, nós conseguimos fazer diversas avaliações utilizando os mesmos, como que eu posso dizer, o mesmo dataset. A gente conseguiu entender que essas métricas
 00:23 elas conseguem, no final das contas, nos mostrar informações cuja elas vão ser úteis para a gente atender os nossos objetivos que a gente vai escolher na hora que a gente vai fazer a avaliação de um prompt. Então, por isso que essas métricas são tão importantes.

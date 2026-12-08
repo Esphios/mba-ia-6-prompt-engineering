@@ -195,3 +195,7 @@ def pairwise_judge(inputs: dict, outputs: List[dict], reference_outputs=None) ->
 - **Commit V1**: `create_prompts.py` → Security only
 - **Commit V2**: `update_prompt_v2.py` → Security + Performance
 - **Dashboard**: Ambos commits visíveis em experimentos separados
+
+## Regressão offline (incremento 107)
+
+`python 7-evaluation/3-pairwise/test_pairwise.py` usa SDK/transport stubs, sem chamadas externas. Exige dois runs distintos, mesmo exemplo, código e respostas não vazios, nenhuma falha e exatamente uma escolha completa (finish_reason stop). Decisão A/B/TIE não demonstra factualidade. O juiz histórico tem rótulos e regras dependentes de posição; preservar como demonstração, não certificar imparcialidade. Fixar revisões de prompts/dataset, medir ordem invertida, erros, custos e holdout antes de inferir melhoria. Não publicar prompts neste teste.

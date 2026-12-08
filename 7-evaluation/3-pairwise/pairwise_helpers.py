@@ -4,9 +4,6 @@ from typing import Optional, Sequence
 from langsmith.evaluation import comparison_evaluator
 from langsmith.schemas import Example, Run
 
-from shared.parsers import coerce_text_content
-
-
 def create_pairwise_evaluator(judge_prompt_obj, oai_client):
     """
     Create pairwise evaluator function for evaluate_comparative.
@@ -16,13 +13,12 @@ def create_pairwise_evaluator(judge_prompt_obj, oai_client):
         oai_client: OpenAI client
 
     Returns:
-        Evaluator function with signature:
-        (inputs: dict, outputs: list, reference_outputs: dict) -> list[float]
+        Evaluator function accepting two runs and their shared reference example.
 
-    The evaluator returns:
-    - [1.0, 0.0] if A is better
-    - [0.0, 1.0] if B is better
-    - [0.5, 0.5] if tie
+    The evaluator returns scores keyed by distinct run IDs:
+    - 1.0 and 0.0 if A is better
+    - 0.0 and 1.0 if B is better
+    - 0.5 and 0.5 if tie
 
     Example:
         >>> from shared.prompts import load_yaml_prompt
@@ -43,15 +39,25 @@ def create_pairwise_evaluator(judge_prompt_obj, oai_client):
     @comparison_evaluator
     def evaluate_pairwise(runs: Sequence[Run], example: Optional[Example] = None) -> dict:
         """Pairwise comparison evaluator."""
-        if len(runs) != 2:
-            raise ValueError("Pairwise evaluation requires exactly 2 runs.")
-
-        example_inputs = example.inputs or {} if example else {}
-        outputs_a = runs[0].outputs or {}
-        outputs_b = runs[1].outputs or {}
-        code = example_inputs.get("code", "")
-        answer_a = outputs_a.get("output", "")
-        answer_b = outputs_b.get("output", "")
+        if len(runs) != 2 or example is None or not str(getattr(example, "id", "") or "").strip():
+            raise ValueError("Expected exactly two runs and their reference example")
+        ids = [str(getattr(run, "id", "") or "") for run in runs]
+        if any(not value.strip() for value in ids) or len(set(ids)) != 2:
+            raise ValueError("Expected distinct nonempty run IDs")
+        inputs = example.inputs
+        code = inputs.get("code") if isinstance(inputs, dict) else None
+        if not isinstance(code, str) or not code.strip():
+            raise ValueError("Reference example requires nonempty source code")
+        answers = []
+        for run in runs:
+            if getattr(run, "error", None) or str(getattr(run, "reference_example_id", None)) != str(example.id):
+                raise ValueError("Failed or mismatched run")
+            outputs = getattr(run, "outputs", None)
+            answer = outputs.get("output") if isinstance(outputs, dict) else None
+            if not isinstance(answer, str) or not answer.strip():
+                raise ValueError("Run requires nonempty text output")
+            answers.append(answer)
+        answer_a, answer_b = answers
 
         # Format judge prompt
         judge_prompt = judge_prompt_obj.format(
@@ -67,7 +73,12 @@ def create_pairwise_evaluator(judge_prompt_obj, oai_client):
             temperature=get_temperature()
         )
 
-        decision = coerce_text_content(response.choices[0].message.content).strip().upper()
+        if len(response.choices) != 1 or response.choices[0].finish_reason != "stop":
+            raise ValueError("Incomplete or ambiguous judge response")
+        content = response.choices[0].message.content
+        if not isinstance(content, str):
+            raise ValueError("Judge response must be text")
+        decision = content.strip().upper()
 
         # Parse decision
         if decision == "A":

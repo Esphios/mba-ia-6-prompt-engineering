@@ -122,7 +122,7 @@ Exemplos:
 - precisão, recall e F1;
 - exact match;
 - string distance;
-- embedding similarity/distance;
+- embedding similarity/distance (fórmula fixa aplicada a representações dependentes de modelo);
 - validade de JSON;
 - validação de schema.
 
@@ -1049,3 +1049,7 @@ Precisão alta com recall baixo significa poucos falsos positivos entre as previ
 ## Qualificações: avaliação básica
 
 Validade JSON, schema e veracidade são distintas. O schema customizado exige texto JSON estrito, objeto fechado e linha inteira não negativa; passar não garante que a linha exista ou que o finding seja verdadeiro. ScoreString usa notas discretas de 1–10, nominalmente 0,1–1 após dividir por 10. Distância cosseno (1 − similaridade) menor representa proximidade, não correção; depende dos embeddings, que podem demandar API. Os 18 exemplos locais não certificam cobertura, e o helper compartilhado agora pré-valida todo o arquivo e recusa nomes existentes. Reset ainda é destrutivo e falhas parciais exigem reconciliação. [Contrato](../docs/factual-review-dataset-upload.md). [Registro factual e regressão offline](../docs/factual-review-evaluation-basica.md).
+
+## Complementos de revisão integral (incremento 107)
+
+Precisão e recall podem ser simultaneamente 1. Agressivo visa recall e conservador precision; limiar de confiança autodeclarada não é calibrado. Com TP=8, FP=5, FN=2 no mesmo conjunto: P=8/13≈0,6154, R=8/10=0,8, F1=16/23≈0,6957. Não combinar exemplos com contagens diferentes. A média ponderada 0,9×0,5+0,7×0,3+0,8×0,2=0,82. F1 pode ser baixo com P=R baixo; não mede TN nem custo assimétrico. Micro agrega contagens, macro agrega métricas por unidade; explicitar universo e zero denominator. Referência pode errar; score não é confiança calibrada. Distância cosseno 0,11 significa proximidade na métrica, não percentual de acerto. Comparações históricas alteraram temperatura e prompt; não isolar causalidade. Rubricas e posições podem enviesar o juiz; comparar com oráculos, casos adversariais, ordem invertida, holdout e julgamento humano. Erros não são empates. O helper 3-pairwise agora recusa runs falhos, IDs repetidos, exemplo divergente, entrada/saída vazia e escolha truncada/múltipla. Isso valida estrutura, não mérito do juiz. Os nomes remotos continuam mutáveis; para estudo controlado fixar revisões e guardar evidência. [Registro integral](../docs/factual-review-evaluation-full.md).

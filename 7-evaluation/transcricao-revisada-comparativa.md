@@ -4,6 +4,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Precision
 
+> Complemento factual (incremento 107): 01:09–01:49: detectar 5 dos 10 reais reduz recall para 0,5; precision pode ser 1 se nenhum FP. 04:05: 8/13=0,61538, arredondado a 62% (ou 0,62), não 61% se arredondamento usual. Precisão não é 1−FPR: denominadores diferentes.
+
+
 > **Nota editorial (06/12/2026).** Omitir bugs reais reduz recall; precision depende de falsos positivos. 5 acertos sem FP em 10 positivos: P=1, R=0,5. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
 
@@ -23,6 +26,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:54 ou e também quanto que o modelo errou trazendo coisas que ele não deveria dizer que eram, tá? Então, essa que é a ideia de precisão, você vai perceber que rapidamente a gente vai evoluir para os outros pontos e você vai conseguir ver na prática como é que isso aí funciona. Maravilha? Então, vamos nessa. Próximo vídeo aí pra gente.
 
 ## Recall
+
+> Complemento factual (incremento 107): 03:46–06:17: alta precision e recall podem coexistir, inclusive ambos 1. Não são inversamente proporcionais. Em ranking fixo, limiar mais permissivo tende a elevar recall (não diminui sob regra de seleção aninhada), precision pode subir ou cair; limiar restritivo não garante ganho de precision. Sensibilidade é recall, não restrição.
+
 
 > **Nota editorial (06/12/2026).** Recall mede cobertura; decidir custo aceitável de falsos positivos e negativos. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
@@ -48,6 +54,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## F1
 
+> Complemento factual (incremento 107): 02:31–03:22: F1=2PR/(P+R); com P=.61 e R=.7, ≈.6519, denominador 1,31, não .61+.07. Exemplos anteriores usam TP diferentes (8 vs 7); não compor F1 de populações diferentes. Para TP=8, FP=5, FN=2, P=8/13, R=.8, F1=16/23≈.6957.
+
+
 > **Nota editorial (06/12/2026).** Números inconsistentes: recall 0,07 ou 0,7 não são equivalentes. F1 baixo pode ocorrer com P=R. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
 
@@ -65,6 +74,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 03:22 verificar um código se ele tem bugs. E se ele tiver bugs, como que eu consigo acertar? Então, isso aí é um ponto importante. Agora, uma coisa que é interessante eu falar para vocês, e eu vou falar já daqui a pouquinho, é que... Que tipo de métrica é essa? Quando que eu devo usar? Então, eu vou falar com vocês sobre isso no próximo vídeo, e depois, em seguida, a gente vai ver código e ver esses caras funcionando em ação.
 
 ## Quando usar no mundo real
+
+> Complemento factual (incremento 107): 01:03–04:13: fórmula objetiva não torna rótulos objetivos. Palavra isolada não prova humor/estado mental; validar anotação contextual. F1 baixo pode ser P=R baixo, não desequilíbrio obrigatório. F1 ignora TN e não incorpora custo desigual ou segurança.
+
 
 > **Nota editorial (06/12/2026).** F1 não mede desequilíbrio; escolha métrica pelo risco de erro. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
@@ -85,6 +97,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Entendendo 3 tipos de prompt
 
+> Complemento factual (incremento 107): 01:25–03:08: agressivo visa recall, conservador precision, ao contrário de falas intermediárias. 03:29–04:42: tuning no dataset exige holdout; 80% de confiança autodeclarada não é probabilidade calibrada.
+
+
 > **Nota editorial (06/12/2026).** Conservador visa precision, agressivo recall; confiança escrita não é calibração. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
 
@@ -104,6 +119,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 05:10 esses tipos de coisa. No próximo vídeo eu vou mostrar como que a gente vê isso um pouco mais na prática.
 
 ## Calculando as métricas
+
+> Complemento factual (incremento 107): 02:01–06:33: zip sem strict trunca; versão revisada exige pares, tamanho e IDs quando disponíveis. TP=P∩E; FP=P−E; FN=E−P. Para P={bug,error}, E={bug,crash}, TP=bug, FP=error, FN=crash (falas alternam). Matching por conjunto tipo/severidade não mede ocorrências/linhas. Denominador zero definido como 0 no exemplo; reportar vazios e erros.
+
 
 > **Nota editorial (06/12/2026).** Microagregação de conjuntos tipo/severidade; denominador zero é convenção; não mede cada ocorrência/localização. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
@@ -132,6 +150,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 06:57 E aqui, basicamente, como eu estava extraindo aquelas informações dos exemplos que eu estava colocando aqui, não vem ao caso. O importante é você entender isso aqui, que às vezes dá um nó na nossa cabeça. Beleza? Então, agora que a gente entendeu um pouco melhor de como essas métricas são calculadas, no próximo vídeo a gente vai fazer o upload do nosso dataset, a gente vai executar esses nossos caras e a gente vai ver como tudo vai ficar.
 
 ## Comparação na prática
+
+> Complemento factual (incremento 107): 03:21–04:05: P=1,R=.13 significa zero FP entre previsões e maioria dos positivos omitida, não detectar tudo com muitos FP. F1≈.2301 para valores arredondados; .22 narrado pode refletir valores não arredondados. 07:35: P=.64,R=.29 dá F1≈.399; observações de 10 casos, não ranking geral. Repetir, fixar parâmetros e holdout.
+
 
 > **Nota editorial (06/12/2026).** P=1 e R=0,13 indicam poucos positivos encontrados sem FP no conjunto comparável. Não inverter. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
@@ -163,6 +184,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Entendendo Pairwise Evaluator vs Evaluation
 
+> Complemento factual (incremento 107): 01:15–02:48: pairwise é protocolo, evaluator é componente. A/B online não é sinônimo. Duas gerações e uma avaliação por par é exemplo, não contagem universal; custos incluem retries, múltiplos juízes e referências.
+
+
 > **Nota editorial (06/12/2026).** Três chamadas são exemplo mínimo, não garantia; pairwise offline não equivale a A/B online. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
 
@@ -178,6 +202,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 02:48 a requisição da opção 2 e a rodada número 3, onde ele gruda os dois e faz essa evaluação. Basicamente, é isso que acaba acontecendo. No próximo vídeo, eu vou mostrar para vocês como é que a gente faz isso aqui na prática com os nossos exemplos. Vamos nessa!
 
 ## Contexto do nosso experimento
+
+> Complemento factual (incremento 107): 03:35–04:59: rótulos Security/Performance e regras condicionais assimétricas podem enviesar; avaliar mérito factual com mesma rubrica, inverter posição e anonimizar quando viável. Empate distinto de erro. Preservar prompt histórico operacional; não ativar publicação remota.
+
 
 > **Nota editorial (06/12/2026).** Empate é decisão válida; erro ou saída inválida não são empate. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
@@ -198,6 +225,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:59 Então, esse é o juiz que vai executar isso, tá? Então, esse aí que é o nosso ponto agora mais importante. Então, a gente vai passar um código, vai ter code review, e aí a gente vai ver quem vai ganhar aqui nesse nosso ponto. Beleza? Então, próximo vídeo, só pra esse vídeo não ficar muito grande, eu vou executar esses caras e daí a gente faz essa discussão. Vamos nessa!
 
 ## Executando Pairwise
+
+> Complemento factual (incremento 107): 00:28–02:19: pull por nome mutável não fixa versão; registrar commit/hash, dataset e juiz. 05:20: 5,5/4,5 é pontuação com empates ponderados, não necessariamente taxa de vitória sem empates. 07:42: justificativa e trace não provam verdade nem pensamento privado.
+
 
 > **Nota editorial (06/12/2026).** Fixar versões de prompt, dataset e modelo, não apenas nomes. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
@@ -228,6 +258,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 
 ## Refazendo evaluation com prompt otimizado
 
+> Complemento factual (incremento 107): 01:12–03:41: alteração de objetivo A amplia escopo; comparação relativa em 10 casos com 5,5→8 não prova causalidade, generalização ou melhoria absoluta. B reexecutado também varia. Fixar revisão, comparar pares, reportar incerteza/custo/erros, usar holdout.
+
+
 > **Nota editorial (06/12/2026).** Melhoria esperada é hipótese; medir holdout, falhas, custo e viés. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
 
@@ -246,6 +279,9 @@ Original preservado. Revisão factual direcionada; não é transcrição integra
 04:37 ele, apesar de não ser tão preciso, resolve um problema e isso fica muito mais barato para mim. Então, a gente tem esses aspectos aqui também. Beleza?
 
 ## Pairwise com justificativa do LLM-as-Judge
+
+> Complemento factual (incremento 107): 01:36–02:47: rubrica cinco dimensões, pesos iguais, empate com diferença inferior a 5 na versão revisada; validar somas e scores não garante mérito. 05:29–08:05: um caso não é representativo; mais itens não implicam mais experimentos. 08:53–10:03: justificativa textual não é acesso ao raciocínio privado. Calibrar juiz com humanos e testar viés de posição, estilo e injeção.
+
 
 > **Nota editorial (06/12/2026).** Rubrica não ponderada com limiar explícito; validar respostas e totais em código. Justificativa não prova correção nem raciocínio interno. [Registro factual](../docs/factual-review-evaluation-comparativa.md).
 
