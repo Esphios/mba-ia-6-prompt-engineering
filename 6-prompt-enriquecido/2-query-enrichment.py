@@ -88,7 +88,7 @@ class QueryEnricher:
         # Build the list of required questions dynamically from config
         required_information = self.config.required_information or []
         questions_text = "\n".join([
-            f'  * "{info["question"]}"'
+            f'  * [{info["field"]}] {info["question"]}'
             for info in required_information
         ])
 
@@ -108,9 +108,13 @@ Output STRICT JSON with this structure:
 }}}}
 
 Rules:
-- clarifications: MUST include questions for ANY of these that are NOT explicitly mentioned in the query:
+- clarifications: generate contextual, natural questions for missing information.
+  Prefix each configured-field question with its exact field ID in square brackets,
+  for example "[repository] Which repository contains the PR?".
+  Use these configured requirements:
 {questions_text}
-  The application independently tracks explicitly confirmed fields.
+  Do not ask for secrets or unrelated fields. The application independently
+  tracks explicit field confirmation and falls back to configured questions.
 - sub_queries: Break down the request into specific tasks
 - entities: Extract ONLY the information that was actually provided
 - is_complex: true if multiple sub-tasks are needed
@@ -174,14 +178,24 @@ class EnrichmentSession:
         print(f"\n=== Round {self.round_num}: Enrichment Output ===")
         print(json.dumps(enriched, indent=2, ensure_ascii=False))
 
-    def _collect_answers(self, requirements: List[Dict[str, str]]) -> Dict[str, str]:
-        """Confirm configured fields independently of model suggestions."""
+    def _collect_answers(self, requirements: List[Dict[str, str]],
+                         clarifications: List[str]) -> Dict[str, str]:
+        """Use model-generated wording, but confirm only configured field IDs."""
         print("\nConfirm these fields, even if mentioned in the original request (Enter to skip):")
         answers = {}
         for requirement in requirements:
-            answer = input(f"  {requirement['question']}: ").strip()
+            field = requirement["field"]
+            prefix = f"[{field}]"
+            suggestions = [
+                question[len(prefix):].strip()
+                for question in clarifications
+                if question.startswith(prefix) and question[len(prefix):].strip()
+            ]
+            # Ambiguous/missing suggestions cannot suppress required questions.
+            question = suggestions[0] if len(suggestions) == 1 else requirement["question"]
+            answer = input(f"  [{field}] {question}: ").strip()
             if answer:
-                answers[requirement['field']] = answer
+                answers[field] = answer
         return answers
 
     def _show_progress(self, new_answers: List[str]):
@@ -209,7 +223,7 @@ class EnrichmentSession:
             missing = [r for r in requirements if r["field"] not in confirmed]
             if not missing:
                 break
-            new_answers = self._collect_answers(missing)
+            new_answers = self._collect_answers(missing, enriched.get('clarifications', []))
             if new_answers:
                 confirmed.update(new_answers)
                 self.provided_information = [f"{field}: {value}" for field, value in confirmed.items()]
